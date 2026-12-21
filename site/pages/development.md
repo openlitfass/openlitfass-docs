@@ -17,6 +17,8 @@ openlitfass/
     internal/config/      loads <instance>/sources/*.json, writes the status back
     internal/mapping/     dot paths and the field-mapping engine
     internal/htmlsel/     small CSS selector engine for html sources
+    internal/httpfetch/   HTTP transport of all sources: User-Agent, robots.txt and other
+                          opt-outs, per-host throttle, HTTP cache, private-address guard
     internal/sources/     Source interface, RSS/JSON/iCal/HTML/wcs fetchers, inbox,
                           timeouts, panic recovery, filters
     internal/categories/  category registry and icons
