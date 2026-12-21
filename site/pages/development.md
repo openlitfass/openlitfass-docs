@@ -11,7 +11,12 @@ openlitfass/
     cmd/fetch/            entry point: fetch sources, write JSON
     cmd/build-site/       entry point: assemble the static site
     cmd/serve/            entry point: fetch, build and serve in a loop
-    internal/app/         shared logic of the commands (environment, serve, metrics, static pages)
+    internal/settings/    flags, OL_ variables and instance.json resolved into one set of
+                          settings; version of the build
+    internal/app/         fetch run: sources, merge, write <instance>/data/
+    internal/site/        site build: front end, theme, static pages, feeds, sitemap, embed
+    internal/server/      HTTP server of serve: connection cap, timeouts, health, metrics
+    internal/update/      daily check for a newer release (log only)
     internal/instance/    loads <instance>/instance.json, knows the paths
     internal/model/       event schema, instance time zone (model.Local)
     internal/config/      loads <instance>/sources/*.json, writes the status back
@@ -23,7 +28,10 @@ openlitfass/
                           timeouts, panic recovery, filters
     internal/categories/  category registry and icons
     internal/places/      places.json
-    internal/writer/      validation, merging, sorting, stable IDs, JSON output
+    internal/openinghours/  opening_hours parser, hours table of the place pages
+    internal/merge/       same event from several sources: dedupe, exact and fuzzy merge,
+                          stable IDs, aliases
+    internal/writer/      validation, sorting, JSON output
   web/                    front end: index.html, js/, css/, templates/, sw.js
   example-instance/       template instance, also used by the CI smoke test
   pages/                  project website openlitfass.org
@@ -35,7 +43,7 @@ The front end is plain JavaScript, HTML and CSS with no framework, no npm
 and no build step. The back end depends only on the Go standard library and
 `golang.org/x/net`. New dependencies need a good reason.
 
-The site's Content Security Policy (`backend/internal/app/csp.go`) allows
+The site's Content Security Policy (`backend/internal/site/csp.go`) allows
 no inline scripts: put scripts in `web/js/`, never in `<script>` blocks or
 `on…` attributes of the pages or of HTML built in JavaScript. A test fails
 when a generated page contains an inline `<script>` block.
