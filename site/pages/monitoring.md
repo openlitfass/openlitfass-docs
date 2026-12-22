@@ -333,3 +333,4 @@ the command at start with exit code 2.
 | `duration` | time a source took |
 | `events`, `count` | number of events or items |
 | `latest_client` | client address of the [connection limit](?page=setup#connection-limit), as `OL_LOG_CLIENT_IP` allows |
+| `detail` | text of an `http server error` line, written by Go's HTTP server (a panic with its stack, a TLS handshake error); addresses in it follow `OL_LOG_CLIENT_IP` |

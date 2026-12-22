@@ -223,7 +223,7 @@ start.
 | Pace: grace | `minRateGraceSeconds` | `OL_MIN_RATE_GRACE` | `1m` | time before the minimum rate applies to a response |
 | Pace: rate | `minRateBytesPerSecond` | `OL_MIN_RATE` | `8192` | bytes per second a response must average after the grace period; 1 to 1073741824 |
 | Header size | `maxHeaderBytes` | `OL_MAX_HEADER_BYTES` | `65536` | size limit of the request line and headers; 1024 to 16777216 |
-| Client address in the log | `logClientIp` | `OL_LOG_CLIENT_IP`, flag `-log-client-ip` | `truncated` | `full`, `truncated` (IPv4 to /24, IPv6 to /48, for example `203.0.113.0/24`) or `off` (the log line gives only the count) |
+| Client address in the log | `logClientIp` | `OL_LOG_CLIENT_IP`, flag `-log-client-ip` | `truncated` | `full`, `truncated` (IPv4 to /24, IPv6 to /48, for example `203.0.113.0/24`) or `off` (the log line gives only the count, other lines `<address>`); applies to the connection limit line and to the server's own error lines (`http server error`) |
 
 Raise the pace limits only for visitors on very slow links; lower them to
 free slots sooner. See [Timeouts](?page=setup#timeouts) for what they mean
