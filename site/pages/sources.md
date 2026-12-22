@@ -24,8 +24,16 @@ order, and builds one fetcher per file according to its `type`:
 - The file name without `.json` becomes the **source name**, unless the file
   sets `"name"`. The name identifies the source in logs, metrics and
   `data/events.json`; keep it stable.
-- A file with invalid JSON is skipped with a log line; the other sources
-  still run.
+- A file that is unreadable, empty or invalid is skipped with an `error:`
+  log line that names the source and the file; the other sources still run.
+  The skipped source counts as failed and keeps its upcoming events from the
+  previous run, matched by the file name without `.json`: a file whose
+  `"name"` differs from its file name loses its events until it is repaired.
+  Its `status` is not written, as the file may be broken.
+- If `sources/` exists but cannot be listed (permissions, a broken mount),
+  every source of the previous run keeps its upcoming events, the inbox is
+  read as usual and the log has an `error:` line. A missing `sources/` means
+  no sources and logs a warning.
 
 ## Adding a source
 
