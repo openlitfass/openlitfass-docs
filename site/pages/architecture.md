@@ -37,7 +37,7 @@ end uses only the Go standard library.
 
 1. Load and check `categories.json`; stop if it is invalid.
 2. Load every source file in `sources/` (alphabetical order) and the inbox.
-   A file with invalid JSON is skipped. Sources with `requestDelaySeconds`
+   A file that cannot be loaded is skipped. Sources with `requestDelaySeconds`
    are fetched last, after the inbox.
 3. Fetch the sources, each with its own timeout (20 seconds), and map
    their items to events. Sources are grouped by the host of their `url`
@@ -83,7 +83,9 @@ Every source is wrapped in the same layers:
 
 On top of that:
 
-- a broken source file is skipped, the others still load;
+- a broken source file is skipped, the others still load, and the skipped
+  source keeps its events from the previous run; so do all sources if
+  `sources/` cannot be listed;
 - invalid events are dropped with a warning;
 - a source that fails keeps its events from the previous run;
 - **empty data is never written:** while no source is active, or if all

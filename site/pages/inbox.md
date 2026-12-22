@@ -24,7 +24,8 @@ form, also for recurring events.
 ```
 
 Template: `inbox/beispiel-event.example.json` in the example instance. Files
-ending in `.example.json` are not read.
+ending in `.example.json` are not read. A missing `inbox/` means no inbox
+events and logs a warning; every run logs how many inbox events it loaded.
 
 | Field | Meaning |
 |---|---|
