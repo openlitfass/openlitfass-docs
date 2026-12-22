@@ -170,10 +170,11 @@ real data:
 ## Fuzzing
 
 The parsers that read untrusted input from the web have native Go fuzz
-tests (`fuzz_test.go` in `internal/htmlsel`, `internal/mapping` and
-`internal/sources`): selectors and matching, text cleaning, regexes and
+tests (in `internal/htmlsel`, `internal/mapping`, `internal/sources` and
+`internal/httpfetch`): selectors and matching, text cleaning, regexes and
 time layouts of the field mapping, iCalendar files, HTML pages, the collect
-rules and URL templates of steps, inbox files and the WCS fields. They look
+rules and URL templates of steps, inbox files, the WCS fields, RSS feeds,
+the opt-out signals (`tdmrep.json`, the HTML head) and `robots.txt`. They look
 for panics, hangs and broken invariants, such as an iCalendar event outside
 the fetch window.
 
@@ -188,7 +189,7 @@ FUZZ_TIME=10m FUZZ_TARGET=FuzzParseICal scripts/check.sh fuzz
 
 A failing input is written to `testdata/fuzz/<target>/` next to the package.
 Fix the bug and commit that file with the fix: it then guards against the
-regression. `security.yml` fuzzes every target for 30 seconds once a week
+regression. `security.yml` fuzzes every target for 2 minutes once a week
 and keeps failing inputs as a workflow artifact.
 
 ## Benchmarks
