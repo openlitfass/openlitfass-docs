@@ -158,7 +158,7 @@ every visitor. From 0.11 on:
 
 | Metric | Type | Meaning |
 |---|---|---|
-| `openlitfass_info{version,instance}` | gauge | always 1; carries the version and the instance name |
+| `openlitfass_info{version,instance_name}` | gauge | always 1; carries the version and the instance name (up to 0.14 the label was `instance`, see [Label rename](?page=monitoring#label-rename)) |
 | `openlitfass_up` | gauge | 1 = the site is being served |
 | `openlitfass_fetch_interval_seconds` | gauge | configured fetch interval |
 | `openlitfass_last_fetch_timestamp_seconds` | gauge | last fetch (Unix time) |
@@ -167,6 +167,7 @@ every visitor. From 0.11 on:
 | `openlitfass_fetch_runs_total{result}` | counter | fetch runs: `ok`, `partial` (some sources failed), `failed`, `nothing`, `error` |
 | `openlitfass_builds_total{result}` | counter | builds: `ok`, `failed` |
 | `openlitfass_http_requests_total{code}` | counter | requests by status class (`2xx`, `4xx`, …) |
+| `openlitfass_http_request_duration_seconds{code}` | histogram | request duration in seconds by status class; buckets `0.005` to `10` and `+Inf`, with `_bucket{le}`, `_sum` and `_count` |
 | `openlitfass_http_connections` | gauge | connections open on the site's port |
 | `openlitfass_http_connections_limit` | gauge | most connections held open at a time ([Connection limit](?page=setup#connection-limit)) |
 | `openlitfass_http_idle_connections_closed_total` | counter | idle connections closed to make room for new ones |
@@ -184,10 +185,29 @@ every visitor. From 0.11 on:
 | `openlitfass_events_merged` | gauge | events merged from several sources |
 | `openlitfass_events_by_source{source}` | gauge | published events per source |
 | `openlitfass_events_by_category{category}` | gauge | published events per category |
+| `openlitfass_go_goroutines` | gauge | live goroutines |
+| `openlitfass_go_heap_objects_bytes` | gauge | memory held by heap objects |
+| `openlitfass_go_memory_total_bytes` | gauge | all memory mapped by the Go runtime |
+| `openlitfass_go_gc_cycles_total` | counter | completed garbage collection cycles |
+| `openlitfass_go_gc_pause_seconds_total` | counter | estimated CPU time spent in stop-the-world garbage collection pauses |
 
 The per-source metrics are taken from the `status` fields, so they are also
 correct when a CI workflow does the fetching and `serve` only serves
 (`OL_FETCH_INTERVAL=0`).
+
+### Label rename
+
+From 0.15 on, the label `instance` of `openlitfass_info` is called
+`instance_name`. Prometheus already attaches its own `instance` label (the
+scrape target) and renamed the exporter's label to `exported_instance`.
+Queries, dashboards and alerts that use `openlitfass_info{instance=…}` or
+`exported_instance` must use `instance_name` instead.
+
+Example for the 95th percentile of the request duration:
+
+```promql
+histogram_quantile(0.95, sum by (le) (rate(openlitfass_http_request_duration_seconds_bucket[5m])))
+```
 
 ### Scrape configuration
 
