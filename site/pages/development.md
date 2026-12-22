@@ -103,7 +103,7 @@ scripts/check.sh fuzz         # every fuzz target for 30 seconds, see Fuzzing
 
 `workflows`, `image`, `pushed` and `fuzz` are not part of the default run.
 `pushed` scans the image named in `CHECK_IMAGE`, for example
-`CHECK_IMAGE=ghcr.io/schreibtischhelden/openlitfass:latest scripts/check.sh pushed`. The Go version
+`CHECK_IMAGE=ghcr.io/schreibtischhelden/openlitfass:edge scripts/check.sh pushed`. The Go version
 follows `backend/go.mod`; golangci-lint and govulncheck are pinned at the
 top of the script, the other tool images (actionlint, zizmor, Trivy, Node)
 by digest in `scripts/check-tools/Dockerfile`.
@@ -251,9 +251,9 @@ code.
 
 | Tag | When |
 |---|---|
-| `latest` | every build of `main` |
+| `main`, `edge` | every build of `main` (same image), unreleased |
 | `sha-<short>` | every build |
-| `1.2.3`, `1.2` | Git tag `v1.2.3` |
+| `1.2.3`, `1.2`, `latest` | Git tag `v1.2.3` |
 
 The Go stage cross-compiles on the build machine's architecture, which is
 much faster than emulation. The runtime image is Alpine without `git` or
