@@ -157,10 +157,20 @@ variables have a matching command-line flag.
 | `OL_UPDATE_CHECK` | – | `true` | `fetch`, `serve`: look for a newer release and log it ([Update check](?page=updating#update-check)) |
 | `OL_AUTH_<NAME>` | – | – | `fetch`, `serve`: credentials of a source that names the variable in `authEnv`, as `basic:<user>:<password>` or `bearer:<token>`; one variable per source ([Sources with credentials](?page=sources#sources-with-credentials)) |
 
-Invalid values (`OL_STATIC_PAGES=yes`, `OL_FETCH_INTERVAL=6`) are ignored
-with a log line, and the value from `instance.json` or the default applies.
-Booleans accept `true`/`false` and `1`/`0`; durations need a unit; the two
-limits need a whole number of at least 1.
+An invalid value on any layer (a flag, an `OL_` variable or `instance.json`)
+stops `fetch`, `build-site` and `serve` at start with exit code 2. The
+message lists every invalid setting at once, naming the setting, the layer and
+the value, for example `OL_FETCH_INTERVAL: invalid value "6" (want a duration
+such as 6h or 30m from 0s to 8760h0m0s)`. Nothing falls back to the next layer,
+so a typo in a variable of a `serve` container keeps it from starting (and an
+orchestrator may restart it in a loop) until it is fixed.
+
+Booleans accept `true`/`false` and `1`/`0`; durations need a unit and may not
+exceed one year. Whole numbers have an upper bound: `OL_HTTP_CACHE_MAX_MB` up
+to 1048576, `fetchIntervalMinutes` and `fetchTimeoutMinutes` up to 525600, the
+other limits up to 1000000. `OL_MAX_EVENTS_PER_SOURCE`, `OL_MAX_CONNECTIONS`
+and `OL_HTTP_CACHE_MAX_MB` need at least 1, `OL_MAX_CONNECTIONS_PER_CLIENT` at
+least 0. An empty variable counts as not set.
 
 ## Precedence
 
