@@ -23,7 +23,7 @@ also load a whole instance, from its folder, a ZIP or a public git repository
 Every field the core does not know is an error, in every file above except
 `holidays.json` (whose keys are the names of day lists). A misspelt name such
 as `"auth_env"` instead of `"authEnv"` would otherwise have no effect and no
-message. The log line starts with `error:` and names the file and the path of
+message. The log line has level `error` and names the file and the path of
 the field, for example `unknown field "mapping.title.paht"`; all unknown
 fields of a file are listed in one line. What happens then is what happens to
 any other invalid file of that kind:
