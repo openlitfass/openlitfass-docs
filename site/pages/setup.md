@@ -210,10 +210,10 @@ once a minute, with the number of connections and the latest address, for
 example:
 
 ```text
-connection limit: turned away 37 connection(s) with 503 since the last report, the latest from 203.0.113.7, …
+warning: connection limit: turned away 37 connection(s) with 503 since the last report, the latest from 203.0.113.0/24, …
 ```
 
-If that address belongs to your CDN or proxy, set the limit to `0`. The
+If that network belongs to your CDN or proxy, set the limit to `0`. By default the log names only the network of the client (IPv4 /24, IPv6 /48); `OL_LOG_CLIENT_IP` (`instance.json` `logClientIp`, flag `-log-client-ip`) switches to `full` addresses or `off`, which leaves out the address. The line is a warning: nothing is broken, but the limit probably does not suit your set-up. The
 metric `openlitfass_http_connections_refused_total` counts every
 connection turned away.
 
@@ -230,11 +230,22 @@ Connections in the middle of a request are not closed to make room; the
 `HEALTHCHECK` does not use the site's port and is answered while the site
 is full ([Health endpoint](?page=monitoring#health-endpoint)).
 
+### Run behind a reverse proxy
+
+`serve` is meant to run behind a reverse proxy or CDN that terminates
+HTTPS, controls access and limits connections per address, not directly on
+the internet. When the site's port is bound to an address other than
+loopback, `serve` logs this recommendation at start-up. A proxy on the same
+host or network reaches `serve` from a loopback or private address, which
+the limit per address does not apply to; for a proxy on a public address
+see the note in [Connection limit](#connection-limit), and for HTTPS see
+[HTTPS and a custom domain](#https-and-a-custom-domain).
+
 ### Timeouts
 
 A connection that is slow or silent loses its place after a bounded time,
 so the connections of the limit above free themselves even if their
-clients never go away. The values are fixed; there is no setting for them.
+clients never go away. Every value is a setting ([Limits of `serve`](?page=configuration#limits-of-serve)); the table shows the defaults.
 
 | What | Limit |
 |---|---|

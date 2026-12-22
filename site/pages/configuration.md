@@ -68,6 +68,7 @@ also load a whole instance, from its folder, a ZIP or a public git repository
 | `publicHealthz` | `true` | `serve`: `/healthz` on the site's port; the image's health check keeps working without it ([Switching endpoints off](?page=monitoring#switching-endpoints-off)); `OL_PUBLIC_HEALTHZ` overrides it |
 | `metrics` | `true` | `serve`: `/metrics` on the metrics port, if `OL_METRICS_ADDR` opens one ([Switching endpoints off](?page=monitoring#switching-endpoints-off)); `OL_METRICS` overrides it |
 | `detailedStatus` | `true` | `serve`: the detailed `/healthz` on the metrics port, if `OL_METRICS_ADDR` opens one ([Switching endpoints off](?page=monitoring#switching-endpoints-off)); `OL_DETAILED_STATUS` overrides it |
+| `headerTimeoutSeconds`, `bodyTimeoutSeconds`, `idleTimeoutSeconds`, `stallTimeoutSeconds`, `crowdedStallTimeoutSeconds`, `minRateGraceSeconds`, `minRateBytesPerSecond`, `maxHeaderBytes`, `logClientIp` | see table | `serve`: timeouts, size limits and client address logging of the site's port ([Limits of `serve`](#limits-of-serve)) |
 | `showVersion` | `false` | show the running openLitfass version in the footer ([Version in the footer](?page=updating#version-in-the-footer)) |
 | `fuzzyMerge` | `false` | also merge events from different sources whose titles are worded differently ([Differently worded titles](?page=sources#differently-worded-titles)) |
 
@@ -154,6 +155,8 @@ variables have a matching command-line flag.
 | `OL_PUBLIC_HEALTHZ` | – | `instance.json` `publicHealthz` (`true`) | `serve`: `/healthz` on the site's port ([Switching endpoints off](?page=monitoring#switching-endpoints-off)) |
 | `OL_METRICS` | – | `instance.json` `metrics` (`true`) | `serve`: `/metrics` on the metrics port ([Switching endpoints off](?page=monitoring#switching-endpoints-off)) |
 | `OL_DETAILED_STATUS` | – | `instance.json` `detailedStatus` (`true`) | `serve`: the detailed `/healthz` on the metrics port ([Switching endpoints off](?page=monitoring#switching-endpoints-off)) |
+| `OL_HEADER_TIMEOUT`, `OL_BODY_TIMEOUT`, `OL_IDLE_TIMEOUT`, `OL_STALL_TIMEOUT`, `OL_CROWDED_STALL_TIMEOUT`, `OL_MIN_RATE_GRACE`, `OL_MIN_RATE`, `OL_MAX_HEADER_BYTES` | – | the matching `instance.json` fields | `serve`: timeouts and size limits of the site's port ([Limits of `serve`](#limits-of-serve)) |
+| `OL_LOG_CLIENT_IP` | `-log-client-ip` | `instance.json` `logClientIp` (`truncated`) | `serve`: client addresses in the log: `full`, `truncated` or `off` ([Limits of `serve`](#limits-of-serve)) |
 | `OL_UPDATE_CHECK` | – | `true` | `fetch`, `serve`: look for a newer release and log it ([Update check](?page=updating#update-check)) |
 | `OL_AUTH_<NAME>` | – | – | `fetch`, `serve`: credentials of a source that names the variable in `authEnv`, as `basic:<user>:<password>` or `bearer:<token>`; one variable per source ([Sources with credentials](?page=sources#sources-with-credentials)) |
 
@@ -171,6 +174,35 @@ to 1048576, `fetchIntervalMinutes` and `fetchTimeoutMinutes` up to 525600, the
 other limits up to 1000000. `OL_MAX_EVENTS_PER_SOURCE`, `OL_MAX_CONNECTIONS`
 and `OL_HTTP_CACHE_MAX_MB` need at least 1, `OL_MAX_CONNECTIONS_PER_CLIENT` at
 least 0. An empty variable counts as not set.
+
+## Limits of `serve`
+
+`serve` protects the site's port with a connection cap and with limits per
+connection. Each one is a setting; the default is the value `serve` used
+before they were settings. Durations in `instance.json` are whole seconds,
+in `OL_` variables Go durations (`30s`, `3m`), each from 1 s to 24 h. They
+follow the usual [precedence](#precedence); an invalid value stops `serve` at
+start.
+
+| Limit | `instance.json` | Variable | Default | Meaning |
+|---|---|---|---|---|
+| Open connections | `maxConnections` | `OL_MAX_CONNECTIONS` | `256` | most connections held open on the site's port at a time; 1 to 1000000 ([Connection limit](?page=setup#connection-limit)) |
+| Connections per address | `maxConnectionsPerClient` | `OL_MAX_CONNECTIONS_PER_CLIENT` | `16` | most connections one public client address may hold while the port is crowded; `0` = no limit; up to 1000000 |
+| Slots kept free | – | – | 1/16 of the connections | the share kept for new clients; fixed |
+| Request line and headers | `headerTimeoutSeconds` | `OL_HEADER_TIMEOUT` | `10s` | time a client has for the request line and headers |
+| Request body | `bodyTimeoutSeconds` | `OL_BODY_TIMEOUT` | `10s` | time for a request body (the site takes no uploads) |
+| Idle connection | `idleTimeoutSeconds` | `OL_IDLE_TIMEOUT` | `3m` | how long a keep-alive connection may wait for its next request; keep it above the idle timeout of your reverse proxy |
+| One write | `stallTimeoutSeconds` | `OL_STALL_TIMEOUT` | `30s` | time one write to a client may take; a client that stops reading is cut off |
+| One write while crowded | `crowdedStallTimeoutSeconds` | `OL_CROWDED_STALL_TIMEOUT` | `5s` | replaces the stall timeout while the port is crowded |
+| Pace: grace | `minRateGraceSeconds` | `OL_MIN_RATE_GRACE` | `1m` | time before the minimum rate applies to a response |
+| Pace: rate | `minRateBytesPerSecond` | `OL_MIN_RATE` | `8192` | bytes per second a response must average after the grace period; 1 to 1073741824 |
+| Header size | `maxHeaderBytes` | `OL_MAX_HEADER_BYTES` | `65536` | size limit of the request line and headers; 1024 to 16777216 |
+| Client address in the log | `logClientIp` | `OL_LOG_CLIENT_IP`, flag `-log-client-ip` | `truncated` | `full`, `truncated` (IPv4 to /24, IPv6 to /48, for example `203.0.113.0/24`) or `off` (the log line gives only the count) |
+
+Raise the pace limits only for visitors on very slow links; lower them to
+free slots sooner. See [Timeouts](?page=setup#timeouts) for what they mean
+together and [Run behind a reverse proxy](?page=setup#run-behind-a-reverse-proxy)
+for where `serve` belongs.
 
 ## Precedence
 
@@ -232,7 +264,7 @@ an empty list.
 ### build-site
 
 ```sh
-build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [instance-dir]
+build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [-log-client-ip full|truncated|off] [instance-dir]
 ```
 
 Builds the static site into `-out` (default `<instance>/public`) from the
@@ -243,7 +275,7 @@ directory first, but only if it created it itself (marker file
 ### serve
 
 ```sh
-serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [instance-dir]
+serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [-log-client-ip full|truncated|off] [instance-dir]
 ```
 
 Fetches and builds in a loop and serves the site and a minimal `/healthz`;
