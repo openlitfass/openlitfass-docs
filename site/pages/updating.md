@@ -93,8 +93,8 @@ run of the [Image workflow](https://github.com/schreibtischhelden/openlitfass/ac
    With Compose: `docker compose pull && docker compose up -d`.
 5. Check `data/events.json`, the source status and the site.
 
-The version in use is reported by the metric `openlitfass_info{version}` and
-in the first log line of `serve`.
+The version in use is reported by `fetch`, `build-site` and `serve` with `-version`, by the metric `openlitfass_info{version}` and
+in the first log line of `serve`, which also shows the commit, commit time and build time.
 
 ## Upgrade notes
 
