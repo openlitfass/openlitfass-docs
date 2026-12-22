@@ -167,7 +167,7 @@ docker run -d --name my-calendar --restart unless-stopped \
   the previous version online;
 - writes to the instance directory like `fetch` does: `data/`, the `status`
   field of each source, deletion of expired inbox files;
-- answers health checks at `/healthz`; with `OL_METRICS_ADDR` it also
+- answers health checks at `/healthz` (readiness) and `/livez` (liveness); with `OL_METRICS_ADDR` it also
   serves the detailed status and Prometheus metrics on a second port that
   is not meant to be public ([Monitoring](?page=monitoring)).
 
@@ -407,6 +407,9 @@ its own inside the container, `OL_HEALTH_ADDR`), so
 `docker compose ps` shows whether the instance is healthy. Metrics and the
 detailed status exist only because `OL_METRICS_ADDR` is set; leave it and
 the `9090` port mapping out if you do not need them.
+
+On shutdown (`docker compose stop`) `/healthz` answers `503` at once; `/livez`
+always answers `200` while the process runs ([Liveness and readiness](?page=monitoring#liveness-and-readiness)).
 
 ## Next steps
 

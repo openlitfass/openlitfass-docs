@@ -88,7 +88,7 @@ owner of the directory ([File permissions](?page=setup#file-permissions)).
 
 ## /healthz returns 503
 
-The first build is not online yet. Right after start, `serve` builds from
+The first build is not online yet, or `serve` is shutting down. Right after start, `serve` builds from
 the existing data within seconds; if it stays at 503, the log shows why the
 build fails (for example an invalid `places.json` or `categories.json`).
 

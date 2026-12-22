@@ -13,6 +13,7 @@ names, errors, metrics) is served on a second port that you switch on with
 | | Public port (`OL_LISTEN_ADDR`, 8080) | Metrics port (`OL_METRICS_ADDR`) |
 |---|---|---|
 | `/healthz` | `200` or `503`, `{"serving":true}` | `200` or `503`, full status |
+| `/livez` | `200`, `{"alive":true}` | `404` |
 | `/metrics` | `404` | Prometheus metrics |
 
 Without `OL_METRICS_ADDR` the second port does not exist: there are no
@@ -28,7 +29,7 @@ default.
 
 | `instance.json` | Variable | Switched off |
 |---|---|---|
-| `publicHealthz` | `OL_PUBLIC_HEALTHZ` | `/healthz` on the public port answers `404`, like any missing page |
+| `publicHealthz` | `OL_PUBLIC_HEALTHZ` | `/healthz` and `/livez` on the public port answer `404`, like any missing page |
 | `metrics` | `OL_METRICS` | `/metrics` on the metrics port answers `404` |
 | `detailedStatus` | `OL_DETAILED_STATUS` | `/healthz` on the metrics port answers `404` |
 
@@ -81,7 +82,8 @@ nothing more:
 ```
 
 It answers `503 Service Unavailable` with `{"serving":false}` until the
-first build is online, then `200`. A failing source does not make the
+first build is online, then `200`, and `503` again once shutdown starts
+([Liveness and readiness](?page=monitoring#liveness-and-readiness)). A failing source does not make the
 instance unhealthy.
 
 The site's port holds a limited number of connections
@@ -97,6 +99,36 @@ port where they can reach it. If `8081` is taken, which can happen with
 host networking, set `OL_HEALTH_ADDR` to another `host:port`, or to
 nothing: then the port is not opened and the `HEALTHCHECK` uses the
 site's port.
+
+### Liveness and readiness
+
+`/healthz` is the readiness check: it answers `503` as soon as `serve`
+starts to shut down (on `SIGTERM` or `SIGINT`), so a load balancer stops
+sending visitors while open requests finish. It stays `503` until the
+process ends.
+
+`GET /livez` is the liveness check: it answers `200` with
+`{"alive":true}` as long as the process runs, before the first build and
+during shutdown. It is served on the same ports as the minimal
+`/healthz` (the site's port and the `OL_HEALTH_ADDR` port) and is removed
+together with it by `publicHealthz` ([Switching endpoints
+off](?page=monitoring#switching-endpoints-off)). Use it to decide whether
+to restart a container, never `/healthz`: a restart would not make a
+missing first build or a shutdown go away.
+
+A Compose service restarts on its own and needs no probe for this. In
+Kubernetes:
+
+```yaml
+livenessProbe:
+  httpGet: {path: /livez, port: 8080}
+readinessProbe:
+  httpGet: {path: /healthz, port: 8080}
+```
+
+The image's `HEALTHCHECK` keeps asking `/healthz`. With a Compose
+`healthcheck:` of your own, `/livez` is the one that never fails while the
+process runs.
 
 On the metrics port, `GET /healthz` returns the full state of `serve` with
 the same status codes:
