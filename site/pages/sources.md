@@ -30,6 +30,10 @@ order, and builds one fetcher per file according to its `type`:
   previous run, matched by the file name without `.json`: a file whose
   `"name"` differs from its file name loses its events until it is repaired.
   Its `status` is not written, as the file may be broken.
+- A field the core does not know, such as `"auth_env"` instead of `"authEnv"`
+  (also inside `mapping`, `extract`, `steps` and other nested objects), makes
+  the file invalid in the same way; the log line names the field path. See
+  [Unknown fields are errors](?page=configuration#unknown-fields-are-errors).
 - If `sources/` exists but cannot be listed (permissions, a broken mount),
   every source of the previous run keeps its upcoming events, the inbox is
   read as usual and the log has an `error:` line. A missing `sources/` means
@@ -495,6 +499,11 @@ Rules:
   `nextPath` page or a link collected by a [step](?page=source-types#steps)
   that leads to another host, `www.` twin included, goes without them.
   `robots.txt` and `tdmrep.json` are requested without them too.
+- **A missing variable is an error.** If the variable is unset or empty, the
+  log has an `error:` line that names the source and the variable, at the
+  start of `fetch` and `serve` and at every run. The source then fails
+  without a request and shows the failure in `status.lastError`; it never
+  goes out without its credentials.
 - **Never stored or shown.** Requests with credentials bypass the
   [HTTP cache](#http-cache). The value appears in no log line, error or
   source `status`; they show only the variable's name.
@@ -679,8 +688,8 @@ shows up in `git diff` of the source file, without searching CI logs. The
 workflow commits the status together with the data.
 
 > **Note:** when the status is written back, the file is re-serialised: the
-> fields appear in a fixed order and **unknown keys are removed**. Keep notes
-> about a source in a separate file, not in unknown JSON fields.
+> fields appear in a fixed order. Keep notes about a source in a separate
+> file: unknown JSON fields are not allowed.
 
 To pause a source, set `"disabled": true`: no fetch attempt and no status
 update take place until you remove it.
