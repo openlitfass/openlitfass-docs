@@ -69,6 +69,8 @@ also load a whole instance, from its folder, a ZIP or a public git repository
 | `metrics` | `true` | `serve`: `/metrics` on the metrics port, if `OL_METRICS_ADDR` opens one ([Switching endpoints off](?page=monitoring#switching-endpoints-off)); `OL_METRICS` overrides it |
 | `detailedStatus` | `true` | `serve`: the detailed `/healthz` on the metrics port, if `OL_METRICS_ADDR` opens one ([Switching endpoints off](?page=monitoring#switching-endpoints-off)); `OL_DETAILED_STATUS` overrides it |
 | `headerTimeoutSeconds`, `bodyTimeoutSeconds`, `idleTimeoutSeconds`, `stallTimeoutSeconds`, `crowdedStallTimeoutSeconds`, `minRateGraceSeconds`, `minRateBytesPerSecond`, `maxHeaderBytes`, `logClientIp` | see table | `serve`: timeouts, size limits and client address logging of the site's port ([Limits of `serve`](#limits-of-serve)) |
+| `logFormat` | `text` | format of the log of every command: `text` (one `key=value` line per record) or `json` (one JSON object per line) ([Logs](?page=monitoring#logs)); `OL_LOG_FORMAT` overrides it |
+| `logLevel` | `info` | lowest level the log shows: `debug`, `info`, `warn` or `error` ([Logs](?page=monitoring#logs)); `OL_LOG_LEVEL` overrides it |
 | `showVersion` | `false` | show the running openLitfass version in the footer ([Version in the footer](?page=updating#version-in-the-footer)) |
 | `fuzzyMerge` | `false` | also merge events from different sources whose titles are worded differently ([Differently worded titles](?page=sources#differently-worded-titles)) |
 
@@ -157,6 +159,8 @@ variables have a matching command-line flag.
 | `OL_DETAILED_STATUS` | – | `instance.json` `detailedStatus` (`true`) | `serve`: the detailed `/healthz` on the metrics port ([Switching endpoints off](?page=monitoring#switching-endpoints-off)) |
 | `OL_HEADER_TIMEOUT`, `OL_BODY_TIMEOUT`, `OL_IDLE_TIMEOUT`, `OL_STALL_TIMEOUT`, `OL_CROWDED_STALL_TIMEOUT`, `OL_MIN_RATE_GRACE`, `OL_MIN_RATE`, `OL_MAX_HEADER_BYTES` | – | the matching `instance.json` fields | `serve`: timeouts and size limits of the site's port ([Limits of `serve`](#limits-of-serve)) |
 | `OL_LOG_CLIENT_IP` | `-log-client-ip` | `instance.json` `logClientIp` (`truncated`) | `serve`: client addresses in the log: `full`, `truncated` or `off` ([Limits of `serve`](#limits-of-serve)) |
+| `OL_LOG_FORMAT` | `-log-format` | `instance.json` `logFormat` (`text`) | `fetch`, `build-site`, `serve`: log format, `text` or `json` ([Logs](?page=monitoring#logs)) |
+| `OL_LOG_LEVEL` | `-log-level` | `instance.json` `logLevel` (`info`) | `fetch`, `build-site`, `serve`: lowest log level, `debug`, `info`, `warn` or `error` ([Logs](?page=monitoring#logs)) |
 | `OL_UPDATE_CHECK` | – | `true` | `fetch`, `serve`: look for a newer release and log it ([Update check](?page=updating#update-check)) |
 | `OL_AUTH_<NAME>` | – | – | `fetch`, `serve`: credentials of a source that names the variable in `authEnv`, as `basic:<user>:<password>` or `bearer:<token>`; one variable per source ([Sources with credentials](?page=sources#sources-with-credentials)) |
 
