@@ -180,7 +180,7 @@ variables have a matching command-line flag.
 | `OL_HEADER_TIMEOUT`, `OL_BODY_TIMEOUT`, `OL_IDLE_TIMEOUT`, `OL_STALL_TIMEOUT`, `OL_CROWDED_STALL_TIMEOUT`, `OL_MIN_RATE_GRACE`, `OL_MIN_RATE`, `OL_MAX_HEADER_BYTES` | – | the matching `instance.json` fields | `serve`: timeouts and size limits of the site's port ([Limits of `serve`](#limits-of-serve)) |
 | `OL_LOG_CLIENT_IP` | `-log-client-ip` | `instance.json` `logClientIp` (`truncated`) | `serve`: client addresses in the log: `full`, `truncated` or `off` ([Limits of `serve`](#limits-of-serve)) |
 | `OL_UPDATE_CHECK` | – | `true` | `fetch`, `serve`: look for a newer release and log it ([Update check](?page=updating#update-check)) |
-| `OL_AUTH_<NAME>` | – | – | `fetch`, `serve`: credentials of a source that names the variable in `authEnv`, as `basic:<user>:<password>` or `bearer:<token>`; one variable per source ([Sources with credentials](?page=sources#sources-with-credentials)) |
+| `OL_AUTH_<NAME>` | – | – | `fetch`, `serve`: credentials of a source that names the variable in `authEnv`, as `basic:<user>:<password>` or `bearer:<token>`; one variable per source; `OL_AUTH_<NAME>_FILE` names a file with the credentials instead ([Sources with credentials](?page=sources#sources-with-credentials)) |
 
 An invalid value on any layer (a flag, an `OL_` variable or `instance.json`)
 stops `fetch`, `build-site` and `serve` at start with exit code 2. The

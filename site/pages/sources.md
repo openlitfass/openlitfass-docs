@@ -462,7 +462,7 @@ to it with credentials of its own. Try first to get a public feed or an iCal
 export; credentials are for the cases where the publisher prefers to grant
 access instead.
 
-The source names an environment variable in `authEnv`. The credentials
+The source names an environment variable in `authEnv` (or a file, see [below](#credentials-from-a-file)). The credentials
 themselves are never written into a source file or `instance.json`: instance
 repositories are usually public. Each source can have its own variable.
 
@@ -514,6 +514,41 @@ Rules:
   says *credentials rejected*, and the events of the last successful run
   stay. Check the value with the publisher. If the answer came from a host
   the credentials are not sent to, the message says so.
+
+### Credentials from a file
+
+Instead of the variable, `<authEnv>_FILE` can name a file that holds the
+credentials, in the same format. This fits Docker and Kubernetes secrets,
+which are mounted as files. For `"authEnv": "OL_AUTH_VERANSTALTER"` set
+`OL_AUTH_VERANSTALTER_FILE=/run/secrets/veranstalter`; the source file stays
+unchanged.
+
+```yaml
+services:
+  openlitfass:
+    image: ghcr.io/schreibtischhelden/openlitfass
+    volumes:
+      - ./instance:/instance
+    environment:
+      OL_AUTH_VERANSTALTER_FILE: /run/secrets/veranstalter
+    secrets:
+      - veranstalter
+
+secrets:
+  veranstalter:
+    file: ./secrets/veranstalter.txt
+```
+
+- **Read at every fetch.** A rotated secret is picked up by the next run,
+  without a restart.
+- **Trailing whitespace is dropped,** a final line break included.
+- **Only one of the two.** If both the variable and `<authEnv>_FILE` are
+  set, the source fails with an error that names both; nothing is guessed.
+- **Outside the instance directory.** A file inside it is refused, because
+  instance repositories are usually public (symbolic links are resolved).
+- **Missing, empty or unreadable file** is an `error:` line that names the
+  source and the path, at every run; the source fails without a request.
+  The content never appears in a log line, error or status.
 
 The opt-out signals still apply: `robots.txt`, TDM reservations and
 noindex are checked as for any other source, unless the publisher's grant
