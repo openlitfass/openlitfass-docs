@@ -305,8 +305,9 @@ systems such as Loki or Elasticsearch:
 ```
 
 In `json`, `duration` is in nanoseconds. Text from outside, such as the
-error message of a publisher's server, is escaped by both formats and cut
-after 500 bytes, so it cannot forge log lines.
+error message of a publisher's server, is cut after 500 bytes, and its
+control characters and line breaks are replaced with `�` (U+FFFD), so it
+cannot forge log lines.
 
 ### Levels
 
