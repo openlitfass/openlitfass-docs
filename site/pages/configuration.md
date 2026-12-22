@@ -44,7 +44,7 @@ also load a whole instance, from its folder, a ZIP or a public git repository
 | `title` | `name` | the page `<title>` |
 | `description` | – | `<meta name="description">` and link previews |
 | `baseUrl` | – | public address of the site; needed for the sitemap and canonical URLs, and the fallback link (`baseUrl/#<id>`) for events without their own URL |
-| `timezone` | `Europe/Berlin` | IANA time zone of all event times |
+| `timezone` | `Europe/Berlin` | IANA time zone of all event times and of "today"; an unknown zone stops `fetch`, `build-site` and `serve` at start |
 | `language` | `de` | `<html lang>` |
 | `themeColor` | – | browser theme colour and PWA colours; also the background of the generated favicon |
 | `shortName` | `name` | name below the app icon when installed (about 12 characters) |

@@ -18,7 +18,7 @@ openlitfass/
     internal/server/      HTTP server of serve: connection cap, timeouts, health, metrics
     internal/update/      daily check for a newer release (log only)
     internal/instance/    loads <instance>/instance.json, knows the paths
-    internal/model/       event schema, instance time zone (model.Local)
+    internal/model/       event schema, instance time zone and clock (model.Clock)
     internal/config/      loads <instance>/sources/*.json, writes the status back
     internal/mapping/     dot paths and the field-mapping engine
     internal/htmlsel/     small CSS selector engine for html sources
@@ -218,10 +218,11 @@ authentication):
 2. Implement the `Source` interface: `Name()` and
    `Fetch(ctx) ([]model.Event, error)`.
 3. Register it at the end of `All()` in `internal/sources/source.go` with
-   `append(all, harden(withCommonFilters(...)))`, so it gets the same
+   `append(all, harden(withCommonFilters(..., clk)))`, so it gets the same
    timeout, panic recovery, filters and status tracking as the built-in
    types.
-4. Use `model.LocalParts(t)` for times, and always set `Price` explicitly:
+4. Take the `model.Clock` that `All()` passes in: its `Now` instead of
+   `time.Now`, its `LocalParts(t)` for times. Always set `Price` explicitly:
    the zero value would show as "null €".
 
 Prefer extending a generic type (a new mapping option, a selector feature)
