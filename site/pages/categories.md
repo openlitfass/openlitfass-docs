@@ -157,8 +157,8 @@ regular expression instead:
 - `categoryRules` set the main category after `categoryMap` and before the
   `categories` allowlist and `include`/`exclude`, so the filters see the
   final category ([order of processing](#order-of-processing)).
-- Rules with an unknown field, an invalid regular expression or an empty
-  `category` are logged and skipped.
+- Rules with an unknown field or an empty `category` are logged and skipped.
+  An invalid regular expression fails the source.
 - Use word boundaries (`\b`, written `\\b` in JSON) to avoid false matches:
   "Aufführung" must not match "Führung".
 - Go's regular expressions have no lookahead. To protect a category from

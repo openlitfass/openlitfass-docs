@@ -128,7 +128,10 @@ Filters apply after fetching and mapping, the same way for every source type.
   `location` (name and address), `organizer`, `description` and
   (deprecated, use `categoryFilter`) `category`.
   Regular expressions use Go syntax; `(?i)` makes them case-insensitive.
-  Invalid rules are logged and skipped.
+  A regular expression that is not valid fails the source: the error names
+  the source, the rule and the compile error and shows in `status.lastError`,
+  and the source keeps its previous events. A rule with an unknown field is
+  logged and skipped.
 - **Past events are always dropped.** This is not configurable.
 
 The `include` example above takes, from a city-wide calendar, only what
