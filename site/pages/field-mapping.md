@@ -68,6 +68,12 @@ For "21.11.26 Jazz … | &lt;h4&gt;20 Uhr, Aula&lt;/h4&gt;…" this yields
 saves one level of escaping in JSON. The same rules apply to `regex` in the
 `extract` block of HTML sources.
 
+A regular expression that is not valid (in `regex`, `amountRegex`,
+`advanceRegex` or `doorRegex`) fails the source: the error names the source,
+the rule and the compile error and shows in `status.lastError`, and the
+source keeps its previous events. A valid expression that does not match is
+no error; the value stays empty or the `default` applies.
+
 ## Target fields
 
 All target fields are optional, but an event needs at least a title and a

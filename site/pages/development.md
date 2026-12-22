@@ -90,7 +90,9 @@ scripts/check.sh              # everything, in this order:
 scripts/check.sh fmt          # gofmt
 scripts/check.sh vet          # go vet
 scripts/check.sh lint         # golangci-lint, configured in .golangci.yml
-scripts/check.sh test         # go test -race
+scripts/check.sh tidy         # go mod tidy -diff
+scripts/check.sh verify       # go mod verify
+scripts/check.sh test         # go test -race -shuffle=on, prints the coverage total
 scripts/check.sh js           # front-end unit tests, node --test
 scripts/check.sh smoke        # build-site against example-instance/
 scripts/check.sh vuln         # govulncheck
@@ -104,9 +106,9 @@ scripts/check.sh fuzz         # every fuzz target for 30 seconds, see Fuzzing
 `workflows`, `image`, `pushed` and `fuzz` are not part of the default run.
 `pushed` scans the image named in `CHECK_IMAGE`, for example
 `CHECK_IMAGE=ghcr.io/schreibtischhelden/openlitfass:edge scripts/check.sh pushed`. The Go version
-follows `backend/go.mod`; golangci-lint and govulncheck are pinned at the
-top of the script, the other tool images (actionlint, zizmor, Trivy, Node)
-by digest in `scripts/check-tools/Dockerfile`.
+comes from the image `golang` in `scripts/check-tools/Dockerfile` (it must match `backend/go.mod`); govulncheck is pinned at the
+top of the script, the tool images (golang, golangci-lint, actionlint, zizmor, Trivy, Node)
+are pinned by version and digest in `scripts/check-tools/Dockerfile`, which Dependabot updates. Coverage is shown, not enforced.
 
 `.golangci.yml` enables, besides the standard linters, `gosec`, `bodyclose`,
 `noctx`, `errorlint`, `revive`, `unconvert`, `gocritic`, `perfsprint` and
