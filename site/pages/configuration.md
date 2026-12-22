@@ -18,6 +18,28 @@ also load a whole instance, from its folder, a ZIP or a public git repository
 | `holidays.json` | optional: named day lists | [Event inbox](?page=inbox#day-lists-holidaysjson) |
 | `site/` | styling, logo, icons, legal pages | [Theming](?page=theming) |
 
+### Unknown fields are errors
+
+Every field the core does not know is an error, in every file above except
+`holidays.json` (whose keys are the names of day lists). A misspelt name such
+as `"auth_env"` instead of `"authEnv"` would otherwise have no effect and no
+message. The log line starts with `error:` and names the file and the path of
+the field, for example `unknown field "mapping.title.paht"`; all unknown
+fields of a file are listed in one line. What happens then is what happens to
+any other invalid file of that kind:
+
+| File | Consequence |
+|---|---|
+| `instance.json` | `fetch`, `build-site` and `serve` stop at start with exit code 2 |
+| `sources/*.json` | the source is skipped and keeps its events of the previous run, see [Sources](?page=sources#how-sources-are-loaded) |
+| `inbox/*.json` | the file is left in place and gives no events until it is fixed |
+| `categories.json` | `fetch` stops before fetching |
+| `places.json` | as for any other invalid `places.json` (see [Places](?page=places)) |
+
+Fields the core writes itself, such as the `status` of a source, are known.
+Names are matched case-insensitively, as before. Notes, `$schema` or other
+extra keys do not belong in these files: keep notes in a separate file.
+
 ## instance.json
 
 ```json
@@ -162,7 +184,7 @@ variables have a matching command-line flag.
 | `OL_LOG_FORMAT` | `-log-format` | `instance.json` `logFormat` (`text`) | `fetch`, `build-site`, `serve`: log format, `text` or `json` ([Logs](?page=monitoring#logs)) |
 | `OL_LOG_LEVEL` | `-log-level` | `instance.json` `logLevel` (`info`) | `fetch`, `build-site`, `serve`: lowest log level, `debug`, `info`, `warn` or `error` ([Logs](?page=monitoring#logs)) |
 | `OL_UPDATE_CHECK` | – | `true` | `fetch`, `serve`: look for a newer release and log it ([Update check](?page=updating#update-check)) |
-| `OL_AUTH_<NAME>` | – | – | `fetch`, `serve`: credentials of a source that names the variable in `authEnv`, as `basic:<user>:<password>` or `bearer:<token>`; one variable per source ([Sources with credentials](?page=sources#sources-with-credentials)) |
+| `OL_AUTH_<NAME>` | – | – | `fetch`, `serve`: credentials of a source that names the variable in `authEnv`, as `basic:<user>:<password>` or `bearer:<token>`; one variable per source; `OL_AUTH_<NAME>_FILE` names a file with the credentials instead ([Sources with credentials](?page=sources#sources-with-credentials)) |
 
 An invalid value on any layer (a flag, an `OL_` variable or `instance.json`)
 stops `fetch`, `build-site` and `serve` at start with exit code 2. The
