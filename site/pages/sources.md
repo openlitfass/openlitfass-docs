@@ -24,7 +24,7 @@ order, and builds one fetcher per file according to its `type`:
 - The file name without `.json` becomes the **source name**, unless the file
   sets `"name"`. The name identifies the source in logs, metrics and
   `data/events.json`; keep it stable.
-- A file that is unreadable, empty or invalid is skipped with an `error:`
+- A file that is unreadable, empty or invalid is skipped with an `error`
   log line that names the source and the file; the other sources still run.
   The skipped source counts as failed and keeps its upcoming events from the
   previous run, matched by the file name without `.json`: a file whose
@@ -36,7 +36,7 @@ order, and builds one fetcher per file according to its `type`:
   [Unknown fields are errors](?page=configuration#unknown-fields-are-errors).
 - If `sources/` exists but cannot be listed (permissions, a broken mount),
   every source of the previous run keeps its upcoming events, the inbox is
-  read as usual and the log has an `error:` line. A missing `sources/` means
+  read as usual and the log has an `error` line. A missing `sources/` means
   no sources and logs a warning.
 
 ## Adding a source
@@ -500,7 +500,7 @@ Rules:
   that leads to another host, `www.` twin included, goes without them.
   `robots.txt` and `tdmrep.json` are requested without them too.
 - **A missing variable is an error.** If the variable is unset or empty, the
-  log has an `error:` line that names the source and the variable, at the
+  log has a line with level `error` that names the source and the variable, at the
   start of `fetch` and `serve` and at every run. The source then fails
   without a request and shows the failure in `status.lastError`; it never
   goes out without its credentials.
@@ -546,7 +546,7 @@ secrets:
   set, the source fails with an error that names both; nothing is guessed.
 - **Outside the instance directory.** A file inside it is refused, because
   instance repositories are usually public (symbolic links are resolved).
-- **Missing, empty or unreadable file** is an `error:` line that names the
+- **Missing, empty or unreadable file** is a log line with level `error` that names the
   source and the path, at every run; the source fails without a request.
   The content never appears in a log line, error or status.
 

@@ -275,13 +275,61 @@ groups:
 
 ## Logs
 
-All commands log to standard output and standard error: every source with
-its number of events or its error, skipped files, unknown categories,
-unresolved place references, and a warning when a newer release is
-available ([Update check](?page=updating#update-check)). With Docker:
+All commands log to standard error: every source with its number of events
+or its error, skipped files, unknown categories, unresolved place
+references, and a warning when a newer release is available
+([Update check](?page=updating#update-check)). With Docker:
 
 ```sh
 docker logs --since 6h my-calendar
 ```
 
 With GitHub Actions, the log of each run is in the *Actions* tab.
+
+### Format
+
+Each line is one record: a time, a level, a fixed message and the data as
+fields. The default format is `text`:
+
+```text
+time=2026-12-22T22:10:17.285Z level=INFO msg="source fetched" source=kino-toni events=82 cache_hits=0 duration=2.35s
+time=2026-12-22T22:10:17.290Z level=ERROR msg="source failed" source=brotfabrik duration=30s err="fetch https://example.org/feed: unexpected status 503 Service Unavailable"
+```
+
+With `json` (`OL_LOG_FORMAT=json`, `instance.json` `logFormat`, flag
+`-log-format`) each line is a JSON object with the same fields, for log
+systems such as Loki or Elasticsearch:
+
+```json
+{"time":"2026-12-22T22:10:17.285Z","level":"INFO","msg":"source fetched","source":"kino-toni","events":82,"cache_hits":0,"duration":2350000000}
+```
+
+In `json`, `duration` is in nanoseconds. Text from outside, such as the
+error message of a publisher's server, is cut after 500 bytes, and its
+control characters and line breaks are replaced with `�` (U+FFFD), so it
+cannot forge log lines.
+
+### Levels
+
+| Level | Meaning |
+|---|---|
+| `error` | a failed source or run, a broken source or inbox file, a failed build |
+| `warn` | likely misconfiguration, or input that was ignored or cut: an `OL_` variable that differs from `instance.json`, dropped items, deprecated fields, a newer release |
+| `info` | normal progress: the settings, each source with its events, the files written, the site built |
+| `debug` | details, such as the number of static pages, place pages and sitemap entries |
+
+`OL_LOG_LEVEL` (`instance.json` `logLevel`, flag `-log-level`) sets the
+lowest level shown; the default is `info`. An invalid format or level stops
+the command at start with exit code 2.
+
+### Main fields
+
+| Field | Meaning |
+|---|---|
+| `source` | name of the source |
+| `file`, `dir` | file or directory in the instance |
+| `url` | address of a request, without credentials |
+| `err` | the error, cut after 500 bytes |
+| `duration` | time a source took |
+| `events`, `count` | number of events or items |
+| `latest_client` | client address of the [connection limit](?page=setup#connection-limit), as `OL_LOG_CLIENT_IP` allows |

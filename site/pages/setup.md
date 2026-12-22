@@ -210,7 +210,7 @@ once a minute, with the number of connections and the latest address, for
 example:
 
 ```text
-warning: connection limit: turned away 37 connection(s) with 503 since the last report, the latest from 203.0.113.0/24, …
+level=WARN msg="connection limit: connections turned away with 503 since the last report, …" refused=37 max_connections_per_client=16 latest_client=203.0.113.0/24
 ```
 
 If that network belongs to your CDN or proxy, set the limit to `0`. By default the log names only the network of the client (IPv4 /24, IPv6 /48); `OL_LOG_CLIENT_IP` (`instance.json` `logClientIp`, flag `-log-client-ip`) switches to `full` addresses or `off`, which leaves out the address. The line is a warning: nothing is broken, but the limit probably does not suit your set-up. The

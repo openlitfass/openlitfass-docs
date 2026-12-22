@@ -112,7 +112,7 @@ A release build of openLitfass checks for a newer release and writes the
 result to the log only:
 
 ```text
-warning: openLitfass 0.11.0 is available, this instance runs 0.10.0 - see https://github.com/schreibtischhelden/openlitfass/releases/tag/v0.11.0
+level=WARN msg="newer openLitfass release available" latest=0.11.0 running=0.10.0 url=https://github.com/schreibtischhelden/openlitfass/releases/tag/v0.11.0
 ```
 
 - `serve` checks a minute after it starts and then once a day; `fetch`
