@@ -193,10 +193,24 @@ such as `name` and `timezone` stay in `instance.json`.
 The image contains three commands. Without arguments it runs
 `serve /instance`.
 
+All three commands accept `-version` and `-h`:
+
+- `-version` prints the version, commit, commit time and build time to
+  standard output and exits with 0, for example
+  `openLitfass v0.15.0 (commit 1a2b3c4, committed 2026-12-21T18:04:00Z, built 2026-12-22T09:12:00Z)`.
+  Local builds without build arguments show `dev` and `unknown`; images built
+  from `main` show `main`.
+- `-h` (or `-help`) prints the usage and exits with 0. An unknown flag prints
+  the usage to standard error and exits with 2.
+
+```sh
+docker run --rm ghcr.io/schreibtischhelden/openlitfass:edge fetch -version
+```
+
 ### fetch
 
 ```sh
-fetch [instance-dir]
+fetch [-version] [instance-dir]
 ```
 
 Fetches all sources and the inbox and writes `data/events.json`,
@@ -208,7 +222,7 @@ an empty list.
 ### build-site
 
 ```sh
-build-site [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [instance-dir]
+build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [instance-dir]
 ```
 
 Builds the static site into `-out` (default `<instance>/public`) from the
@@ -219,7 +233,7 @@ directory first, but only if it created it itself (marker file
 ### serve
 
 ```sh
-serve [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [instance-dir]
+serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [instance-dir]
 ```
 
 Fetches and builds in a loop and serves the site and a minimal `/healthz`;

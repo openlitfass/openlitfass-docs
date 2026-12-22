@@ -259,6 +259,9 @@ code.
 | `sha-<short>` | every build |
 | `1.2.3`, `1.2`, `latest` | Git tag `v1.2.3` |
 
+The version, commit, commit time and build time shown by `-version` come in as
+build arguments (`VERSION`, `COMMIT`, `COMMIT_TIME`, `BUILD_TIME`), filled by
+`image.yml`; a local `docker build` without them shows `dev` and `unknown`.
 The Go stage cross-compiles on the build machine's architecture, which is
 much faster than emulation. The runtime image is Alpine without `git` or
 `nodejs`, runs as `65532:65532` and has a `HEALTHCHECK`. Both base images
