@@ -10,9 +10,10 @@ The image tag decides how closely an instance follows the core:
 
 | Tag | Gets | For |
 |---|---|---|
-| `:latest` | every commit on `main` | trying new features early |
+| `:latest` | the newest release (never a pre-release) | trying releases without choosing a version |
 | `:0.4` | every patch release of 0.4 | servers that pull by themselves |
 | `:0.4.0` | exactly this release | fully reproducible runs |
+| `:edge`, `:main` | every commit on `main` (same image), unreleased | trying new features early |
 | `:sha-<commit>` | exactly one build of `main` | pinning an unreleased state |
 
 A tag can be moved to another image; a digest (`@sha256:…`) cannot. The
@@ -126,7 +127,7 @@ warning: openLitfass 0.11.0 is available, this instance runs 0.10.0 - see https:
   `update check failed: …` and is tried again with the next check. Fetching
   and serving are not affected.
 - Development builds (version `dev`, images built from `main` such as
-  `:latest` and `:sha-<commit>`) do not check.
+  `:edge`, `:main` and `:sha-<commit>`) do not check.
 - `OL_UPDATE_CHECK=false` switches the check off, for example for an
   instance without internet access besides its sources.
 
@@ -157,7 +158,7 @@ with the installed app may need to close and reopen it once.
 
 ## Security fixes
 
-Security fixes go into `main` and the next release. Instances on `:latest`
+Security fixes go into `main` and the next release. Instances on `:edge`
 receive them with the next run; instances on a pinned tag should move to the
 newest release. With the template's workflow, Dependabot proposes a release
 only after 7 days (cooldown); for a security release, change the `FROM` line

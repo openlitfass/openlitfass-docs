@@ -105,7 +105,7 @@ scripts/check.sh fuzz         # every fuzz target for 30 seconds, see Fuzzing
 
 `workflows`, `image`, `pushed` and `fuzz` are not part of the default run.
 `pushed` scans the image named in `CHECK_IMAGE`, for example
-`CHECK_IMAGE=ghcr.io/schreibtischhelden/openlitfass:latest scripts/check.sh pushed`. The Go version
+`CHECK_IMAGE=ghcr.io/schreibtischhelden/openlitfass:edge scripts/check.sh pushed`. The Go version
 comes from the image `golang` in `scripts/check-tools/Dockerfile` (it must match `backend/go.mod`); govulncheck is pinned at the
 top of the script, the tool images (golang, golangci-lint, actionlint, zizmor, Trivy, Node)
 are pinned by version and digest in `scripts/check-tools/Dockerfile`, which Dependabot updates. Coverage is shown, not enforced.
@@ -253,9 +253,9 @@ code.
 
 | Tag | When |
 |---|---|
-| `latest` | every build of `main` |
+| `main`, `edge` | every build of `main` (same image), unreleased |
 | `sha-<short>` | every build |
-| `1.2.3`, `1.2` | Git tag `v1.2.3` |
+| `1.2.3`, `1.2`, `latest` | Git tag `v1.2.3` |
 
 The Go stage cross-compiles on the build machine's architecture, which is
 much faster than emulation. The runtime image is Alpine without `git` or
