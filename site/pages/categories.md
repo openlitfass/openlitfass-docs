@@ -180,6 +180,7 @@ or map it to an existing category in the source.
 A source can introduce at most 50 new categories per run
 ([limits per source](?page=sources#limits-per-source)); further ones are
 dropped, and events whose main category is one of them move to the fallback
+category.
 
 ## Category groups
 
