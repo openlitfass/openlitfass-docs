@@ -35,6 +35,7 @@ openlitfass/
                           stable IDs, aliases
     internal/writer/      validation, sorting, JSON output
   web/                    front end: index.html, js/, css/, templates/, sw.js
+  e2e/                    browser tests (Playwright), the only place with npm
   example-instance/       template instance, also used by the CI smoke test
   pages/                  project website openlitfass.org
   scripts/check.sh        all checks, as run by CI
@@ -42,7 +43,7 @@ openlitfass/
 ```
 
 The front end is plain JavaScript, HTML and CSS with no framework, no npm
-and no build step. The back end depends only on the Go standard library and
+and no build step (npm is used only by the browser tests in `e2e/`). The back end depends only on the Go standard library and
 `golang.org/x/net`. New dependencies need a good reason.
 
 The site's Content Security Policy (`backend/internal/site/csp.go`) allows
@@ -104,14 +105,15 @@ scripts/check.sh workflows    # actionlint and zizmor on all workflows
 scripts/check.sh image        # build the image, Trivy scan of it and of the Containerfile
 scripts/check.sh pushed       # Trivy scan of a pushed image, amd64 and arm64 (CHECK_IMAGE)
 scripts/check.sh fuzz         # every fuzz target for 30 seconds, see Fuzzing
+scripts/check.sh e2e          # browser tests, see Browser tests
 ```
 
-`workflows`, `image`, `pushed` and `fuzz` are not part of the default run.
+`workflows`, `image`, `pushed`, `fuzz` and `e2e` are not part of the default run.
 `pushed` scans the image named in `CHECK_IMAGE`, for example
 `CHECK_IMAGE=ghcr.io/schreibtischhelden/openlitfass:edge scripts/check.sh pushed`. The Go version
 comes from the image `golang` in `scripts/check-tools/Dockerfile` (it must match `backend/go.mod`); govulncheck is pinned at the
-top of the script, the tool images (golang, golangci-lint, actionlint, zizmor, Trivy, Node, Biome)
-are pinned by version and digest in `scripts/check-tools/Dockerfile`, which Dependabot updates. Coverage is shown, not enforced.
+top of the script, the tool images (golang, golangci-lint, actionlint, zizmor, Trivy, Node, Biome,
+Playwright) are pinned by version and digest in `scripts/check-tools/Dockerfile`, which Dependabot updates. Coverage is shown, not enforced.
 
 `.golangci.yml` enables, besides the standard linters, `gosec`, `bodyclose`,
 `noctx`, `errorlint`, `revive`, `unconvert`, `gocritic`, `perfsprint` and
@@ -147,10 +149,40 @@ node --test "web/js/*.test.js"         # with Node 22 or later installed
 
 A file that is also loaded in the browser exports its functions for Node
 with `module.exports` and otherwise sets a `window.openLitfass…` global.
-`build-site` leaves `*.test.js` out of the published site. Everything that
-touches the page (rendering, events, the geolocation prompt) has no
-automated tests; check it in the browser against the dev server. A test left
-on `only` fails the run (`--test-forbid-only`).
+`build-site` leaves `*.test.js` out of the published site. A test left on
+`only` fails the run (`--test-forbid-only`). The
+[browser tests](#browser-tests) cover the main paths through the page; check
+the rest (for example swiping, maps, the geolocation prompt) in the browser
+against the dev server.
+
+### Browser tests
+
+`scripts/check.sh e2e` runs the [Playwright](https://playwright.dev/) tests in
+`e2e/` on Chromium, Firefox and WebKit. Only Docker is needed:
+
+1. `e2e/prepare-instance.js` copies `example-instance/` to `e2e/.instance/`
+   and moves the event dates so that there are events today. The browser
+   clock of the tests is fixed on that day.
+2. The image is built and serves this copy, with static pages and the embed
+   page.
+3. The tests run in the Playwright image, in the network of the server, so
+   that the site is on `localhost`, which the service worker needs. `npm ci`
+   runs in that container; its packages stay in the volume `ol-e2e-modules`.
+
+```sh
+scripts/check.sh e2e
+E2E_ARGS="--project=firefox list.spec.js" scripts/check.sh e2e
+```
+
+After a failure, `e2e/test-results/` holds the context of each failed test.
+The workflow `e2e.yml` also keeps an HTML report and the traces of retried
+tests.
+
+The specs locate elements by role, accessible name and visible text, and
+never depend on internals of the scripts. A known bug is marked with
+`test.fail` and its issue. A new version of `@playwright/test` needs the
+Playwright image of the same version in `scripts/check-tools/Dockerfile`.
+WebKit is Playwright's Linux build, not Safari.
 
 ### Front-end lint
 
@@ -265,6 +297,7 @@ code.
 | `security.yml` | pull requests touching code, image or workflows; weekly | actionlint, zizmor, Trivy; weekly also govulncheck and fuzzing |
 | `codeql.yml` | pushes to `main`, pull requests, weekly | CodeQL for Go, JavaScript and workflows |
 | `scorecard.yml` | weekly | OpenSSF Scorecard |
+| `e2e.yml` | pushes to `main` and pull requests that change `web/`, `e2e/` or what runs the tests | `scripts/check.sh e2e`; not a required check |
 | `bench.yml` | pull requests with the label `benchmark` | benchmark comparison |
 | `image.yml` | pushes to `main` that change code; `v*` tags | Trivy gate, multi-arch image with SBOM and attestation to ghcr.io, Trivy scan of the pushed image |
 | `release.yml` | `v*` tags | GitHub release ([Releases](?page=releases)) |
@@ -273,8 +306,8 @@ code.
 - Every workflow grants the `GITHUB_TOKEN` only `contents: read`; write
   permissions are set on the single job that needs them.
 - Every action is pinned to a commit SHA with its version as a comment.
-  Dependabot proposes updates weekly for Go modules, base images and
-  actions, after a seven-day cooldown.
+  Dependabot proposes updates weekly for Go modules, base images, actions
+  and the npm packages of `e2e/`, after a seven-day cooldown.
 
 ### Container image
 
