@@ -160,7 +160,8 @@ docker run -d --name my-calendar --restart unless-stopped \
 `serve`:
 
 - serves the site on port 8080 from the existing data within seconds of
-  starting;
+  starting (several minutes are possible on slow storage, see
+  [Health endpoint](?page=monitoring#health-endpoint));
 - fetches all sources immediately and then every `OL_FETCH_INTERVAL`
   (default `6h`), and rebuilds the site. Each build goes into a new
   directory and goes live only once it is complete, so a failed build leaves

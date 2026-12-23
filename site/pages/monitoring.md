@@ -86,6 +86,11 @@ first build is online, then `200`, and `503` again once shutdown starts
 ([Liveness and readiness](?page=monitoring#liveness-and-readiness)). A failing source does not make the
 instance unhealthy.
 
+The first build usually takes seconds, but on slow storage (for example a
+bind-mounted Windows folder) it can take several minutes. The image's
+`HEALTHCHECK` therefore has a start period of 10 minutes: until the first
+successful check, failures do not count and the container shows `starting`.
+
 The site's port holds a limited number of connections
 ([Connection limit](?page=setup#connection-limit)), so a health check on
 it waits with the visitors when the site is full. `OL_HEALTH_ADDR` opens
