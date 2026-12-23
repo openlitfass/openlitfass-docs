@@ -39,17 +39,17 @@ public files of the built site, for example `https://weissens.ee/data/events.jso
 | Field | Meaning |
 |---|---|
 | `format` | version of this file format, currently `1`; missing in files written before v0.13.0, which are format 1 |
-| `generatedAt` | time of the run; ignored by the front end |
+| `generatedAt` | time of the run; the app shows it in the event details ("aktualisiert …") |
 | `id` | stable ID ([Event IDs](?page=architecture#event-ids)) |
 | `title`, `description` | text; the description keeps its paragraphs |
-| `category` | the main category ([Categories](?page=categories)) |
+| `category` | the main category ([Categories](?page=categories)); empty if the event has none |
 | `categories` | optional: every category of the event, translated with `categoryMap` ([several categories](?page=categories#several-categories-per-event)) |
 | `date` | `YYYY-MM-DD`, in the instance's time zone |
 | `startTime`, `endTime` | `HH:MM`, in the instance's time zone; empty start time = all-day |
-| `location` | `name`, `address`, optionally `lat` and `lng` in degrees: from the source (iCalendar `GEO`) or, for an event taken over from another instance, from its place there |
+| `location` | `name`, `address`, optionally `lat` and `lng` in degrees: from the source (iCalendar `GEO`, the mapping rules `locationLat`/`locationLng` or an inbox file) or, for an event taken over from another instance, from its place there |
 | `price` | `free`, and the amounts in euros: `amount` (a price without a kind, `null` if not set), or `advance` (Vorverkauf) and `door` (Abendkasse), each left out if not set; never `amount` together with `advance`/`door`. `free: false` without any amount = unknown. Instances that [import](?page=source-types#openlitfass-instances) the file read all of them |
-| `organizer`, `url` | optional |
-| `image` | optional `https` URL of the image at the source (only for sources with `"images": true`) |
+| `organizer`, `url` | optional; an event without a link of its own gets `<baseUrl>/#<id>` (with `baseUrl`); `url` is `http(s)` or `mailto:` |
+| `image` | optional `https` URL of the image at the source (only for sources with `"images": true` and for inbox events) |
 | `source` | the source whose version is shown |
 | `sources` | all contributing sources, the shown one first |
 | `aliases` | optional: earlier ids of events that a [fuzzy merge](?page=sources#differently-worded-titles) joined with this one; links to them lead here |
@@ -104,18 +104,24 @@ two never diverge.
 }
 ```
 
-The public part of the source files, for the "Quelle: …" line and the list of
-sources on the About page. Feed URLs and errors are not included.
+The public part of the source files (disabled sources left out) plus an entry
+`inbox` for hand-entered events, for the "Quelle: …" line and the list of
+sources on the About page. `label` defaults to `name`; `homepage` and
+`lastSuccess` may be missing. Feed URLs and errors are not included.
 
 ## places.json
 
 The checked content of the instance's `places.json`, with `types` and
 `places` as described in [Places](?page=places#placesjson). Written by
-`build-site`, only if the instance has places.
+`build-site`, only if the instance has places. It adds `hoursRules` (the parsed
+`hours`) and `hoursView` (the weekly table) to each place, and `holidayDates`
+(public holidays of this and next year) next to `publicHolidays`.
 
 ## site.json
 
-The content of `instance.json`, for the front end. Written by `build-site`.
+The content of `instance.json`, with the defaults for `title`, `language` and
+`shortName` filled in and `version` added if `showVersion` is on. Written by
+`build-site`, for the front end.
 If the instance has events, `feeds` lists the [calendar
 feeds](?page=calendar-feeds), with paths relative to the site root:
 

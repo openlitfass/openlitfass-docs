@@ -42,7 +42,7 @@ with a form.
 | Field | Meaning |
 |---|---|
 | `types` | the place types, with icons as in [categories.json](?page=categories#categoriesjson); their order is the order of the type chips |
-| `id` | required; lower-case letters, digits and hyphens; part of the URL |
+| `id` | required; lower-case letters, digits and hyphens, not starting with a hyphen, at most 81 characters; part of the URL |
 | `name` | required |
 | `type` | required; one of the `types` |
 | `description`, `address`, `url` | shown on the place page; `url` must be a plain `http` or `https` address without user information (`user:pass@host`), otherwise the file is rejected |
@@ -62,7 +62,8 @@ with a form.
 The *Orte* view lists the places by type, with type chips as a filter. Each
 place page shows the description, the address with a map link
 (OpenStreetMap, at `lat`/`lon` if given), the map snippet, opening hours,
-season, website, a share button and the **upcoming events held there**.
+season, website, a share button, "Abonnieren" for the place's
+[calendar feed](?page=calendar-feeds) and the **upcoming events held there**.
 
 ## Opening hours
 
@@ -77,7 +78,8 @@ syntax, so values can often be copied from OpenStreetMap:
 Rules are separated by `;`. A later rule replaces earlier ones on the days it
 applies to, so exceptions go last. A rule that follows a time span after `,`
 adds to the earlier ones instead (`Mo-Fr 10:00-12:00, We 14:00-18:00`). Each
-rule is `[year] [dates] [weekdays] [times] [modifier] [comment]`:
+rule is `[year] [dates] [weekdays] [times] [modifier] [comment]` (the whole
+text may be at most 2000 characters long):
 
 | Part | Examples |
 |---|---|
@@ -201,6 +203,6 @@ and give a future import a stable key against duplicates.
 ## Static place pages
 
 With [static pages](?page=seo) enabled, `build-site` also writes
-`orte/index.html` and `orte/<id>.html` (with a schema.org `Place` and the
-upcoming events) and adds them to the sitemap. Hours with only weekdays and
+`orte/index.html` and `orte/<id>.html` (with a schema.org `Place` and the next
+30 upcoming events) and adds them to the sitemap. Hours with only weekdays and
 times also become the place's schema.org `openingHours`.

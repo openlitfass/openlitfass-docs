@@ -13,7 +13,7 @@ Better one source too many than one too few. Small, inconspicuous sources
 are often the most productive: associations, parishes, schools, sports
 clubs, neighbourhood initiatives, repair cafés and local newspapers. When in
 doubt, add the source and narrow it down with
-[filters](?page=sources#filters) (`categories`, `include`, `daysAhead`)
+[filters](?page=sources#filters) (`categoryFilter`, `include`, `daysAhead`)
 instead of discarding it.
 
 ## 1. Search
@@ -97,5 +97,9 @@ you in a year) will search for the same things.
 - `ical`, `rss`, `json` or `html`: copy a template into `sources/`
   ([Adding a source](?page=sources#adding-a-source)).
 - WordPress with "Weekly Class Schedule": `wcs`.
-- None fits (logins, POST requests, authentication): a custom source in Go,
+- Another openLitfass instance:
+  [`openlitfass`](?page=source-types#openlitfass-instances).
+- infomax event widget: the [`infomax` preset](?page=source-types#infomax).
+- None fits (login forms, POST requests, authentication other than Basic or
+  Bearer): a custom source in Go,
   see [Development](?page=development#a-source-with-custom-go-code).

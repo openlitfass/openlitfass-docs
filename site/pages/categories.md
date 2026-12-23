@@ -176,6 +176,11 @@ warning. The run does not fail, and the category is visible instead of
 hiding under the fallback. Give it an icon by adding it to `categories.json`,
 or map it to an existing category in the source.
 
+A source can introduce at most 50 new categories per run
+([limits per source](?page=sources#limits-per-source)); further ones are
+dropped, and events whose main category is one of them move to the fallback
+category.
+
 ## Category groups
 
 A category can name another category as its `group`, one level deep: for
@@ -187,8 +192,9 @@ example cinema, theatre, music and art in the group *Kultur*.
 - The filter panel uses the event's main category.
 
 `fetch` checks `categories.json` before fetching and stops with an error if it
-is invalid: a missing fallback, a group that is not another listed category,
-or a group that is itself in a group.
+is invalid: a missing or unlisted fallback, an empty list, a category without
+name or icon or listed twice, an unknown field, a group that is not another
+listed category, or a group that is itself in a group.
 
 ## Categories versus attributes
 

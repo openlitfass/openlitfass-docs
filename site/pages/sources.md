@@ -1,7 +1,8 @@
 # Sources
 
 A **source** is anything openLitfass fetches events from: an RSS feed, a JSON
-API, an iCalendar export, an HTML page or a WordPress calendar. Each source
+API, an iCalendar export, an HTML page, a WordPress calendar or another
+openLitfass instance. Each source
 is **one JSON file** in the instance's `sources/` directory. Adding,
 changing or removing a source touches exactly one file: a clean Git diff and
 no merge conflicts in a shared list.
@@ -18,6 +19,7 @@ order, and builds one fetcher per file according to its `type`:
 | `ical` | iCalendar exports (`.ics`) | [iCalendar](?page=source-types#icalendar) |
 | `html` | web pages without a feed | [HTML](?page=source-types#html) |
 | `wcs` | WordPress "Weekly Class Schedule" plugin | [Weekly Class Schedule](?page=source-types#weekly-class-schedule-wcs) |
+| `openlitfass` | another openLitfass instance | [openLitfass instances](?page=source-types#openlitfass-instances) |
 
 - Files ending in **`.example.json`** are templates and are not loaded. The
   example instance has one per type.
@@ -70,8 +72,10 @@ A complete iCalendar source needs only a few lines:
 
 | Field | Default | Meaning |
 |---|---|---|
-| `type` | required | `rss`, `json`, `ical`, `html`, `wcs` or `openlitfass` |
-| `url` | required | the feed, API or page to fetch (`wcs`: the site's base URL) |
+| `type` | required | `rss`, `json`, `ical`, `html`, `wcs` or `openlitfass`; set by a [preset](?page=source-types#presets) |
+| `url` | required | the feed, API or page to fetch (`wcs`: the site's base URL); set by a preset |
+| `preset`, `params` | – | take the configuration from a shipped [preset](?page=source-types#presets) |
+| `timeoutSeconds` | `20` | time limit of the source, at most 180 |
 | `name` | file name | stable identifier of the source |
 | `label` | `name` | display name, shown as "Quelle: …" and on the About page |
 | `homepage` | – | the organiser's website, linked in the list of sources |
@@ -118,7 +122,8 @@ Filters apply after fetching and mapping, the same way for every source type.
 ```
 
 - **`daysAhead`** drops events more than N days in the future (in the
-  instance's time zone). Without it, everything the source delivers is kept.
+  instance's time zone). Without it, everything the source delivers is kept, except that `ical` sources
+  end 180 days ahead and `wcs` sources 30 days ahead.
   For `wcs` sources it also sets the window of the request, for paginated
   `json` sources the end of pagination, and for `ical` sources the window in
   which recurrences are expanded.
@@ -199,9 +204,10 @@ openLitfass merges them into **one** event.
   Give the venue's own source a higher value (for example `10`) than an
   aggregator (`0` or negative).
 - **Empty fields are filled in** from the other sources: description, link,
-  address, price, end time, category instead of the fallback, place
-  reference. If any source reports a cancellation, the event counts as
-  cancelled.
+  organiser, image, venue name, address, price, end time, category instead of
+  the fallback, place reference. An attribute (ticket, registration,
+  family-friendly, cancelled, postponed, sold out) applies if any source
+  reports it.
 - The details show all contributing sources ("Quellen: A, B").
 - Events of one and the same source are never merged with each other.
 
@@ -495,9 +501,9 @@ Rules:
 - **https only.** A source with `authEnv` needs an `https://` URL; the
   source file is rejected otherwise.
 - **Only to the source's host.** The credentials go only with requests to
-  the exact host and port of the source's `url`. A redirect, a
-  `nextPath` page or a link collected by a [step](?page=source-types#steps)
-  that leads to another host, `www.` twin included, goes without them.
+  the exact host and port of the source's `url`. A request to any other host
+  goes without them: a redirect or `nextPath` page on the `www.` twin, or a
+  [step](?page=source-types#steps) URL on another host.
   `robots.txt` and `tdmrep.json` are requested without them too.
 - **A missing variable is an error.** If the variable is unset or empty, the
   log has a line with level `error` that names the source and the variable, at the
@@ -579,8 +585,9 @@ any setting:
 - **Rate limits.** If a site answers `429 Too Many Requests`, or
   `503 Service Unavailable` with a `Retry-After` header, openLitfass does
   not retry. The source fails for that run, and no further requests go to
-  that host in the same run. A later run asks again once `Retry-After` has
-  passed (at most 24 hours). A `503` without `Retry-After` is an ordinary
+  that host in the same run. With `serve`, later runs ask again only once
+  `Retry-After` has passed (at most 24 hours); `fetch` does not remember it
+  from one run to the next. A `503` without `Retry-After` is an ordinary
   error.
 
 A rate-limited source is a temporary problem, not an opt-out: unlike a
@@ -668,7 +675,7 @@ calendar.
 
 openLitfass therefore refuses to connect to addresses that are not public:
 
-- loopback (`127.0.0.0/8`, `::1`) and the unspecified address,
+- loopback (`127.0.0.0/8`, `::1`), the unspecified address and `0.0.0.0/8`,
 - private networks (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`,
   `fc00::/7`),
 - link-local addresses (`169.254.0.0/16`, `fe80::/10`),
@@ -785,7 +792,7 @@ other error, and shows the reason in its [health status](#health-status).
 Cuts are logged with one line per source and run:
 
 ```text
-source "big-calendar": 7312 events, keeping the 5000 with the earliest dates (maxEventsPerSource)
+level=WARN msg="more events than maxEventsPerSource, keeping the earliest" source=big-calendar events=7312 limit=5000
 ```
 
 `maxEventsPerSource` in `instance.json` (or `OL_MAX_EVENTS_PER_SOURCE`)
