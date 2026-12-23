@@ -287,8 +287,12 @@ reads that endpoint directly.
 - **`categoryMap`** keys can be the plugin's type slugs.
 - **`daysAhead`** sets the request window (default 30 days).
 - `familyFriendly` applies to every event. The plugin has no ticket or
-  registration information, so those attributes are always `false`. It has no
-  price either: every event is shown as free.
+  registration information, so those attributes are always `false`.
+- The plugin has no price either, so the price of every event is unknown: no
+  price is shown, and the filter for free entry leaves these events out.
+- Titles, type names and room names are reduced to plain text (HTML tags and
+  entities removed). A relative link is resolved against `url`; a link that is
+  not a web or `mailto` address is dropped.
 - Hidden occurrences are published as cancelled.
 
 > **Warning:** the plugin returns times with a `+00:00` suffix although they
