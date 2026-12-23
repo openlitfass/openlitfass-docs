@@ -69,6 +69,9 @@ With Docker you can look at the instance before publishing it:
 docker run --rm -v "$PWD:/instance" -p 8080:8080 ghcr.io/schreibtischhelden/openlitfass:0.14
 ```
 
+On Linux the container may not be able to write into your directory; see
+[File permissions](?page=setup#file-permissions).
+
 Open <http://localhost:8080>. The container fetches all sources once, builds
 the site and serves it. Add `-e OL_FETCH_INTERVAL=0` to only serve what is
 already in `data/` without fetching.

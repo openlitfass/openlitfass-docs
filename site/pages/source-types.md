@@ -573,7 +573,7 @@ is an `include` rule that matches only the end of it:
 ```
 
 Long-running exhibitions appear once per opening day; see
-[issue #63](https://github.com/schreibtischhelden/openlitfass/issues/63).
+[issue #207](https://github.com/schreibtischhelden/openlitfass/issues/207).
 
 ## Time zones
 
