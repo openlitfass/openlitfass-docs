@@ -297,7 +297,7 @@ code.
 | `security.yml` | pull requests touching code, image or workflows; weekly | actionlint, zizmor, Trivy; weekly also govulncheck and fuzzing |
 | `codeql.yml` | pushes to `main`, pull requests, weekly | CodeQL for Go, JavaScript and workflows |
 | `scorecard.yml` | weekly | OpenSSF Scorecard |
-| `e2e.yml` | pushes to `main` and pull requests that change `web/`, `e2e/` or what runs the tests | `scripts/check.sh e2e`; not a required check |
+| `e2e.yml` | pushes to `main` and all pull requests | `scripts/check.sh e2e` |
 | `bench.yml` | pull requests with the label `benchmark` | benchmark comparison |
 | `image.yml` | pushes to `main` that change code; `v*` tags | Trivy gate, multi-arch image with SBOM and attestation to ghcr.io, Trivy scan of the pushed image |
 | `release.yml` | `v*` tags | GitHub release ([Releases](?page=releases)) |
