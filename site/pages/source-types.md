@@ -209,7 +209,7 @@ first match) or an object:
 | Field | Meaning |
 |---|---|
 | `selector` | CSS selector relative to the container; empty = the container itself |
-| `attr` | an attribute instead of the text, for example `"href"`; relative URLs are resolved |
+| `attr` | an attribute instead of the text, for example `"href"`; relative `href` and `src` URLs are resolved |
 | `html` | inner HTML instead of text, so that paragraphs of a description are kept |
 | `all`, `skip` | join all matches instead of only the first, skipping the first `skip` |
 | `regex` | extract part of the value ([rules](?page=field-mapping#extracting-with-regex)) |
@@ -287,7 +287,8 @@ reads that endpoint directly.
 - **`categoryMap`** keys can be the plugin's type slugs.
 - **`daysAhead`** sets the request window (default 30 days).
 - `familyFriendly` applies to every event. The plugin has no ticket or
-  registration information, so those attributes are always `false`.
+  registration information, so those attributes are always `false`. It has no
+  price either: every event is shown as free.
 - Hidden occurrences are published as cancelled.
 
 > **Warning:** the plugin returns times with a `+00:00` suffix although they
@@ -321,7 +322,8 @@ of its places, `data/places.json`. No mapping is needed.
   cancelled and removed events follow the other instance. Thanks to the
   [HTTP cache](?page=sources#http-cache), an unchanged file costs one
   short request.
-- **Events only.** Title, description, categories, attributes, price
+- **Events only.** Title, description, categories, organiser, image (only with `"images": true`),
+  attributes, price
   (including advance and door prices; openLitfass before v0.14.0 shows
   those events without a price), location and link are taken over; the other instance's place references
   are not, because they point into its `places.json`. The event is matched
@@ -330,8 +332,8 @@ of its places, `data/places.json`. No mapping is needed.
   An event without its own coordinates gets those of its place on the other
   instance, if `data/places.json` has them; without that file, events just
   have fewer coordinates.
-- **Filters:** the categories are the same in every instance, so
-  `categoryFilter` works without a `categoryMap`. To keep only events
+- **Filters:** `categoryFilter` matches the category names of the other
+  instance; add a `categoryMap` where yours differ. To keep only events
   nearby, use [`area`](?page=sources#area), as in the example. An `include`
   rule on the postcode is the alternative without coordinates:
   `"include": [{ "field": "location", "regex": "\\b1308[68]\\b" }]`.
@@ -425,7 +427,9 @@ is an error.
 - without `param`, one request per value, with `{item}` in `url`.
 
 The events of all requests are combined; an event that several requests
-return (same ID, or same date, start time, title and venue) is kept once. If
+return with the same ID (without an ID: the same date, start time, title and
+venue) is kept once. With `"var": "months"`, the same content under another ID
+is dropped too. If
 one request fails, the events of the others are kept. `maxRequests`
 (default 20) caps the requests of one run; the rest is skipped with a log
 line.
@@ -493,8 +497,9 @@ many quick requests:
   (steps and `forEach` requests). A request that took longer is followed
   without extra wait.
 - `timeoutSeconds` then limits **each request**, not the whole source.
-- Paced sources run **last**, after all other sources and the inbox, so they
-  only use the time the others left. The whole source is bounded by the run's
+- Paced sources are queued **last**: at most four hosts are fetched at the
+  same time, so a paced source starts once a place is free and may run
+  alongside other sources. The whole source is bounded by the run's
   limit (`fetchTimeoutMinutes` in [instance.json](?page=configuration#instancejson)).
   If it runs out, the events of the finished requests are kept.
 - If the site also sets a `Crawl-delay`, the larger of the two applies. The

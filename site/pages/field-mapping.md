@@ -128,7 +128,8 @@ timestamp is parsed and converted into the instance's time zone
 from it. This works for timestamps with an explicit offset and for "naive"
 local times.
 
-`format` is a Go reference layout or one of the aliases:
+`format` is a Go reference layout or one of the aliases (without `format`:
+`RFC3339`):
 
 | Alias | Layout | Typical source |
 |---|---|---|
@@ -159,7 +160,7 @@ over without conversion.
 
 | Field | Meaning |
 |---|---|
-| `amountPath` | path to the amount in euros, also as text; `0` or missing = free |
+| `amountPath` | path to the amount in euros, also as text; `0`, missing or (without `amountRegex`) not a number = free |
 | `amountRegex` | extract the amount from free text at `amountPath` |
 | `freePath` | path to an explicit Boolean; takes precedence |
 | `unknownIfMissing` | `true`: a missing amount means "price unknown" instead of free |

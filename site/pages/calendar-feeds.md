@@ -66,7 +66,8 @@ interval instead.
   with "Ausverkauft." ([Sold-out events](?page=sources#sold-out-events)).
 - **Time zone:** times use the instance's `timezone` (`TZID`). The feed
   contains a matching `VTIMEZONE`, built from the actual changes between
-  standard and summer time. All-day events are dates without a time.
+  standard and summer time. All-day events are dates without a time; a timed
+  event without an end time has only a start.
 - **Links:** the event's own `url` if it is an `http(s)` address, otherwise
   its page in the app (`<baseUrl>/#<event-id>`, only with `baseUrl`).
 - **No `SEQUENCE` or `LAST-MODIFIED`:** openLitfass keeps no history of

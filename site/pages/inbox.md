@@ -33,8 +33,9 @@ events and logs a warning; every run logs how many inbox events it loaded.
 | `date` | required (unless `repeat` is set), `YYYY-MM-DD` |
 | `startTime`, `endTime` | `HH:MM`; without `startTime` the event is all-day |
 | `description`, `category`, `organizer`, `url` | as for any event |
+| `categories` | optional: several categories; the first one is the main category |
 | `image` | optional `https` URL of an image at its source; it is linked, not copied ([Event images](?page=sources#event-images)) |
-| `location` | `{ "name": …, "address": … }` |
+| `location` | `{ "name": …, "address": …, "lat": …, "lng": … }`; the coordinates are optional |
 | `price` | `{ "free": true }`, `{ "free": false, "amount": 8 }`, or with advance and door prices `{ "free": false, "advance": 8, "door": 10 }` (either one alone works too; `amount` is then ignored); **if omitted, the event is free**; `{ "free": false }` alone means unknown |
 | `ticketRequired`, `registrationRequired`, `familyFriendly`, `cancelled`, `postponed`, `soldOut` | optional, default `false`; `postponed` also marks the event as cancelled |
 | `place` | `id` or ref of a place in `places.json` ([Places](?page=places)) |
@@ -43,8 +44,8 @@ events and logs a warning; every run logs how many inbox events it loaded.
 Dates and times are wall-clock time in the instance's time zone; nothing is
 converted.
 
-> **Warning:** do not set `price` to `null`; the front end would show
-> "null €".
+> **Note:** `"price": null` means the price is unknown, not that the event is
+> free; leave `price` out for a free event.
 
 The **file name** (without `.json`) is the event's stable ID. Do not rename a
 file when you edit it, or the next run treats it as a new event (and shared
@@ -142,13 +143,13 @@ Each occurrence gets its own ID, `<file name>@<date>`.
 3. Once the event's date has passed, `fetch` deletes the file and the
    workflow commits the deletion.
 
-For recurring events, the file is deleted once `until`, or the last date in
-`dates`, has passed. Files without `until`, with a season, or with yearly,
+For recurring events, the file is deleted once `until` and every date in `dates`
+have passed. Files without `until`, with a season, or with yearly,
 monthly or Easter-based days never expire; delete them yourself when they
 are no longer needed.
 
 ## Invalid files
 
-A file with invalid JSON, without `title`, with an unreadable `date` or an
-invalid `repeat` is skipped and **not** deleted, so nothing is lost. The run
+A file with invalid JSON, without `title`, with an unreadable `date`, an
+invalid `repeat` or an unknown field (such as a misspelt name) is skipped and **not** deleted, so nothing is lost. The run
 logs an error with the file name. Fix the file and commit it again.
