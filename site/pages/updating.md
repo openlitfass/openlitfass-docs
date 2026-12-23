@@ -107,6 +107,29 @@ in the first log line of `serve`, which also shows the commit, commit time and b
 - `serve` opens a health listener on `127.0.0.1:8081` unless
   `OL_HEALTH_ADDR` is set; several processes on one host need different
   values, or an empty one.
+- GitHub Actions: an instance created from an older template has to change
+  `.github/workflows/update-events.yml` itself
+  ([Workflow of older instances](#workflow-of-older-instances)).
+
+#### Workflow of older instances
+
+Instances copied from the template keep their own workflow file, so two
+changes to the template do not reach them. Without the first, a push that
+changes only `places.json` takes effect with the next scheduled run; without
+the second, a scheduled run and a push run can overlap. Add the path to the
+list under `on.push.paths`:
+
+```yaml
+      - 'places.json'
+```
+
+and, at the top level of the file (for example below `permissions`):
+
+```yaml
+concurrency:
+  group: update-events
+  cancel-in-progress: false
+```
 
 ### 0.13.0
 

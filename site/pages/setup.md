@@ -85,9 +85,9 @@ already in `data/` without fetching.
 The example instance contains the workflow
 `.github/workflows/update-events.yml`. It runs every six hours, by hand, and
 on every push that changes content (`instance.json`, `categories.json`,
-`holidays.json`, `sources/`, `inbox/`, `site/`, `.github/openlitfass/Dockerfile`,
-the workflow itself). A change to `places.json` alone takes effect with the
-next run. Each run:
+`holidays.json`, `places.json`, `sources/`, `inbox/`, `site/`,
+`.github/openlitfass/Dockerfile`, the workflow itself). Runs never overlap: a
+further one waits until the running one has finished. Each run:
 
 1. starts the image with `docker run` and runs `fetch`: new
    `data/events.json`, `categories.json` and `sources.json`, the `status` of
