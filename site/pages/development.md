@@ -40,7 +40,8 @@ openlitfass/
     js/ui/                controls
     js/views/             the views
     js/strings.de.js      the texts, read through t() from js/i18n.js
-  e2e/                    browser tests (Playwright), the only place with npm
+  e2e/                    browser tests (Playwright) and type check, the only place with npm
+  types/                  shapes of the data the front end reads, for the type check
   example-instance/       template instance, also used by the CI smoke test
   pages/                  project website openlitfass.org
   scripts/check.sh        all checks, as run by CI
@@ -48,7 +49,8 @@ openlitfass/
 ```
 
 The front end is plain JavaScript, HTML and CSS with no framework, no npm
-and no build step (npm is used only by the browser tests in `e2e/`). The back end depends only on the Go standard library and
+and no build step (npm is used only by the browser tests and the type check,
+from `e2e/`). The back end depends only on the Go standard library and
 `golang.org/x/net`. New dependencies need a good reason.
 
 The site's Content Security Policy (`backend/internal/site/csp.go`) allows
@@ -102,6 +104,7 @@ scripts/check.sh tidy         # go mod tidy -diff
 scripts/check.sh verify       # go mod verify
 scripts/check.sh test         # go test -race -shuffle=on, prints the coverage total
 scripts/check.sh lint-js      # Biome linter on web/js and web/sw.js, configured in biome.json
+scripts/check.sh types        # type check of web/js and web/sw.js, see Front-end type check
 scripts/check.sh js           # front-end unit tests, node --test
 scripts/check.sh smoke        # build-site against example-instance/
 scripts/check.sh vuln         # govulncheck
@@ -197,6 +200,25 @@ formatter is off.
 In addition, `biome.json` makes `noVar` and `noImportCycles` errors and turns
 off `useMathMinMax` and `useTemplate`.
 `web/js/theme-init.js` is minified by hand and not linted.
+
+### Front-end type check
+
+`scripts/check.sh types` type-checks `web/js/` and `web/sw.js` from their
+JSDoc comments with [TypeScript](https://www.typescriptlang.org/), in `strict`
+mode. TypeScript only checks: there is no TypeScript source and nothing is
+compiled. It is installed with `npm ci` from `e2e/package-lock.json` in the
+Node image; its packages stay in the volume `ol-types-modules`.
+
+- `tsconfig.web.json` covers the scripts of the pages, `tsconfig.sw.json` the
+  service worker, which has other globals. Both extend `tsconfig.base.json`;
+  `tsconfig.json` points editors to them. They are in the repository root,
+  because files in `web/` are published with every site.
+- Unit tests (`*.test.js`) are not type-checked.
+- `types/` declares the data the front end reads (events, places, categories,
+  `data/site.json`) and its state. Keep it in step with the Go side.
+- Where the checker cannot know a type, say it with a JSDoc cast:
+  `/** @type {HTMLElement} */ (element)`. Where a finding cannot be fixed
+  yet, use `// @ts-expect-error` with a reason.
 
 ### Browser support
 
@@ -295,7 +317,7 @@ code.
 
 | Workflow | Runs | Does |
 |---|---|---|
-| `ci.yml` | every push and pull request | `scripts/check.sh` |
+| `ci.yml` | every push and pull request | `scripts/check.sh`, the type check in a job of its own |
 | `security.yml` | pull requests touching code, image or workflows; weekly | actionlint, zizmor, Trivy; weekly also govulncheck and fuzzing |
 | `codeql.yml` | pushes to `main`, pull requests, weekly | CodeQL for Go, JavaScript and workflows |
 | `scorecard.yml` | weekly | OpenSSF Scorecard |
