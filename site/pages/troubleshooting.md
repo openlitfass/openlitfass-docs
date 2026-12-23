@@ -89,8 +89,10 @@ owner of the directory ([File permissions](?page=setup#file-permissions)).
 ## /healthz returns 503
 
 The first build is not online yet, or `serve` is shutting down. Right after start, `serve` builds from
-the existing data within seconds; if it stays at 503, the log shows why the
-build fails (for example an invalid `places.json` or `categories.json`).
+the existing data, usually within seconds; on slow storage (for example a
+bind-mounted Windows folder) this first build can take several minutes. If it
+stays at 503, the log shows why the build fails (for example an invalid
+`places.json` or `categories.json`).
 
 ## /metrics returns 404
 
