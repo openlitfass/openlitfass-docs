@@ -53,7 +53,7 @@ alone.
 ## Versioning
 
 `v` is the openLitfass version that introduced the current format, written
-as a constant (`SCHEMA`) in `web/js/settings.js`. It is not the running
+as a constant (`SCHEMA`) in `web/js/device-settings.js`. It is not the running
 version: local builds report `dev`, and most releases do not change the
 format at all.
 
@@ -64,11 +64,11 @@ States are compared by `v` (SemVer) first, then by `rev`.
 
 ## Migrations
 
-`web/js/settings.js` holds an ordered list of steps:
+`web/js/device-settings.js` holds an ordered list of steps:
 
 ```js
-var MIGRATIONS = [
-  { v: "0.6.0", rev: 0, migrate: function (s, store) { /* … */ } }
+const MIGRATIONS = [
+  { v: "0.6.0", rev: 0, migrate(s, store) { /* … */ } }
 ];
 ```
 
@@ -106,6 +106,7 @@ Rules for every step and for the loader:
 4. Check in the browser: an entry of the previous format, an empty storage, a
    broken entry and an entry from a newer version.
 
-The colour scheme is also read by a small inline script in the `<head>` of
-`web/index.html` and `web/templates/layout.html`, so the page does not flash
-before `settings.js` has loaded. Keep it in step when `theme` changes.
+The colour scheme is also read by the small script `web/js/theme-init.js`,
+loaded in the `<head>` of `web/index.html` and `web/templates/layout.html`, so
+the page does not flash before `device-settings.js` has loaded. Keep it in
+step when `theme` changes.
