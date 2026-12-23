@@ -87,6 +87,7 @@ extra keys do not belong in these files: keep notes in a separate file.
 | `maxEventsPerSource` | `5000` | most events one source may contribute to a fetch run; a source with more keeps the ones with the earliest dates ([Limits per source](?page=sources#limits-per-source)); `OL_MAX_EVENTS_PER_SOURCE` overrides it |
 | `maxConnections` | `256` | `serve`: most connections held open on the site's port at a time ([Connection limit](?page=setup#connection-limit)); `OL_MAX_CONNECTIONS` overrides it |
 | `maxConnectionsPerClient` | `16` | `serve`: most connections one public client address may hold on the site's port while it is crowded; further ones get a `503` at once ([Connection limit](?page=setup#connection-limit)). `0` switches the limit off: set it behind Cloudflare, another CDN or a proxy on another host; `OL_MAX_CONNECTIONS_PER_CLIENT` overrides it |
+| `shutdownDelaySeconds` | `0` | `serve`: seconds (0 to 60) the site keeps serving after `SIGTERM` or `SIGINT` while `/healthz` answers `503` ([Shutdown](?page=monitoring#shutdown)); `OL_SHUTDOWN_DELAY` and `-shutdown-delay` override it |
 | `publicHealthz` | `true` | `serve`: `/healthz` on the site's port; the image's health check keeps working without it ([Switching endpoints off](?page=monitoring#switching-endpoints-off)); `OL_PUBLIC_HEALTHZ` overrides it |
 | `metrics` | `true` | `serve`: `/metrics` on the metrics port, if `OL_METRICS_ADDR` opens one ([Switching endpoints off](?page=monitoring#switching-endpoints-off)); `OL_METRICS` overrides it |
 | `detailedStatus` | `true` | `serve`: the detailed `/healthz` on the metrics port, if `OL_METRICS_ADDR` opens one ([Switching endpoints off](?page=monitoring#switching-endpoints-off)); `OL_DETAILED_STATUS` overrides it |
@@ -177,6 +178,7 @@ variables have a matching command-line flag.
 | `OL_MAX_EVENTS_PER_SOURCE` | – | `instance.json` `maxEventsPerSource` (`5000`) | `fetch`, `serve`: most events one source may contribute to a run ([Limits per source](?page=sources#limits-per-source)) |
 | `OL_MAX_CONNECTIONS` | – | `instance.json` `maxConnections` (`256`) | `serve`: most connections held open on the site's port at a time ([Connection limit](?page=setup#connection-limit)) |
 | `OL_MAX_CONNECTIONS_PER_CLIENT` | – | `instance.json` `maxConnectionsPerClient` (`16`) | `serve`: most connections one public client address may hold on the site's port while it is crowded; `0` switches the limit off, needed behind Cloudflare, another CDN or a proxy on another host ([Connection limit](?page=setup#connection-limit)) |
+| `OL_SHUTDOWN_DELAY` | `-shutdown-delay` | `instance.json` `shutdownDelaySeconds` (`0`) | `serve`: time (up to `1m`) the site keeps serving after a stop signal while `/healthz` answers `503` ([Shutdown](?page=monitoring#shutdown)) |
 | `OL_PUBLIC_HEALTHZ` | – | `instance.json` `publicHealthz` (`true`) | `serve`: `/healthz` on the site's port ([Switching endpoints off](?page=monitoring#switching-endpoints-off)) |
 | `OL_METRICS` | – | `instance.json` `metrics` (`true`) | `serve`: `/metrics` on the metrics port ([Switching endpoints off](?page=monitoring#switching-endpoints-off)) |
 | `OL_DETAILED_STATUS` | – | `instance.json` `detailedStatus` (`true`) | `serve`: the detailed `/healthz` on the metrics port ([Switching endpoints off](?page=monitoring#switching-endpoints-off)) |
@@ -241,7 +243,7 @@ table above follows the same order. Each command takes the first of these that
 is set:
 
 1. the command-line flag (`-static-pages`, `-sitemap`, `-embed`, `-interval`,
-   `-log-client-ip`, `-log-format`, `-log-level`);
+   `-log-client-ip`, `-shutdown-delay`, `-log-format`, `-log-level`);
 2. the `OL_` variable (set means not empty);
 3. the field in `instance.json`;
 4. the default.
@@ -308,7 +310,7 @@ directory first, but only if it created it itself (marker file
 ### serve
 
 ```sh
-serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [-log-client-ip full|truncated|off] [-log-format text|json] [-log-level level] [instance-dir]
+serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [-log-client-ip full|truncated|off] [-shutdown-delay duration] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Fetches and builds in a loop and serves the site and a minimal `/healthz`;
