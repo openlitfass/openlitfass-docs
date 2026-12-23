@@ -8,9 +8,11 @@ This page is for people who work on the core:
 ```
 openlitfass/
   backend/
+    cmd/openlitfass/      entry point of the image: the three commands in one binary
     cmd/fetch/            entry point: fetch sources, write JSON
     cmd/build-site/       entry point: assemble the static site
     cmd/serve/            entry point: fetch, build and serve in a loop
+    internal/commands/    the commands behind the entry points: flags, exit codes
     internal/settings/    flags, OL_ variables and instance.json resolved into one set of
                           settings; version of the build
     internal/app/         fetch run: sources, merge, write <instance>/data/
