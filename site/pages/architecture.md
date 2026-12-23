@@ -105,8 +105,9 @@ organiser changes the title, date or start time, the ID changes. When merging
 changes an ID, the earlier one is kept as an alias
 ([Merging](?page=sources#differently-worded-titles)).
 
-Inbox events use the file name as their ID; occurrences of recurring inbox
-events use `<file name>@<date>`.
+Inbox events are the exception: their ID comes from the file name, and
+occurrences of recurring inbox events add `@<date>` ([Inbox](?page=inbox)).
+An event merged from the inbox and a feed keeps the inbox ID.
 
 ## Why inbox files are deleted late
 
