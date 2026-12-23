@@ -33,7 +33,7 @@ the source's health status lives next to its configuration.
 
 Every six hours by default: the cron schedule of `update-events.yml`, or
 `OL_FETCH_INTERVAL` for the container. Pushes that change content trigger an
-extra run (a change of `places.json` alone takes effect with the next run).
+extra run.
 
 ## Can visitors submit events?
 
