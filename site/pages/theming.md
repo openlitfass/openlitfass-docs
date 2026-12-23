@@ -74,7 +74,12 @@ into the page, so:
 - give accent parts the class `logo-mark__accent`; they are filled with
   `--color-accent-500`;
 - keep a `viewBox` (for example `0 0 24 24`) and no fixed colours for the
-  main shape.
+  main shape;
+- use presentation attributes (`fill="…"`, `stroke-width="2"`) rather than
+  `style` attributes or a `<style>` element. A logo with inline styles is
+  still shown as designed, but the pages then have to allow inline styles in
+  their [Content Security Policy](?page=setup#security-headers), and the
+  build logs a warning.
 
 `build-site` derives `favicon.svg` from the logo: the logo in white on a
 rounded square in `themeColor` from `instance.json`, with a fixed accent
@@ -126,10 +131,11 @@ Keep in mind:
 - The site's Content Security Policy
   ([Security headers](?page=setup#security-headers)) allows scripts and
   connections over `https:` as soon as `custom-script.js` exists, so the
-  provider's script can load. Inline scripts and event handler attributes
-  stay blocked: add code to `custom-script.js`, not to the pages. If your
-  hosting sends a stricter policy of its own, allow the script's origin
-  there.
+  provider's script can load, and inline styles, for tools that add a
+  `<style>` element. Style sheets from other hosts stay blocked. So do inline
+  scripts and event handler attributes: add code to `custom-script.js`, not
+  to the pages. If your hosting sends a stricter policy of its own, allow the
+  script's origin there.
 - Describe the tool in your privacy policy (see below), and add a consent
   banner if your tool requires one.
 
@@ -139,6 +145,12 @@ The example instance contains templates for a legal notice
 (`site/impressum.html`) and a privacy policy (`site/datenschutz.html`).
 Adapt them and point `imprintUrl` and `privacyUrl` in `instance.json` to
 them, or link existing pages with absolute URLs.
+
+Such pages of your own may use `style` attributes and `<style>` elements:
+`serve` allows inline styles for the HTML files from `site/`, and hosting
+without security headers (GitHub Pages) applies no policy to them unless the
+page sets one itself. Inline scripts are blocked where `serve` sends the
+policy.
 
 The privacy policy should mention:
 

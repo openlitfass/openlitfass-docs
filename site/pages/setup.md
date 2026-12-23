@@ -341,14 +341,22 @@ calendar.example.org {
 `embed.html` runs inside other websites and has no such filter, so it keeps
 geolocation blocked.
 
-The Content Security Policy allows scripts, stylesheets, data and fonts only from the site
-itself, inline styles, and images from the site and over `https:` (event
+The Content Security Policy allows scripts, style sheets, data and fonts only
+from the site itself, and images from the site and over `https:` (event
 images and map tiles stay at their source). The pages contain no inline
-scripts, so code slipped into an event from a feed could not run even if
-it got past the escaping. If the instance has a
-[custom script](?page=theming#custom-script), the policy also allows
-scripts and connections over `https:`, so that the script can load a
-statistics tool from its own host; inline scripts stay blocked.
+scripts, event handler attributes or inline styles, so code slipped into an
+event from a feed could neither run nor restyle the page, even if it got past
+the escaping. Up to v0.14.0 the policy allowed inline styles everywhere.
+
+The policy is wider in these cases:
+
+| Case | Additionally allowed |
+|------|----------------------|
+| The instance has a [custom script](?page=theming#custom-script) | scripts and connections over `https:`, so that the script can load a statistics tool from its own host, and inline styles, because such tools often add a `<style>` element; inline scripts stay blocked |
+| The [logo](?page=theming#logo) has a `style` attribute or a `<style>` element | inline styles on the start page and the static pages, not on `embed.html`; the build logs a warning |
+| An HTML page of the instance's own (`site/*.html`, for example the [legal pages](?page=theming#legal-pages)), served by `serve` | inline styles on that page, in the header only; such a page contains no data from feeds |
+
+So an own page or a logo with inline styles keeps working without any change.
 
 Every generated page also carries the policy as a
 `<meta http-equiv="Content-Security-Policy">` tag, so it applies on hosting
