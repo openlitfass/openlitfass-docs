@@ -95,6 +95,7 @@ scripts/check.sh lint         # golangci-lint, configured in .golangci.yml
 scripts/check.sh tidy         # go mod tidy -diff
 scripts/check.sh verify       # go mod verify
 scripts/check.sh test         # go test -race -shuffle=on, prints the coverage total
+scripts/check.sh lint-js      # Biome linter on web/js and web/sw.js, configured in biome.json
 scripts/check.sh js           # front-end unit tests, node --test
 scripts/check.sh smoke        # build-site against example-instance/
 scripts/check.sh vuln         # govulncheck
@@ -109,7 +110,7 @@ scripts/check.sh fuzz         # every fuzz target for 30 seconds, see Fuzzing
 `pushed` scans the image named in `CHECK_IMAGE`, for example
 `CHECK_IMAGE=ghcr.io/schreibtischhelden/openlitfass:edge scripts/check.sh pushed`. The Go version
 comes from the image `golang` in `scripts/check-tools/Dockerfile` (it must match `backend/go.mod`); govulncheck is pinned at the
-top of the script, the tool images (golang, golangci-lint, actionlint, zizmor, Trivy, Node)
+top of the script, the tool images (golang, golangci-lint, actionlint, zizmor, Trivy, Node, Biome)
 are pinned by version and digest in `scripts/check-tools/Dockerfile`, which Dependabot updates. Coverage is shown, not enforced.
 
 `.golangci.yml` enables, besides the standard linters, `gosec`, `bodyclose`,
@@ -148,7 +149,32 @@ A file that is also loaded in the browser exports its functions for Node
 with `module.exports` and otherwise sets a `window.openLitfass…` global.
 `build-site` leaves `*.test.js` out of the published site. Everything that
 touches the page (rendering, events, the geolocation prompt) has no
-automated tests; check it in the browser against the dev server.
+automated tests; check it in the browser against the dev server. A test left
+on `only` fails the run (`--test-forbid-only`).
+
+### Front-end lint
+
+`scripts/check.sh lint-js` runs [Biome](https://biomejs.dev/) from its
+official container image, without npm. It checks `web/js/` and `web/sw.js`
+with the recommended rules; a warning or an error fails the run. The
+formatter is off.
+
+The scripts are classic scripts, partly in ES5 style, so `biome.json` turns
+off rules that only ask for newer syntax or assume ES modules. Rules that are
+off for single files cover existing code; do not add to them for new code.
+`web/js/theme-init.js` is minified by hand and not linted.
+
+### Browser support
+
+The front end targets features that are
+[Baseline Widely available](https://web.dev/baseline). Check a new feature at
+[webstatus.dev](https://webstatus.dev/) before using it. Two newer features
+that the style sheets in `web/css/` use (status as of 2026-12-23):
+
+| Feature | Baseline status |
+|---|---|
+| [`:has()`](https://webstatus.dev/features/has) | Widely available since 2026-06-19 |
+| [`color-mix()`](https://webstatus.dev/features/color-mix) | Widely available since 2025-11-09 |
 
 ### Verified against real sources
 
