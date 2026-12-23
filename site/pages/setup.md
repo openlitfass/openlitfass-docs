@@ -436,8 +436,10 @@ its own inside the container, `OL_HEALTH_ADDR`), so
 detailed status exist only because `OL_METRICS_ADDR` is set; leave it and
 the `9090` port mapping out if you do not need them.
 
-On shutdown (`docker compose stop`) `/healthz` answers `503` at once; `/livez`
-always answers `200` while the process runs ([Liveness and readiness](?page=monitoring#liveness-and-readiness)).
+On shutdown (`docker compose stop`) `/healthz` answers `503` at once and
+`/livez` still `200`; then the site closes and open requests finish. With a
+load balancer in front, `OL_SHUTDOWN_DELAY` keeps the site serving until it
+has noticed the `503` ([Shutdown](?page=monitoring#shutdown)).
 
 ## Next steps
 
