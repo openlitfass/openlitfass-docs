@@ -111,9 +111,8 @@ one), or the second one fails to start on the taken port.
 ### Liveness and readiness
 
 `/healthz` is the readiness check: it answers `503` as soon as `serve`
-starts to shut down (on `SIGTERM` or `SIGINT`), so a load balancer stops
-sending visitors while open requests finish. It stays `503` until the
-process ends.
+starts to shut down (on `SIGTERM` or `SIGINT`), so a load balancer can stop
+sending visitors ([Shutdown](?page=monitoring#shutdown)).
 
 `GET /livez` is the liveness check: it answers `200` with
 `{"alive":true}` as long as the process runs, before the first build and
@@ -137,6 +136,60 @@ readinessProbe:
 The image's `HEALTHCHECK` keeps asking `/healthz`. With a Compose
 `healthcheck:` of your own, `/livez` is the one that never fails while the
 process runs.
+
+### Shutdown
+
+From 0.15 on, `serve` stops in this order on `SIGTERM` or `SIGINT`:
+
+1. `/healthz` answers `503`, `/livez` still `200`. A running fetch is
+   cancelled and writes nothing, and no new one starts.
+2. For the **shutdown delay** the site keeps accepting and serving requests
+   as before. The delay is `0` by default.
+3. The site's port closes and open requests finish, within 8 s.
+4. The `OL_HEALTH_ADDR` port and the metrics port close, and the process
+   ends. Until then they answer `503` on `/healthz`; the site's port does so
+   only until step 3.
+
+A second `SIGTERM` or `SIGINT` ends the process at once. Each step is logged
+at `info` level.
+
+A load balancer needs a few health checks to notice the `503`. Without a
+delay the site's port closes before that, and visitors sent there in the
+meantime get an error. Set the delay with `shutdownDelaySeconds` in
+`instance.json` (whole seconds), `OL_SHUTDOWN_DELAY` or `-shutdown-delay`
+(durations such as `10s`), from 0 to 60 s.
+
+Rule of thumb: probe interval times failure threshold, plus one or two
+seconds. A check every 5 s that needs two failures gives 11 to 12 s.
+
+| In front of `serve` | Typical delay |
+|---|---|
+| Traefik, HAProxy, nginx | 5 to 15 s |
+| Kubernetes | 5 to 10 s |
+| a single container, nothing to switch to | `0` |
+
+The upper bound is the time the container runtime waits before it kills the
+process: `docker stop` and Docker Compose wait
+[10 s](https://docs.docker.com/reference/cli/docker/container/stop/) for Linux
+containers by default, Kubernetes
+[30 s](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/).
+The delay plus the time open requests need (up to 8 s) must stay below it;
+otherwise raise `stop_grace_period` in Compose (or `docker stop --timeout`)
+or `terminationGracePeriodSeconds` in Kubernetes:
+
+```yaml
+services:
+  calendar:
+    image: ghcr.io/schreibtischhelden/openlitfass:0.15
+    stop_grace_period: 20s       # delay + up to 8 s for open requests
+    environment:
+      OL_SHUTDOWN_DELAY: 10s
+```
+
+The delay helps only if something checks `/healthz` and has another instance
+to send visitors to. With
+`publicHealthz` switched off and no health or metrics port reachable for the
+load balancer, it sees no `503`.
 
 On the metrics port, `GET /healthz` returns the full state of `serve` with
 the same status codes:

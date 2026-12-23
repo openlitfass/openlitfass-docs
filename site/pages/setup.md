@@ -85,9 +85,9 @@ already in `data/` without fetching.
 The example instance contains the workflow
 `.github/workflows/update-events.yml`. It runs every six hours, by hand, and
 on every push that changes content (`instance.json`, `categories.json`,
-`holidays.json`, `sources/`, `inbox/`, `site/`, `.github/openlitfass/Dockerfile`,
-the workflow itself). A change to `places.json` alone takes effect with the
-next run. Each run:
+`holidays.json`, `places.json`, `sources/`, `inbox/`, `site/`,
+`.github/openlitfass/Dockerfile`, the workflow itself). Runs never overlap: a
+further one waits until the running one has finished. Each run:
 
 1. starts the image with `docker run` and runs `fetch`: new
    `data/events.json`, `categories.json` and `sources.json`, the `status` of
@@ -464,8 +464,10 @@ its own inside the container, `OL_HEALTH_ADDR`), so
 detailed status exist only because `OL_METRICS_ADDR` is set; leave it and
 the `9090` port mapping out if you do not need them.
 
-On shutdown (`docker compose stop`) `/healthz` answers `503` at once; `/livez`
-always answers `200` while the process runs ([Liveness and readiness](?page=monitoring#liveness-and-readiness)).
+On shutdown (`docker compose stop`) `/healthz` answers `503` at once and
+`/livez` still `200`; then the site closes and open requests finish. With a
+load balancer in front, `OL_SHUTDOWN_DELAY` keeps the site serving until it
+has noticed the `503` ([Shutdown](?page=monitoring#shutdown)).
 
 ## Next steps
 
