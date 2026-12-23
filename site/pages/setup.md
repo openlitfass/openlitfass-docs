@@ -410,6 +410,34 @@ Actions workflow for fetching (or in addition) and start the container with
 builds the site at start only, so restart the container after each `git pull`
 on the server.
 
+> **Tip:** let a script do both. It restarts only if the pull brought a new
+> commit, and it stops with an error, without a restart, if the pull fails.
+
+`/srv/calendar/update.sh`, for the [Compose setup](#docker-compose) below in
+`/srv/calendar`, with `my-calendar` being the checkout:
+
+```sh
+#!/bin/sh
+# Pull the instance and restart serve if there is a new commit.
+set -eu
+cd /srv/calendar # holds compose.yaml and the checkout my-calendar
+before=$(git -C my-calendar rev-parse HEAD)
+git -C my-calendar pull --ff-only --quiet
+after=$(git -C my-calendar rev-parse HEAD)
+[ "$before" = "$after" ] || docker compose restart calendar
+```
+
+Run it from the crontab of the user who owns the checkout (that user needs
+access to Docker), for example every 15 minutes:
+
+```
+*/15 * * * * sh /srv/calendar/update.sh
+```
+
+Without Compose, the restart command is `docker restart my-calendar`. A
+restart interrupts serving until the site is built again; if that build fails,
+[`/healthz`](?page=monitoring#liveness-and-readiness) answers `503`.
+
 ## Docker Compose
 
 ```yaml
