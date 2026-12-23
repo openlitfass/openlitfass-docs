@@ -121,7 +121,7 @@ lists:
 ```
 
 `holidays.example.json` in the example instance contains the public holidays
-of Berlin; copy it to `holidays.json` and adapt it. List names must not look
+of Berlin and Easter Sunday; copy it to `holidays.json` and adapt it. List names must not look
 like a day (`easter`, `12-25`). Write the wording for visitors, such as
 "außer an Feiertagen", into the `description` yourself.
 

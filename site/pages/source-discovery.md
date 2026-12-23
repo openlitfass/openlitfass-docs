@@ -64,9 +64,10 @@ request that loads the events (often `admin-ajax.php` on WordPress or an
 `/api/` path). Its response format and parameters tell you whether a `json`
 source fits. This is how the `wcs` type was found.
 
-If an iCalendar export is blocked by a firewall, the site's REST API is
-sometimes less strictly protected: with *The Events Calendar*, try
-`/wp-json/tribe/events/v1/events/` when `?ical=1` is blocked.
+If a site has no iCalendar export, it may still offer a REST API: with *The
+Events Calendar*, try `/wp-json/tribe/events/v1/events/`. If a request is
+blocked (firewall, status 401 or 403, `robots.txt`), do not look for a way
+around it: ask the publisher ([opt-out signals](?page=sources#other-opt-out-signals)).
 
 Only if nothing of this exists, read the page itself with an
 [HTML source](?page=source-types#html).
@@ -74,7 +75,7 @@ Only if nothing of this exists, read the page itself with an
 ## 4. Test before connecting
 
 ```sh
-curl -sL "<feed-url>" -A "Mozilla/5.0" | grep -c "BEGIN:VEVENT"   # iCalendar: number of events
+curl -sL "<feed-url>" -A "openLitfass" | grep -c "BEGIN:VEVENT"   # iCalendar: number of events
 curl -sL "<json-url>" | python3 -m json.tool | head -50            # JSON: look at the structure
 ```
 
