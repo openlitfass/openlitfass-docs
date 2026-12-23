@@ -58,6 +58,10 @@ no inline scripts: put scripts in `web/js/`, never in `<script>` blocks or
 `on…` attributes of the pages or of HTML built in JavaScript. A test fails
 when a generated page contains an inline `<script>` block.
 
+It allows no inline styles either: use classes in the style sheets or set
+values from a script (`element.style`), not `style` attributes or `<style>`
+elements. A test checks the HTML and SVG files in `web/`.
+
 ## Running locally
 
 With Go installed:
