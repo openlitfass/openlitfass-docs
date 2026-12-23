@@ -29,8 +29,8 @@ Three Go programs work on an instance directory:
   pages and the sitemap.
 - **`serve`** runs both on an interval and serves the result.
 
-The front end (`web/js/app.js`) loads the JSON files with `fetch()`; there is
-no API server. Apart from `golang.org/x/net/html` for HTML parsing, the back
+The front end (entry `web/js/main.js`) loads the JSON files with `fetch()`;
+there is no API server. Apart from `golang.org/x/net/html` for HTML parsing, the back
 end uses only the Go standard library.
 
 ## A fetch run
@@ -123,7 +123,9 @@ all other files for an hour.
 ## The front end
 
 The front end is plain HTML, CSS and JavaScript without a framework and
-without a build step. It reads:
+without a build step. Its scripts are ES modules: `main.js` is the entry,
+`lib/` holds logic without DOM access, `ui/` the controls and `views/` the
+views; every visible text comes from `t()` (`i18n.js`). It reads:
 
 | File | Content |
 |---|---|
