@@ -26,7 +26,8 @@ the decision record for this design.
 |---|---|---|
 | `openlitfass:settings` | the settings below | a setting is changed, or an old entry is moved |
 | `openlitfass:saved:<path>` | IDs of saved events ("Gemerkt") | an event is saved |
-| Cache Storage `openlitfass-<build>` | offline copy of the app (service worker) | the app is loaded over HTTPS |
+| Cache Storage `openlitfass-<id>` | offline copy of the app (service worker) | the app is loaded over HTTPS |
+| Cache Storage `openlitfass-data` | offline copy of the most recently loaded data (service worker) | the app is loaded over HTTPS |
 
 The settings page (`/#einstellungen`) lists every `openlitfass:*` entry with
 its size and deletes single entries or everything, including the offline
