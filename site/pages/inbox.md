@@ -47,9 +47,21 @@ converted.
 > **Note:** `"price": null` means the price is unknown, not that the event is
 > free; leave `price` out for a free event.
 
-The **file name** (without `.json`) is the event's stable ID. Do not rename a
-file when you edit it, or the next run treats it as a new event (and shared
-links and saved stars break).
+The event's ID comes from the **file name**, not from its content: title, date
+and time can be edited, and shared links, saved events and calendar entries
+keep working. Do not rename the file, or they break. An `id` field in the file
+is ignored and logged as a warning.
+
+| File name (without `.json`) | ID |
+|---|---|
+| up to 100 lower-case ASCII letters, digits, `-` and `_`, starting with a letter or digit | the name as it is: `flohmarkt-antonplatz` |
+| any other name, such as one with capitals, umlauts, spaces or dots | a readable form of the name plus a hash of it: `Frühlingsfest.json` becomes `fruehlingsfest-` and 8 hex digits |
+| `index`, `gemerkt`, `ueber`, `einstellungen`, `orte` and the device names of Windows (`con`, `nul`, …) | the name plus its hash |
+
+Up to version 0.14 the ID was made from date, start time and title. The first
+run of a later version keeps each old ID of an upcoming event as an alias, so
+old links and saved events still lead to it. This needs the previous
+`data/events.json`.
 
 ## Recurring events
 
@@ -131,7 +143,8 @@ from the previous run; the log names the problem.
 
 ### IDs of occurrences
 
-Each occurrence gets its own ID, `<file name>@<date>`.
+Each occurrence gets its own ID, `<file name>@<date>`, for example
+`wochenmarkt@2027-01-05`; the file name part follows the rule above.
 
 ## Life cycle of an inbox file
 
