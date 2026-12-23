@@ -8,7 +8,7 @@ fix this. Both are **off by default**.
 | Variable | `instance.json` | Flag | Generates |
 |---|---|---|---|
 | `OL_STATIC_PAGES=true` | `"staticPages": true` | `-static-pages` | `termine/`, `orte/`, today's events in the HTML of `/` |
-| `OL_SITEMAP_GENERATOR=true` | `"sitemap": true` | `-sitemap` | `sitemap.xml`, `robots.txt` (only with `baseUrl`) |
+| `OL_SITEMAP_GENERATOR=true` | `"sitemap": true` | `-sitemap` | `sitemap.xml`, `robots.txt` (both need `baseUrl`) |
 
 Both together give full SEO support; the sitemap alone contains only the
 start page. Canonical and Open Graph tags in `index.html` are always present.
@@ -28,7 +28,7 @@ Or with the variables, which override `instance.json`
 ([Precedence](?page=configuration#precedence)). As a container:
 
 ```sh
-docker run -d … -e OL_STATIC_PAGES=true -e OL_SITEMAP_GENERATOR=true ghcr.io/schreibtischhelden/openlitfass:0.4
+docker run -d … -e OL_STATIC_PAGES=true -e OL_SITEMAP_GENERATOR=true ghcr.io/schreibtischhelden/openlitfass:0.14
 ```
 
 In the GitHub Actions workflow, pass the variables to `build-site`:

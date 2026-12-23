@@ -34,6 +34,13 @@ openlitfass/
     internal/merge/       same event from several sources: dedupe, exact and fuzzy merge,
                           stable IDs, aliases
     internal/writer/      validation, sorting, JSON output
+    internal/atomicfile/  crash-safe file writes
+    internal/cli/         common command-line handling
+    internal/days/        day patterns and holiday lists
+    internal/ics/         iCalendar writer for the feeds
+    internal/logging/     log setup (slog)
+    internal/strictjson/  rejects unknown fields
+    internal/textclean/   cleaning of foreign text and URLs
   web/                    front end: index.html, js/, css/, templates/, sw.js
     js/main.js            entry of the app (ES modules)
     js/lib/               logic without DOM access, unit tested
@@ -50,8 +57,8 @@ openlitfass/
 
 The front end is plain JavaScript, HTML and CSS with no framework, no npm
 and no build step (npm is used only by the browser tests and the type check,
-from `e2e/`). The back end depends only on the Go standard library and
-`golang.org/x/net`. New dependencies need a good reason.
+from `e2e/`). The back end depends only on the Go standard library,
+`golang.org/x/net` and `github.com/temoto/robotstxt`. New dependencies need a good reason.
 
 The site's Content Security Policy (`backend/internal/site/csp.go`) allows
 no inline scripts: put scripts in `web/js/`, never in `<script>` blocks or
@@ -95,9 +102,10 @@ To try changes against a real instance, mount it instead of
 
 ## Checks before pushing
 
-`scripts/check.sh` runs every check in Docker (no local Go or Node needed) and is
-exactly what CI runs: a green local run means a green CI run. It works from
-any directory, in Git Bash on Windows as well.
+`scripts/check.sh` runs the checks of CI in Docker (no local Go or Node
+needed). The default run leaves out some that CI requires (`workflows`,
+`image` and `e2e`; CodeQL runs only on GitHub). It works from any directory, in
+Git Bash on Windows as well.
 
 ```sh
 scripts/check.sh              # everything, in this order:
@@ -118,9 +126,11 @@ scripts/check.sh image        # build the image, Trivy scan of it and of the Con
 scripts/check.sh pushed       # Trivy scan of a pushed image, amd64 and arm64 (CHECK_IMAGE)
 scripts/check.sh fuzz         # every fuzz target for 30 seconds, see Fuzzing
 scripts/check.sh e2e          # browser tests, see Browser tests
+scripts/check.sh bench        # benchmarks against BENCH_BASE, see Benchmarks
 ```
 
-`workflows`, `image`, `pushed`, `fuzz` and `e2e` are not part of the default run.
+`workflows`, `image`, `pushed`, `fuzz`, `bench` and `e2e` are not part of the
+default run.
 `pushed` scans the image named in `CHECK_IMAGE`, for example
 `CHECK_IMAGE=ghcr.io/schreibtischhelden/openlitfass:edge scripts/check.sh pushed`. The Go version
 comes from the image `golang` in `scripts/check-tools/Dockerfile` (it must match `backend/go.mod`); govulncheck is pinned at the
@@ -128,8 +138,9 @@ top of the script, the tool images (golang, golangci-lint, actionlint, zizmor, T
 Playwright) are pinned by version and digest in `scripts/check-tools/Dockerfile`, which Dependabot updates. Coverage is shown, not enforced.
 
 `.golangci.yml` enables, besides the standard linters, `gosec`, `bodyclose`,
-`noctx`, `errorlint`, `revive`, `unconvert`, `gocritic`, `perfsprint` and
-`prealloc`. An intentional finding is silenced on its line with
+`noctx`, `errorlint`, `revive`, `unconvert`, `gocritic`, `perfsprint`,
+`prealloc`, `funlen`, `gocognit` and `nestif` (size and complexity limits), and
+checks formatting with `gofmt` and `goimports`. An intentional finding is silenced on its line with
 `//nolint:<linter> // <reason>`; the reason is required.
 
 Run the fast checks before every push:
@@ -258,11 +269,12 @@ real data:
 ## Fuzzing
 
 The parsers that read untrusted input from the web have native Go fuzz
-tests (in `internal/htmlsel`, `internal/mapping`, `internal/sources` and
-`internal/httpfetch`): selectors and matching, text cleaning, regexes and
+tests (in `internal/htmlsel`, `internal/mapping`, `internal/sources`,
+`internal/httpfetch`, `internal/textclean` and `internal/openinghours`): selectors and matching, text cleaning, regexes and
 time layouts of the field mapping, iCalendar files, HTML pages, the collect
 rules and URL templates of steps, inbox files, the WCS fields, RSS feeds,
-the opt-out signals (`tdmrep.json`, the HTML head) and `robots.txt`. They look
+the opt-out signals (`tdmrep.json`, the HTML head), `robots.txt` and opening
+hours. They look
 for panics, hangs and broken invariants, such as an iCalendar event outside
 the fetch window.
 
@@ -299,16 +311,16 @@ same comparison in CI.
 
 ## A source with custom Go code
 
-For formats that no source type covers (logins, POST requests,
-authentication):
+For formats that no source type covers (login forms, POST requests, other
+kinds of authentication than HTTP Basic or Bearer):
 
 1. Copy `internal/sources/example.go` as a template.
 2. Implement the `Source` interface: `Name()` and
    `Fetch(ctx) ([]model.Event, error)`.
 3. Register it at the end of `All()` in `internal/sources/source.go` with
-   `append(all, harden(withCommonFilters(..., clk)))`, so it gets the same
-   timeout, panic recovery, filters and status tracking as the built-in
-   types.
+   `append(all, harden(withCommonFilters(src, cfg, clk, l), l))`, so it gets the
+   same timeout, panic recovery and filters as the built-in types (status
+   tracking applies to source files only).
 4. Take the `model.Clock` that `All()` passes in: its `Now` instead of
    `time.Now`, its `LocalParts(t)` for times. Always set `Price` explicitly:
    the zero value would show as "null €".
@@ -322,7 +334,7 @@ code.
 | Workflow | Runs | Does |
 |---|---|---|
 | `ci.yml` | every push and pull request | `scripts/check.sh`, the type check in a job of its own |
-| `security.yml` | pull requests touching code, image or workflows; weekly | actionlint, zizmor, Trivy; weekly also govulncheck and fuzzing |
+| `security.yml` | all pull requests; weekly; by hand | actionlint, zizmor, Trivy; weekly also govulncheck and fuzzing |
 | `codeql.yml` | pushes to `main`, pull requests, weekly | CodeQL for Go, JavaScript and workflows |
 | `scorecard.yml` | weekly | OpenSSF Scorecard |
 | `e2e.yml` | pushes to `main` and all pull requests | `scripts/check.sh e2e` |
@@ -330,6 +342,7 @@ code.
 | `image.yml` | pushes to `main` that change code; `v*` tags | Trivy gate, multi-arch image with SBOM and attestation to ghcr.io, Trivy scan of the pushed image |
 | `release.yml` | `v*` tags | GitHub release ([Releases](?page=releases)) |
 | `pages.yml` | pushes to `main` that change `pages/` | project website |
+| `baseline.yml` | pushes to `main`, pull requests | checks the repository's baseline files |
 
 - Every workflow grants the `GITHUB_TOKEN` only `contents: read`; write
   permissions are set on the single job that needs them.
@@ -400,9 +413,10 @@ The documentation lives in
 [schreibtischhelden/openlitfass-docs](https://github.com/schreibtischhelden/openlitfass-docs):
 Markdown files in `site/`, rendered in the browser by
 [markdown-pages.js](https://github.com/schreibtischhelden/markdown-pages.js).
-On every push to `main`, a workflow takes markdown-pages.js as it is at
-that moment (the script and the libraries it ships in `assets/vendor/`),
-adds `site/` and publishes the result to the branch `pages`. The site loads
+`package.json` pins the markdown-pages.js release, which Dependabot raises. On
+every push to `main`, and once a day, a workflow builds that release (the
+script and the libraries in `assets/vendor/`) with `site/` and publishes the
+result to the branch `pages`. The site loads
 nothing from other hosts.
 
 - A page is `site/pages/<name>.md`, reachable as `?page=<name>`; the

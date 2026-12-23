@@ -119,7 +119,8 @@ Expected: the four `185.199.10x.153` addresses, and `<owner>.github.io.`.
 ## Updates
 
 The site is rebuilt and published on every run of the workflow: every six
-hours, by hand, and on pushes that change content. A new openLitfass
+hours, by hand, and on pushes that change content (a change of `places.json`
+alone takes effect with the next run). A new openLitfass
 version arrives as a Dependabot pull request
 ([Updating](?page=updating#choosing-an-image-tag)); once merged, the next run
 uses it.

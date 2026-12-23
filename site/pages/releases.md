@@ -7,7 +7,7 @@ number.
 ```
 GitHub Project "openLitfass roadmap"   (board + roadmap view, grouped by milestone)
   └─ issues ──► milestone v0.5.0 ──► git tag v0.5.0 ──► release.yml: GitHub release, milestone closed
-                                                   └──► image.yml:   ghcr.io/…/openlitfass:0.5.0, :0.5
+                                                   └──► image.yml:   ghcr.io/…/openlitfass:0.5.0, :0.5, :latest
 ```
 
 - Release notes: [GitHub releases](https://github.com/schreibtischhelden/openlitfass/releases)
@@ -67,7 +67,10 @@ The *Release* workflow assembles the notes from four parts:
 2. **Roadmap items:** the closed issues of the milestone, with their labels.
 3. **Pull requests:** GitHub's generated notes, sorted by label
    (`.github/release.yml`), with a full-changelog link.
-4. **Commits:** every commit since the previous tag, collapsed.
+4. **Commits:** every commit since the previous tag (without merge commits),
+   collapsed.
+
+A line naming the container image follows.
 
 ## Releasing a version
 
@@ -97,7 +100,7 @@ The *Release* workflow assembles the notes from four parts:
    ```
 
 5. The *Release* workflow creates the GitHub release and closes the
-   milestone; the *Image* workflow publishes `:0.5.0` and `:0.5`.
+   milestone; the *Image* workflow publishes `:0.5.0`, `:0.5` and `:latest`.
 6. Create the next milestone.
 
 A tag without a matching milestone still gets a release, with a warning and

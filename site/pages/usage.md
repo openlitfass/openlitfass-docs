@@ -9,8 +9,9 @@ texts are currently German, so German labels are quoted here as they appear.
 ## Toolbar and periods
 
 Below the header, the toolbar summarises what is shown:
-`[‹] [date] [›] … [active filters] [Filter]`.
+`[‹] [today] [date] [›] … [active filters] [Filter]`.
 
+- The calendar button jumps back to today.
 - The arrows step through the selected period; the date opens the native
   date picker.
 - Swiping the list does the same: swipe left for the next day, weekend or
@@ -75,8 +76,9 @@ visitor:
 - **Reset:** "zurücksetzen" turns off radius and sorting and forgets the
   location; the next tap asks again.
 
-The group is missing when the browser cannot locate at all or the site's
-[Permissions-Policy](?page=setup#security-headers) forbids it. The
+The group is missing when the site's
+[Permissions-Policy](?page=setup#security-headers) forbids locating; a browser
+that cannot locate shows a hint on tap. The
 [embedded list](?page=embed) has no nearby filter.
 
 > **Privacy:** the location stays on the visitor's device. The browser
@@ -142,7 +144,7 @@ Tapping an event opens its details with a shareable URL (`/#<event-id>`):
   only over HTTPS) or copies the link;
 - a link to the event's place, if it has one ([Places](?page=places)).
 
-Addresses in descriptions become map links. External links open in a new tab.
+Web addresses in descriptions become links. External links open in a new tab.
 
 The buttons ‹ and › next to the star open the previous and next event;
 swiping left (next) and right (previous) or the left and right arrow keys do
@@ -188,8 +190,9 @@ See [Places](?page=places).
 
 The "Über" (about) page shows the instance's `about` text, the list of
 sources with their websites, "Termin melden" (submit an event), links to the
-issue trackers, the legal notice and the privacy policy. All of it comes from
-[instance.json](?page=configuration#instancejson).
+issue trackers. All of it comes from
+[instance.json](?page=configuration#instancejson). The legal notice and the
+privacy policy are linked in the footer.
 
 ## Light and dark mode
 

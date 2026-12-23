@@ -10,9 +10,10 @@ container.
 ## Do I need to write code?
 
 No, for almost all sources. RSS, JSON, iCalendar, HTML pages and WordPress
-"Weekly Class Schedule" calendars are configured with a JSON file. Only
-formats with logins, POST requests or authentication need a small Go source
-in the core ([Development](?page=development#a-source-with-custom-go-code)).
+"Weekly Class Schedule" calendars and other openLitfass instances are
+configured with a JSON file. Only formats with a login form, POST requests or
+an authentication other than HTTP Basic or Bearer need a small Go source in the
+core ([Development](?page=development#a-source-with-custom-go-code)).
 
 ## Do I have to write the JSON files by hand?
 
@@ -32,7 +33,7 @@ the source's health status lives next to its configuration.
 
 Every six hours by default: the cron schedule of `update-events.yml`, or
 `OL_FETCH_INTERVAL` for the container. Pushes that change content trigger an
-extra run.
+extra run (a change of `places.json` alone takes effect with the next run).
 
 ## Can visitors submit events?
 
@@ -43,8 +44,10 @@ address or a form elsewhere). Someone then adds it to the
 
 ## Does openLitfass track visitors?
 
-No. There are no cookies, no analytics and no third-party requests, except
-map tiles from OpenStreetMap after a click on "Karte anzeigen". Saved events
+No. There are no cookies and no analytics. Third-party requests are only for
+map tiles from OpenStreetMap and event images from the organisers' servers, by
+default after a click (visitors can have them loaded at once), plus whatever
+an instance's `custom-script.js` loads. Saved events
 and the light/dark choice stay in the visitor's browser. The [nearby
 filter](?page=usage#nearby) asks for the location only when the visitor taps
 it; distances are calculated in the browser and the location is never sent
