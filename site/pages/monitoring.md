@@ -175,7 +175,7 @@ Set `OL_METRICS_ADDR` and publish that port only where Prometheus can reach
 it, not to the internet:
 
 ```sh
-docker run -d … -p 8080:8080 -p 127.0.0.1:9090:9090 -e OL_METRICS_ADDR=:9090 ghcr.io/schreibtischhelden/openlitfass:0.4
+docker run -d … -p 8080:8080 -p 127.0.0.1:9090:9090 -e OL_METRICS_ADDR=:9090 ghcr.io/schreibtischhelden/openlitfass:0.14
 ```
 
 Without `OL_METRICS_ADDR` there are no metrics; `/metrics` on the main port
@@ -231,9 +231,11 @@ every visitor. From 0.11 on:
 | `openlitfass_go_gc_cycles_total` | counter | completed garbage collection cycles |
 | `openlitfass_go_gc_pause_seconds_total` | counter | estimated CPU time spent in stop-the-world garbage collection pauses |
 
-The per-source metrics are taken from the `status` fields, so they are also
-correct when a CI workflow does the fetching and `serve` only serves
-(`OL_FETCH_INTERVAL=0`).
+`openlitfass_source_up` and `openlitfass_source_last_success_timestamp_seconds`
+are taken from the `status` fields at every scrape, so they are also correct
+when a CI workflow does the fetching and `serve` only serves
+(`OL_FETCH_INTERVAL=0`). The other per-source metrics and
+`openlitfass_fetch_duration_seconds` exist only when `serve` fetches itself.
 
 ### Label rename
 

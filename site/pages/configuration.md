@@ -149,11 +149,12 @@ type-specific ones in [Source types](?page=source-types).
 | `extract` | `html` | named values per event |
 | `mapping` | `rss`, `json`, `html` | [field mapping](?page=field-mapping) |
 | `wcsTypeIds` | `wcs` | plugin type IDs to request |
+| `images` | all | keep the [event images](?page=sources#event-images) the source provides, default `false` |
 | `status` | all | written by the pipeline; do not edit |
 
 ## Environment variables
 
-All variables start with `OL_`. Optional features are off by default. Most
+All variables start with `OL_`. Optional features are off by default. Some
 variables have a matching command-line flag.
 
 | Variable | Flag | Default | Meaning |
@@ -196,10 +197,13 @@ orchestrator may restart it in a loop) until it is fixed.
 
 Booleans accept `true`/`false` and `1`/`0`; durations need a unit and may not
 exceed one year. Whole numbers have an upper bound: `OL_HTTP_CACHE_MAX_MB` up
-to 1048576, `fetchIntervalMinutes` and `fetchTimeoutMinutes` up to 525600, the
-other limits up to 1000000. `OL_MAX_EVENTS_PER_SOURCE`, `OL_MAX_CONNECTIONS`
+to 1048576, `fetchIntervalMinutes` and `fetchTimeoutMinutes` up to 525600, `maxEventsPerSource`,
+`maxConnections` and `maxConnectionsPerClient` up to 1000000; the limits of
+`serve` have their own ranges ([Limits of `serve`](#limits-of-serve)).
+`OL_MAX_EVENTS_PER_SOURCE`, `OL_MAX_CONNECTIONS`
 and `OL_HTTP_CACHE_MAX_MB` need at least 1, `OL_MAX_CONNECTIONS_PER_CLIENT` at
-least 0. An empty variable counts as not set.
+least 0. An empty variable counts as not set, except `OL_HEALTH_ADDR`, where it
+switches the health listener off.
 
 ## Limits of `serve`
 
@@ -207,8 +211,8 @@ least 0. An empty variable counts as not set.
 connection. Each one is a setting; the default is the value `serve` used
 before they were settings. Durations in `instance.json` are whole seconds,
 in `OL_` variables Go durations (`30s`, `3m`), each from 1 s to 24 h. They
-follow the usual [precedence](#precedence); an invalid value stops `serve` at
-start.
+follow the usual [precedence](#precedence); an invalid value stops `fetch`,
+`build-site` and `serve` at start.
 
 | Limit | `instance.json` | Variable | Default | Meaning |
 |---|---|---|---|---|
@@ -232,11 +236,12 @@ for where `serve` belongs.
 
 ## Precedence
 
-These settings can be set both in `instance.json` and as an `OL_` variable:
-static pages, sitemap, embedding, fetch interval, fetch timeout, HTTP cache,
-User-Agent contact, private addresses, events per source and connections. Each command takes the first of these that is set:
+Every setting with both an `instance.json` field and an `OL_` variable in the
+table above follows the same order. Each command takes the first of these that
+is set:
 
-1. the command-line flag (`-static-pages`, `-sitemap`, `-embed`, `-interval`);
+1. the command-line flag (`-static-pages`, `-sitemap`, `-embed`, `-interval`,
+   `-log-client-ip`, `-log-format`, `-log-level`);
 2. the `OL_` variable (set means not empty);
 3. the field in `instance.json`;
 4. the default.
@@ -278,19 +283,21 @@ docker run --rm ghcr.io/schreibtischhelden/openlitfass:edge fetch -version
 ### fetch
 
 ```sh
-fetch [-version] [instance-dir]
+fetch [-version] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Fetches all sources and the inbox and writes `data/events.json`,
 `data/categories.json` and `data/sources.json`. It also writes the `status` of
 each source and deletes expired inbox files. It writes nothing while there is
 no active source and no inbox event, and it never replaces existing data with
-an empty list.
+an empty list. It exits with 1 if the run fails or nothing was written because
+sources failed, and with 130, writing nothing, if `SIGTERM` or `SIGINT`
+cancelled it.
 
 ### build-site
 
 ```sh
-build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [-log-client-ip full|truncated|off] [instance-dir]
+build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Builds the static site into `-out` (default `<instance>/public`) from the
@@ -301,7 +308,7 @@ directory first, but only if it created it itself (marker file
 ### serve
 
 ```sh
-serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [-log-client-ip full|truncated|off] [instance-dir]
+serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [-log-client-ip full|truncated|off] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Fetches and builds in a loop and serves the site and a minimal `/healthz`;
@@ -313,6 +320,6 @@ See [Setup](?page=setup#run-as-a-container) and [Monitoring](?page=monitoring).
 ### Running the commands in the image
 
 ```sh
-docker run --rm -v "$PWD:/instance" -w /instance ghcr.io/schreibtischhelden/openlitfass:0.4 fetch .
-docker run --rm -v "$PWD:/instance" -w /instance ghcr.io/schreibtischhelden/openlitfass:0.4 build-site -out public .
+docker run --rm -v "$PWD:/instance" -w /instance ghcr.io/schreibtischhelden/openlitfass:0.14 fetch .
+docker run --rm -v "$PWD:/instance" -w /instance ghcr.io/schreibtischhelden/openlitfass:0.14 build-site -out public .
 ```

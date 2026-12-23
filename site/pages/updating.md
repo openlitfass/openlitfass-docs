@@ -11,17 +11,17 @@ The image tag decides how closely an instance follows the core:
 | Tag | Gets | For |
 |---|---|---|
 | `:latest` | the newest release (never a pre-release) | trying releases without choosing a version |
-| `:0.4` | every patch release of 0.4 | servers that pull by themselves |
-| `:0.4.0` | exactly this release | fully reproducible runs |
-| `:edge`, `:main` | every commit on `main` (same image), unreleased | trying new features early |
-| `:sha-<commit>` | exactly one build of `main` | pinning an unreleased state |
+| `:0.14` | every patch release of 0.14 | servers that pull by themselves |
+| `:0.14.0` | exactly this release | fully reproducible runs |
+| `:edge`, `:main` | every commit on `main` that changes the image (same image), unreleased | trying new features early |
+| `:sha-<commit>` | exactly one build of `main` (not every commit has one) | pinning an unreleased state |
 
 A tag can be moved to another image; a digest (`@sha256:…`) cannot. The
 template's GitHub Actions workflow therefore pins both, in
 `.github/openlitfass/Dockerfile` (recommended):
 
 ```dockerfile
-FROM ghcr.io/schreibtischhelden/openlitfass:0.4.0@sha256:…
+FROM ghcr.io/schreibtischhelden/openlitfass:0.14.0@sha256:…
 ```
 
 The workflow reads the image from this line; nothing is built. Dependabot
@@ -29,7 +29,7 @@ The workflow reads the image from this line; nothing is built. Dependabot
 pull request with the new version and digest, 7 days after a release
 (cooldown: a compromised release is usually found and pulled by then). Without
 Dependabot, look up the digest with
-`docker buildx imagetools inspect ghcr.io/schreibtischhelden/openlitfass:0.4.0`.
+`docker buildx imagetools inspect ghcr.io/schreibtischhelden/openlitfass:0.14.0`.
 
 For a container on your own server, set the tag in the `docker run` command
 or Compose file.
@@ -43,7 +43,7 @@ workflow built exactly this image from a given commit. To check an image
 before you use it, run the [GitHub CLI](https://cli.github.com/):
 
 ```sh
-gh attestation verify oci://ghcr.io/schreibtischhelden/openlitfass:0.4 \
+gh attestation verify oci://ghcr.io/schreibtischhelden/openlitfass:0.14 \
   -R schreibtischhelden/openlitfass
 ```
 
@@ -61,9 +61,9 @@ The image index also carries an SPDX software bill of materials (SBOM) and
 BuildKit provenance for each platform. Read them with Docker Buildx:
 
 ```sh
-docker buildx imagetools inspect ghcr.io/schreibtischhelden/openlitfass:0.4 \
+docker buildx imagetools inspect ghcr.io/schreibtischhelden/openlitfass:0.14 \
   --format '{{ json .SBOM }}'
-docker buildx imagetools inspect ghcr.io/schreibtischhelden/openlitfass:0.4 \
+docker buildx imagetools inspect ghcr.io/schreibtischhelden/openlitfass:0.14 \
   --format '{{ json .Provenance }}'
 ```
 
@@ -80,14 +80,14 @@ run of the [Image workflow](https://github.com/schreibtischhelden/openlitfass/ac
 2. Make those changes in the instance, if any.
 3. GitHub Actions: merge the Dependabot pull request, or change the `FROM`
    line in `.github/openlitfass/Dockerfile` (version and digest) yourself.
-   Container: change the image tag, for example from `:0.3` to `:0.4`.
+   Container: change the image tag, for example from `:0.13` to `:0.14`.
 4. GitHub Actions: the next run uses the new image; the push of the
    `Dockerfile` starts one. Container: pull and restart:
 
    ```sh
-   docker pull ghcr.io/schreibtischhelden/openlitfass:0.4
+   docker pull ghcr.io/schreibtischhelden/openlitfass:0.14
    docker stop my-calendar && docker rm my-calendar
-   docker run -d --name my-calendar … ghcr.io/schreibtischhelden/openlitfass:0.4
+   docker run -d --name my-calendar … ghcr.io/schreibtischhelden/openlitfass:0.14
    ```
 
    With Compose: `docker compose pull && docker compose up -d`.
@@ -97,6 +97,16 @@ The version in use is reported by `fetch`, `build-site` and `serve` with `-versi
 in the first log line of `serve`, which also shows the commit, commit time and build time.
 
 ## Upgrade notes
+
+### 0.15.0
+
+- A field openLitfass does not know is now an error in the configuration
+  files ([Unknown fields](?page=configuration#unknown-fields-are-errors)).
+- The label `instance` of `openlitfass_info` is now `instance_name`
+  ([Label rename](?page=monitoring#label-rename)).
+- `serve` opens a health listener on `127.0.0.1:8081` unless
+  `OL_HEALTH_ADDR` is set; several processes on one host need different
+  values, or an empty one.
 
 ### 0.13.0
 
@@ -124,7 +134,7 @@ level=WARN msg="newer openLitfass release available" latest=0.11.0 running=0.10.
 - Nothing is shown to visitors: a public hint would tell everyone which
   instances run an outdated release.
 - A failed check (no network, GitHub rate limit) only logs
-  `update check failed: …` and is tried again with the next check. Fetching
+  the warning `update check failed` and is tried again with the next check. Fetching
   and serving are not affected.
 - Development builds (version `dev`, images built from `main` such as
   `:edge`, `:main` and `:sha-<commit>`) do not check.
