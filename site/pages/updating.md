@@ -152,9 +152,12 @@ always listed under *Breaking changes* in the release notes.
 
 ## Visitors after an update
 
-The service worker of the front end is stamped with a new build ID on every
-build, so browsers pick up a new front end on their next visit. Visitors
-with the installed app may need to close and reopen it once.
+The service worker of the front end carries an ID calculated from the content
+of the app files (HTML, CSS, JavaScript, theme, logo, manifest). A build that
+changes one of them gives a new ID, and browsers pick up the new front end on
+their next visit; a build that only brings new events keeps the ID, and
+nothing is downloaded again except the start page and the data. Visitors with
+the installed app may need to close and reopen it once.
 
 ## Security fixes
 

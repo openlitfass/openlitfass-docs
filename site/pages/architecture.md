@@ -24,7 +24,7 @@ Three Go programs work on an instance directory:
   (`web/`), the instance's `site/` and `data/`. It renders `index.html` with
   the values from `instance.json`, inlines the logo, derives the favicon,
   writes `data/site.json` and `manifest.webmanifest`, stamps the service
-  worker with a build ID, resolves places, writes the [calendar
+  worker with an ID over the app files, resolves places, writes the [calendar
   feeds](?page=calendar-feeds) (`kalender/`), and optionally writes static
   pages and the sitemap.
 - **`serve`** runs both on an interval and serves the result.
@@ -134,7 +134,8 @@ without a build step. It reads:
 | `data/site.json` | the values from `instance.json` and the list of calendar feeds |
 
 The service worker (`sw.js`) precaches the app and keeps the most recently
-loaded data available offline.
+loaded data available offline, in a cache of its own that an update of the app
+does not delete.
 
 Visitor preferences (colour scheme, maps, images) and the saved events live
 only in the browser's `localStorage`; there are no cookies and no server-side
