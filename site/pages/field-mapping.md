@@ -162,7 +162,7 @@ over without conversion.
 |---|---|
 | `amountPath` | path to the amount in euros, also as text; `0`, missing or (without `amountRegex`) not a number = free |
 | `amountRegex` | extract the amount from free text at `amountPath` |
-| `freePath` | path to an explicit Boolean; takes precedence |
+| `freePath` | path to an explicit Boolean; takes precedence over the amounts, see below |
 | `unknownIfMissing` | `true`: a missing amount means "price unknown" instead of free |
 | `advancePath`, `advanceRegex` | advance-sale price (Vorverkauf), like `amountPath`/`amountRegex` |
 | `doorPath`, `doorRegex` | box-office price (Abendkasse), like `amountPath`/`amountRegex` |
@@ -180,6 +180,13 @@ Free text, for example "Eintritt frei" or "12,50 €":
 "frei" counts as free; no match counts as missing. Use `unknownIfMissing` for
 sources that leave the price out when they do not know it; otherwise those
 events would show as free.
+
+`freePath` applies to every kind of price:
+
+- `true`: the event is free, whatever the amounts say.
+- Any other value: the event is not free. Without an amount above `0`, the
+  price is unknown.
+- The path finds no value: the rule works as without `freePath`.
 
 ### Advance and door prices
 
@@ -205,12 +212,11 @@ or only the one that is known:
 - A price of `0` next to a price above `0` means "not given", not free:
   some pages show "Abendkasse 0,00 €" when there is only an advance sale.
   The event is free only when every price found is `0`, or `freePath` says
-  so.
+  so (see above).
 - Without a regex, a value that is not a number (such as "Ausverkauft")
   counts as missing. With a regex, an extracted text that is not a number
   ("frei") counts as `0`.
-- `unknownIfMissing` and `freePath` work as for `amountPath`. If `freePath`
-  is `false` and no price is found, the price is unknown.
+- `unknownIfMissing` and `freePath` work as for `amountPath`.
 
 ## Attributes
 
