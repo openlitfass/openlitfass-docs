@@ -26,28 +26,29 @@ Three Go programs work on an instance directory:
   writes `data/site.json` and `manifest.webmanifest`, stamps the service
   worker with an ID over the app files, resolves places, writes the [calendar
   feeds](?page=calendar-feeds) (`kalender/`), and optionally writes static
-  pages and the sitemap.
+  pages, the sitemap and [`embed.html`](?page=embed).
 - **`serve`** runs both on an interval and serves the result.
 
 The front end (entry `web/js/main.js`) loads the JSON files with `fetch()`;
-there is no API server. Apart from `golang.org/x/net/html` for HTML parsing, the back
-end uses only the Go standard library.
+there is no API server. Apart from `golang.org/x/net/html` for HTML parsing and
+`github.com/temoto/robotstxt` for `robots.txt`, the back end uses only the Go
+standard library.
 
 ## A fetch run
 
 1. Load and check `categories.json`; stop if it is invalid.
 2. Load every source file in `sources/` (alphabetical order) and the inbox.
-   A file that cannot be loaded is skipped. Sources with `requestDelaySeconds`
-   are fetched last, after the inbox.
+   A file that cannot be loaded is skipped. Sources with `steps` or `forEach`
+   and `requestDelaySeconds` are queued last.
 3. Fetch the sources, each with its own timeout (20 seconds), and map
    their items to events. Sources are grouped by the host of their `url`
    (`www.` and letter case ignored): the sources of one host run one after
    another, and up to four hosts are fetched at the same time. The results
    are processed in the order of step 2, whichever source finished first.
-4. Apply the common filters: `categorySeparator`, `categoryFilter`,
-   `categoryAttributes`, `categoryMap`, `categoryRules`, `categories`,
-   `include`, `exclude`, `daysAhead`, `place`; drop past events
-   ([order](?page=categories#order-of-processing)).
+4. Apply the common filters: drop past events and those beyond `daysAhead`,
+   set `place`, then the category rules and `include`/`exclude`
+   ([order](?page=categories#order-of-processing)). Then apply the source's
+   [area](?page=sources#area).
 5. Write each source's `status` back into its file; set `familyFriendly`
    from `categories.json`.
 6. Validate: drop events without a title or with an implausible date.
@@ -56,8 +57,9 @@ end uses only the Go standard library.
 8. Write `data/events.json`, `data/categories.json` and `data/sources.json`,
    unless the result is empty.
 
-Repeated runs with unchanged data produce byte-identical files, so the Git
-diff of a run shows only real changes.
+Repeated runs with unchanged data differ only in time stamps (`generatedAt`
+in `data/`, `status` in the source files), so the Git diff of a run shows the
+real changes next to them.
 
 ## Fault tolerance
 
@@ -65,8 +67,8 @@ Every source is wrapped in the same layers:
 
 - **Timeout** per source (20 seconds, at most 180 with `timeoutSeconds`), so
   a hanging server does not use up the time of the others. A source with
-  `requestDelaySeconds` gets the timeout per request instead and runs last,
-  so it only uses time the others left. The whole run has an outer limit,
+  `steps` or `forEach` and `requestDelaySeconds` gets the timeout per request
+  instead and is queued last. The whole run has an outer limit,
   five minutes by default (`fetchTimeoutMinutes` in `instance.json`).
 - **Slow hosts:** a hanging host holds up only its own sources, because
   other hosts are fetched alongside. Once a source runs into its timeout
@@ -87,7 +89,8 @@ On top of that:
   source keeps its events from the previous run; so do all sources if
   `sources/` cannot be listed;
 - invalid events are dropped with a warning;
-- a source that fails keeps its events from the previous run;
+- a source that fails keeps its events from the previous run, unless the
+  publisher blocks it ([opt-out signals](?page=sources#other-opt-out-signals));
 - **empty data is never written:** while no source is active, or if all
   sources fail, the existing `data/events.json` stays untouched.
 
@@ -98,7 +101,9 @@ readable beginning of the title plus a hash, for example
 `tanztee-fuer-alle-3f9a1b2c`. They do not depend on the source, so an event
 keeps its ID when a second source starts listing it; shared links and saved
 stars keep working. Identical keys within one source get `-2`, `-3`. If the
-organiser changes the title, date or start time, the ID changes.
+organiser changes the title, date or start time, the ID changes. When merging
+changes an ID, the earlier one is kept as an alias
+([Merging](?page=sources#differently-worded-titles)).
 
 Inbox events use the file name as their ID; occurrences of recurring inbox
 events use `<file name>@<date>`.

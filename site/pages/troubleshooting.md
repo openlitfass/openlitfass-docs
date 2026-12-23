@@ -9,9 +9,15 @@ generated **`data/events.json`**.
 Look at its `status`:
 
 - **`lastError` is set:** the message says what failed.
-  - `unexpected status 404` or `403`: the URL has changed or the server
-    blocks automated requests. Open the URL in the browser; look for the new
-    feed address ([Finding sources](?page=source-discovery)).
+  - `unexpected status 404 Not Found`: the URL has changed. Open it in the
+    browser and look for the new feed address
+    ([Finding sources](?page=source-discovery)).
+  - `blocked (…)`: the publisher does not allow the request (`robots.txt`, TDM
+    reservation, noindex, or status 401 or 403). The source keeps no events.
+    See [Other opt-out signals](?page=sources#other-opt-out-signals) and
+    [Sources with credentials](?page=sources#sources-with-credentials).
+  - `skipped: … did not answer source "…" in time earlier in this run`: an
+    earlier source on the same host used up the time; see that source's error.
   - `context deadline exceeded`: the server did not answer within 20
     seconds. If it persists, the source may be down.
   - `response larger than 16 MiB`: the server answered with more data than
@@ -52,8 +58,8 @@ value with the website:
 
 Two sources deliver it with different titles or start times, so they are
 not merged ([Merging](?page=sources#the-same-event-from-several-sources)).
-Options: drop it from one source with `exclude`, or fix the title in the
-source. Events within one source are never merged.
+Options: turn on [`fuzzyMerge`](?page=sources#differently-worded-titles), drop
+it from one source with `exclude`, or fix the title in the source. Events within one source are never merged.
 
 ## A category shows the fallback icon
 

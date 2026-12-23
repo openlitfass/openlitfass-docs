@@ -43,7 +43,8 @@ an instance changes its colours by overriding them in `site/css/theme.css`:
 | `--color-erfolg-*`, `--color-warnung-*`, `--color-fehler-*`, `--color-info-*` | success ("Läuft"), warning, error ("Abgesagt"), information; each with `-100`, `-500` and `-text-on-500` |
 | `--bg-page`, `--bg-surface`, `--text-primary`, `--text-secondary`, `--border-color`, `--accent-primary`, `--accent-primary-text`, `--focus-ring`, `--focus-ring-text` | the light and dark theme, derived from the scales above |
 
-Overriding the scales is usually enough; the theme tokens follow. Check the
+Overriding the scales is usually enough; most theme tokens follow, a few are
+fixed values in `tokens.css`. Check the
 contrast of text colours against their backgrounds (WCAG AA: 4.5:1). The
 theme of [weissens.ee](https://github.com/weissensee/weissens.ee/blob/main/site/css/theme.css)
 is a complete example.
@@ -155,8 +156,11 @@ policy.
 The privacy policy should mention:
 
 - the host of the site and its server logs;
-- the map tiles from `tile.openstreetmap.org`, which are loaded only after a
-  click on "Karte anzeigen" and receive the visitor's IP address;
+- the map tiles from `tile.openstreetmap.org`, which are loaded after a click
+  on "Karte anzeigen", or at once if the visitor has chosen so in the
+  settings, and receive the visitor's IP address;
+- event images, if a source has them enabled, loaded from the organiser's
+  server, which receives the visitor's IP address;
 - that saved events and the light/dark choice are stored only in the
   browser;
 - whatever `site/custom-script.js` loads, if you use it.
@@ -166,7 +170,8 @@ openLitfass itself sets no cookies and uses no tracking.
 ## Texts
 
 The interface texts (filter labels, buttons, empty states) are German and
-come from the core (`web/js/strings.de.js`, read through `t()`). Instances cannot
+come from the core (`web/js/strings.de.js`, `web/index.html` and
+`web/templates/`). Instances cannot
 change them yet; translations and instance-specific texts are not supported.
 The instance controls `name`, `title`, `description` and `about` in
 [instance.json](?page=configuration#instancejson).

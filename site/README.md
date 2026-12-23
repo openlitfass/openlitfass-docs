@@ -12,7 +12,8 @@ no tracking.
 ## Features
 
 - **Automatic import** from RSS feeds, JSON APIs, iCalendar (`.ics`) exports,
-  HTML pages and WordPress "Weekly Class Schedule" calendars, configured by
+  HTML pages, WordPress "Weekly Class Schedule" calendars and other openLitfass
+  instances, configured by
   field mapping in a JSON file per source. No code is needed for a new source.
 - **Event inbox** for single events without a feed: one JSON file per event,
   including recurring opening hours with holidays and seasons.
