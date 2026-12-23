@@ -99,8 +99,8 @@ With the example above:
 | *(none)* | kept, unless `deny` contains `""` |
 
 `deny` and `allow` run first; a dropped event is not processed further. An
-event whose categories `include`/`exclude` remove completely stays, without
-category.
+event whose categories `include`/`exclude` remove completely stays and, unless a
+later step sets one, gets the fallback category.
 
 ## Attributes from categories
 
@@ -127,7 +127,8 @@ Attributes are only ever switched on, never off.
 5. `categoryMap`, then the main category.
 6. `categoryRules` (see [below](#splitting-a-coarse-category)).
 7. The `categories` allowlist and the `include`/`exclude` rules on fields.
-8. After all sources: `familyFriendly` from `categories.json`.
+8. After all sources are merged: the fallback category for events still without
+   one, and `familyFriendly` from `categories.json`.
 
 `categories` and `include`/`exclude` rules on the field `category` are
 **deprecated**: they still work but are logged. Use `categoryFilter`
@@ -179,7 +180,6 @@ or map it to an existing category in the source.
 A source can introduce at most 50 new categories per run
 ([limits per source](?page=sources#limits-per-source)); further ones are
 dropped, and events whose main category is one of them move to the fallback
-category.
 
 ## Category groups
 
