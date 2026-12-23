@@ -20,7 +20,7 @@ site/
 ## Colours
 
 `web/css/tokens.css` in the core defines the colours as CSS custom
-properties ("tokens"). The rest of the stylesheet uses only these names, so
+properties ("tokens"). The other style sheets use only these names, so
 an instance changes its colours by overriding them in `site/css/theme.css`:
 
 ```css
@@ -154,7 +154,7 @@ openLitfass itself sets no cookies and uses no tracking.
 ## Texts
 
 The interface texts (filter labels, buttons, empty states) are German and
-come from the core (`STR` at the top of `web/js/app.js`). Instances cannot
+come from the core (`web/js/strings.de.js`, read through `t()`). Instances cannot
 change them yet; translations and instance-specific texts are not supported.
 The instance controls `name`, `title`, `description` and `about` in
 [instance.json](?page=configuration#instancejson).

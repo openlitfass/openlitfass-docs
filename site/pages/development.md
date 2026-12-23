@@ -35,6 +35,11 @@ openlitfass/
                           stable IDs, aliases
     internal/writer/      validation, sorting, JSON output
   web/                    front end: index.html, js/, css/, templates/, sw.js
+    js/main.js            entry of the app (ES modules)
+    js/lib/               logic without DOM access, unit tested
+    js/ui/                controls
+    js/views/             the views
+    js/strings.de.js      the texts, read through t() from js/i18n.js
   e2e/                    browser tests (Playwright), the only place with npm
   example-instance/       template instance, also used by the CI smoke test
   pages/                  project website openlitfass.org
@@ -79,7 +84,7 @@ To try changes against a real instance, mount it instead of
 [weissens.ee](https://github.com/weissensee/weissens.ee).
 
 > **Note:** after changing front-end files, the service worker may keep
-> serving the old `app.js`. Unregister it and clear the site data in the
+> serving the old scripts. Unregister it and clear the site data in the
 > browser's developer tools, then reload.
 
 ## Checks before pushing
@@ -136,19 +141,17 @@ paths.
 
 ### Front-end tests
 
-Pure functions of the front end, without DOM access, live in a file of
-their own in `web/js/` (for example `distance.js` for the
-[nearby filter](?page=usage#nearby)) and have unit tests next to them in
-`<name>.test.js`. They run with Node's built-in test runner, with no npm
+Pure functions of the front end, without DOM access, live in `web/js/lib/`
+(for example `distance.js` for the [nearby filter](?page=usage#nearby)) and
+have unit tests next to them in `<name>.test.js`. They run with Node's built-in test runner, with no npm
 packages and no `package.json`:
 
 ```sh
 scripts/check.sh js                    # in Docker, as CI runs it
-node --test "web/js/*.test.js"         # with Node 22 or later installed
+node --test "web/js/**/*.test.js"      # with Node 22 or later installed
 ```
 
-A file that is also loaded in the browser exports its functions for Node
-with `module.exports` and otherwise sets a `window.openLitfass…` global.
+The scripts are ES modules, so the tests import them directly.
 `build-site` leaves `*.test.js` out of the published site. A test left on
 `only` fails the run (`--test-forbid-only`). The
 [browser tests](#browser-tests) cover the main paths through the page; check
@@ -191,9 +194,8 @@ official container image, without npm. It checks `web/js/` and `web/sw.js`
 with the recommended rules; a warning or an error fails the run. The
 formatter is off.
 
-The scripts are classic scripts, partly in ES5 style, so `biome.json` turns
-off rules that only ask for newer syntax or assume ES modules. Rules that are
-off for single files cover existing code; do not add to them for new code.
+In addition, `biome.json` makes `noVar` and `noImportCycles` errors and turns
+off `useMathMinMax` and `useTemplate`.
 `web/js/theme-init.js` is minified by hand and not linted.
 
 ### Browser support
