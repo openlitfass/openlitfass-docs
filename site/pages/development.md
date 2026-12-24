@@ -150,6 +150,30 @@ printf '#!/bin/sh\nexec scripts/check.sh fmt vet lint test\n' > .git/hooks/pre-p
 chmod +x .git/hooks/pre-push
 ```
 
+### Parallel runs and clean-up
+
+Several checkouts, for example git worktrees, can run the checks at the same
+time. Images and containers carry an id of the checkout, a checksum of its
+path, which `CHECK_ID` overrides: `openlitfass:e2e-<id>`,
+`openlitfass:check-<id>` and `ol-e2e-site-<id>-<pid>`. npm modules go into
+anonymous volumes. Only caches are shared, in the volumes `ol-gocache`,
+`ol-gomod`, `ol-lintcache` and `ol-trivycache`.
+
+```sh
+scripts/check.sh clean                                # images and containers of this checkout
+docker images --filter label=openlitfass.checkout     # images of all checkouts, with their names
+docker ps -a --filter label=openlitfass.checkout      # containers of all checkouts
+```
+
+Run `clean` before removing a worktree. Earlier versions of the script used
+fixed names; what they left behind can be removed once no checkout runs an
+old version:
+
+```sh
+docker image rm openlitfass:e2e openlitfass:check
+docker volume rm ol-e2e-modules ol-types-modules
+```
+
 ## Tests
 
 Go tests live next to the code (`*_test.go`); fixtures such as a real `.ics`
@@ -188,7 +212,8 @@ against the dev server.
    page.
 3. The tests run in the Playwright image, in the network of the server, so
    that the site is on `localhost`, which the service worker needs. `npm ci`
-   runs in that container; its packages stay in the volume `ol-e2e-modules`.
+   runs in that container; its packages go into an anonymous volume that is
+   removed with the container.
 
 ```sh
 scripts/check.sh e2e
