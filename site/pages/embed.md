@@ -59,7 +59,8 @@ Without JavaScript the list shows all events of the page, unfiltered.
 
 - The events of the next **60 days** (at most 500), grouped by day, with
   the same cards as the calendar. Days that have passed since the last
-  build are hidden.
+  build are hidden. "Today", also for `tage`, is the date in the instance's
+  [time zone](?page=configuration), not on the visitor's device.
 - The instance's own colours: `embed.html` loads `css/theme.css` like the
   calendar ([Theming](?page=theming)).
 - Links open the event in the full calendar in a new tab; a footer links
