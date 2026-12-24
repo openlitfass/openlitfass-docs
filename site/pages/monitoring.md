@@ -108,6 +108,11 @@ site's port. The same applies outside a container: several `serve`
 processes on one host need different `OL_HEALTH_ADDR` values (or an empty
 one), or the second one fails to start on the taken port.
 
+The `HEALTHCHECK` reads the variables only, not the `-health-addr` or `-addr`
+flags; with an empty `OL_HEALTH_ADDR` it asks port `8080`, whatever
+`OL_LISTEN_ADDR` says. An address without a host (`:8081`) or on `0.0.0.0`
+is asked on `127.0.0.1`.
+
 ### Liveness and readiness
 
 `/healthz` is the readiness check: it answers `503` as soon as `serve`
