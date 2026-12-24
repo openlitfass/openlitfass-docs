@@ -102,6 +102,21 @@ in the first log line of `serve`, which also shows the commit, commit time and b
 
 - A field openLitfass does not know is now an error in the configuration
   files ([Unknown fields](?page=configuration#unknown-fields-are-errors)).
+- An invalid setting (a flag, an `OL_` variable or a value in
+  `instance.json`) now stops `fetch`, `build-site` and `serve` at start with
+  exit code 2 instead of being replaced by the default
+  ([Environment variables](?page=configuration#environment-variables)). Run
+  `fetch` once against a copy of the instance and read the log before the
+  update reaches a scheduled run or a `serve` container.
+- Each command takes at most one argument, `INSTANCE_DIR`, with the options
+  before it; a further argument ends it with exit code 2
+  ([Commands](?page=configuration#commands)).
+- Inbox events change their ID once: it now comes from the file name
+  ([A single event](?page=inbox#a-single-event)). The old ID of an upcoming
+  event is kept as an alias, so shared links, saved events and static pages
+  still lead to it, provided the previous `data/events.json` is there. The
+  old address of a single event's `.ics` file is not kept and returns 404;
+  the UIDs in the calendar feeds do not change.
 - The label `instance` of `openlitfass_info` is now `instance_name`
   ([Label rename](?page=monitoring#label-rename)).
 - `serve` opens a health listener on `127.0.0.1:8081` unless
