@@ -160,7 +160,7 @@ over without conversion.
 
 | Field | Meaning |
 |---|---|
-| `amountPath` | path to the amount in euros, also as text; `0`, missing or (without `amountRegex`) not a number = free |
+| `amountPath` | path to the amount in euros, also as text; `0`, missing or (without `amountRegex`) not a number = free; a non-finite number (`NaN`, `Inf`, `1e999`), also as advance or door price, is no amount: without another price it is unknown |
 | `amountRegex` | extract the amount from free text at `amountPath` |
 | `freePath` | path to an explicit Boolean; takes precedence over the amounts, see below |
 | `unknownIfMissing` | `true`: a missing amount means "price unknown" instead of free |
