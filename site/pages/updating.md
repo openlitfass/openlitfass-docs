@@ -113,10 +113,11 @@ in the first log line of `serve`, which also shows the commit, commit time and b
 
 #### Workflow of older instances
 
-Instances copied from the template keep their own workflow file, so two
+Instances copied from the template keep their own workflow file, so three
 changes to the template do not reach them. Without the first, a push that
 changes only `places.json` takes effect with the next scheduled run; without
-the second, a scheduled run and a push run can overlap. Add the path to the
+the second, a scheduled run and a push run can overlap; without the third, a
+run that waited for another one fails to push its data. Add the path to the
 list under `on.push.paths`:
 
 ```yaml
@@ -130,6 +131,52 @@ concurrency:
   group: update-events
   cancel-in-progress: false
 ```
+
+For the third change, let the job run on the default branch only and check out
+the head of the branch instead of the commit that triggered the run. Add `if`
+to the job `update`, and `ref` to its checkout step:
+
+```yaml
+    if: github.event_name == 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+```
+
+```yaml
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+```
+
+In the step "Commit and push if changed", replace the lines from
+`if git diff --cached --quiet; then` to the closing `fi` with:
+
+```sh
+if git diff --cached --quiet; then
+  echo "no data changes"
+  exit 0
+fi
+git commit -m "chore(data): update events data"
+url="https://x-access-token:${TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
+# If something else was pushed during the run, move this one commit
+# on top of it and try again. Never force.
+for attempt in 1 2 3; do
+  git push "$url" "HEAD:refs/heads/${GITHUB_REF_NAME}" && exit 0
+  [ "$attempt" -lt 3 ] || break
+  git fetch "$url" "refs/heads/${GITHUB_REF_NAME}"
+  if ! git rebase --onto FETCH_HEAD HEAD~1; then
+    git rebase --abort || true
+    echo "::error::The data of this run conflicts with commits pushed during the run; nothing was pushed. A later run redoes the update."
+    exit 1
+  fi
+done
+echo "::error::The data commit could not be pushed after 3 attempts."
+exit 1
+```
+
+This step ends with `exit`, so anything you added below these lines in the
+same step no longer runs; put it in a step of its own. If you added a step
+that [publishes the site](?page=github-pages), its commit message may name
+`GITHUB_SHA`, which is the triggering commit, no longer necessarily the one
+the site was built from.
 
 ### 0.13.0
 

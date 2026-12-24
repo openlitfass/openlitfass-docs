@@ -93,13 +93,19 @@ The example instance contains the workflow
 on every push that changes content (`instance.json`, `categories.json`,
 `holidays.json`, `places.json`, `sources/`, `inbox/`, `site/`,
 `.github/openlitfass/Dockerfile`, the workflow itself). Runs never overlap: a
-further one waits until the running one has finished. Each run:
+further one waits until the running one has finished, then works on the head
+of the default branch, including what the earlier run committed. If several
+runs are waiting, GitHub keeps only the newest. A run started by hand on
+another branch or a tag is skipped. Each run:
 
 1. starts the image with `docker run` and runs `fetch`: new
    `data/events.json`, `categories.json` and `sources.json`, the `status` of
    every source, and deletion of expired inbox files;
 2. runs `build-site`, which writes the finished site to `public/`;
-3. commits `data/`, `sources/` and `inbox/` back to the repository.
+3. commits `data/`, `sources/` and `inbox/` back to the repository. If you
+   pushed something during the run, the data commit is rebased onto it. If
+   both changed the same lines, or you edited an inbox file the run deletes,
+   the run fails without pushing anything, and a later run redoes the update.
 
 Steps:
 
