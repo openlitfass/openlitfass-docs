@@ -94,3 +94,6 @@ So that people who planned to go find out. They are clearly marked
 
 The MIT Licence. The category icons come from Tabler Icons, also MIT. The
 content of an instance (texts, sources, logo) belongs to its operators.
+
+The image carries the licence texts of openLitfass and of the Go code compiled
+into it under `/usr/share/licenses/openlitfass/`.
