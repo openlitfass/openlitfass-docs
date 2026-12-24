@@ -91,7 +91,7 @@ For opening hours, weekly classes and similar, use `repeat` instead of
 | `from`, `until` | the period in which `weekdays` apply, see below |
 | `dates` | additional days, also without `weekdays` |
 | `except` | days on which the event does not take place |
-| `daysAhead` | how far ahead occurrences are generated (default 60) |
+| `daysAhead` | how far ahead occurrences are generated, in days (default 60, at most 3653, that is ten years and one day; a larger value is cut with a warning) |
 
 `from` and `until` are either:
 
