@@ -80,7 +80,7 @@ extra keys do not belong in these files: keep notes in a separate file.
 | `embed` | `false` | `embed.html`, an event list for iframes on other websites ([Embedding](?page=embed)); `OL_EMBED` overrides it |
 | `fetchIntervalMinutes` | `360` | `serve`: minutes between fetch runs; `0` = only serve; `OL_FETCH_INTERVAL` overrides it |
 | `fetchTimeoutMinutes` | `5` | time limit of a whole fetch run; the sources run one after another, so raise it for many or paced (`requestDelaySeconds`) sources; `OL_FETCH_TIMEOUT` overrides it |
-| `userAgentContact` | `baseUrl` | URL or `mailto:` address added to the [User-Agent](?page=sources#user-agent-and-robotstxt) of every source request, so site operators can see which instance fetches; `OL_USER_AGENT_CONTACT` overrides it |
+| `userAgentContact` | `baseUrl` | `http(s)://` URL or `mailto:` address added to the [User-Agent](?page=sources#user-agent-and-robotstxt) of every source request, so site operators can see which instance fetches; other text is ignored ([accepted values](?page=sources#accepted-contacts)); `OL_USER_AGENT_CONTACT` overrides it |
 | `httpCache` | `true` | keep source responses in `cache/http/` and ask the servers whether they changed ([HTTP cache](?page=sources#http-cache)); `OL_HTTP_CACHE` overrides it |
 | `httpCacheMaxMB` | `256` | size limit of `cache/http/` in MiB; after every fetch run the entries used longest ago are deleted until it fits ([HTTP cache](?page=sources#http-cache)); `OL_HTTP_CACHE_MAX_MB` overrides it |
 | `allowPrivateAddresses` | `false` | let sources connect to loopback, private and link-local addresses, for sources in your own network ([Private and internal addresses](?page=sources#private-and-internal-addresses)); `OL_ALLOW_PRIVATE_ADDRESSES` overrides it |
