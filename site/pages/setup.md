@@ -76,6 +76,12 @@ Open <http://localhost:8080>. The container fetches all sources once, builds
 the site and serves it. Add `-e OL_FETCH_INTERVAL=0` to only serve what is
 already in `data/` without fetching.
 
+A new copy of the example instance has no active source yet, so the log shows
+`level=ERROR msg="all sources failed or returned nothing, events file left
+untouched"`. This is expected: `data/events.json` stays as it is. The message
+disappears once a [source](?page=sources) or an [inbox](?page=inbox) event
+delivers at least one event.
+
 > **Note:** on Windows with Git Bash, write the mount as
 > `MSYS_NO_PATHCONV=1 docker run … -v "$(pwd -W):/instance" …` so the path
 > survives.
