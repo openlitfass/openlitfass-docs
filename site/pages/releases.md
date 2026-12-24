@@ -31,6 +31,10 @@ listed under *Breaking changes*. Pre-releases use a suffix (`v0.5.0-rc.1`):
 they get a GitHub release marked as pre-release, do not close the milestone
 and do not move the `:0.5` image tag.
 
+A published version is never replaced: the *Image* workflow stops before
+building when the version tag exists already, so release a new patch version
+instead. `latest` moves only to the highest release version.
+
 ## Roadmap
 
 The GitHub Project *openLitfass roadmap* contains the issues of the core.
@@ -76,7 +80,9 @@ A line naming the container image follows.
 
 1. Check the milestone: closed issues belong to it; move open ones to the
    next milestone.
-2. Make sure `main` is green (*CI* workflow).
+2. Make sure `main` is green. Both workflows require the tagged commit to be
+   on `main` with every required check successful; they wait up to 30 minutes
+   for checks that are still running.
 3. Write the highlights into a file: the first line is the title, then a
    blank line and the bullet points.
 
