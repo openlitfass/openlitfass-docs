@@ -349,7 +349,9 @@ The second URL is `userAgentContact` from
 [instance.json](?page=configuration#instancejson), or `baseUrl` if it is not
 set; the variable `OL_USER_AGENT_CONTACT` overrides both, for example when a
 fork or a hosting service runs the fetch. It lets site operators see who is
-fetching and whom to contact.
+fetching and whom to contact. Use an `http://` or `https://` URL or a
+`mailto:` address, without spaces or brackets: other text in the variable or
+in `userAgentContact` is sent too, and the log warns about it.
 
 Before the first request to a site, openLitfass reads its `robots.txt`
 ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309)):
@@ -391,28 +393,6 @@ Site operators who want to exclude openLitfass can add to their `robots.txt`:
 User-agent: openLitfass
 Disallow: /
 ```
-
-### Accepted contacts
-
-All three places follow the same rule:
-
-- an `http://` or `https://` URL with a host and without user information
-  (`user@`), or a `mailto:` address with an `@`;
-- at most 200 bytes;
-- no spaces or invisible characters, no brackets (`()`, `[]`, `{}`, `<>`),
-  no `;` and no `\`.
-
-A value outside the rule, such as free text or an e-mail address without
-`mailto:`, is left out with a warning that names where it comes from, and the
-next place is used (the variable, then `userAgentContact`, then `baseUrl`):
-
-```text
-level=WARN msg="user-agent contact ignored" from=OL_USER_AGENT_CONTACT value=ops@example.org reason="want an http:// or https:// URL or a mailto: address, without spaces, brackets, semicolons or backslashes"
-```
-
-With no accepted value, the User-Agent names only openLitfass:
-`openLitfass/0.15.0 (+https://openlitfass.org)`. A variable that is set but
-blank stops the start.
 
 ## Other opt-out signals
 

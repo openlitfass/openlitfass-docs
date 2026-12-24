@@ -104,10 +104,6 @@ in the first log line of `serve`, which also shows the commit, commit time and b
   files ([Unknown fields](?page=configuration#unknown-fields-are-errors)).
 - The label `instance` of `openlitfass_info` is now `instance_name`
   ([Label rename](?page=monitoring#label-rename)).
-- The contact in the User-Agent has to be an `http(s)://` URL or a `mailto:`
-  address ([Accepted contacts](?page=sources#accepted-contacts)). Other
-  values of `OL_USER_AGENT_CONTACT`, `userAgentContact` or `baseUrl` are no
-  longer sent; the log warns about them, and nothing else changes.
 - `serve` opens a health listener on `127.0.0.1:8081` unless
   `OL_HEALTH_ADDR` is set; several processes on one host need different
   values, or an empty one.
