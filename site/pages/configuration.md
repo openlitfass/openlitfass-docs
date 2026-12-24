@@ -195,7 +195,10 @@ message lists every invalid setting at once, naming the setting, the layer and
 the value, for example `OL_FETCH_INTERVAL: invalid value "6" (want a duration
 such as 6h or 30m from 0s to 8760h0m0s)`. Nothing falls back to the next layer,
 so a typo in a variable of a `serve` container keeps it from starting (and an
-orchestrator may restart it in a loop) until it is fixed.
+orchestrator may restart it in a loop) until it is fixed. `serve` also checks
+its listen addresses (`-addr`, `-metrics-addr`, `-health-addr` and their
+variables) this way: a value that is set needs the form `host:port`, such as
+`:8080`.
 
 Booleans accept `true`/`false` and `1`/`0`; durations need a unit and may not
 exceed one year. Whole numbers have an upper bound: `OL_HTTP_CACHE_MAX_MB` up
@@ -277,6 +280,9 @@ All three commands accept `-version` and `-h`:
   from `main` show `main`.
 - `-h` (or `-help`) prints the usage and exits with 0. An unknown flag prints
   the usage to standard error and exits with 2.
+- Each command takes at most one argument, `INSTANCE_DIR`, and options go
+  before it. A further argument, as in `fetch /instance -h`, is an error: the
+  command names it on standard error, prints the usage and exits with 2.
 
 ```sh
 docker run --rm ghcr.io/schreibtischhelden/openlitfass:edge fetch -version
