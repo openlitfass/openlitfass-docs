@@ -60,9 +60,9 @@ A complete iCalendar source needs only a few lines:
 ```json
 {
   "type": "ical",
-  "url": "https://example.org/events.ics",
+  "url": "https://buehne.example/events.ics",
   "label": "Freilichtbühne",
-  "homepage": "https://example.org",
+  "homepage": "https://buehne.example",
   "daysAhead": 120,
   "categoryMap": { "Konzert": "Kultur" }
 }
@@ -318,7 +318,7 @@ source only where the source allows the use:
 ```json
 {
   "type": "ical",
-  "url": "https://example.org/events.ics",
+  "url": "https://buehne.example/events.ics",
   "images": true
 }
 ```
@@ -342,7 +342,7 @@ Every request a source makes (feeds, APIs, pages, `steps`, `forEach`,
 redirects) identifies openLitfass and the instance:
 
 ```text
-openLitfass/0.9.0 (+https://openlitfass.org; +https://weissens.ee)
+openLitfass/0.9.0 (+https://openlitfass.org; +https://termine.musterstadt.example)
 ```
 
 The second URL is `userAgentContact` from
@@ -718,7 +718,7 @@ Every fetch attempt writes a `status` block back into the source's own file:
 "status": {
   "lastAttempt": "2026-07-13T08:00:12Z",
   "lastSuccess": "2026-07-06T08:00:09Z",
-  "lastError": "fetch https://example.org/feed.xml: unexpected status 404 Not Found"
+  "lastError": "fetch https://kulturzentrum.example/feed.xml: unexpected status 404 Not Found"
 }
 ```
 

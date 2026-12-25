@@ -20,8 +20,8 @@ Paste this into the other website, with the instance's address and the
 filters you need:
 
 ```html
-<iframe src="https://weissens.ee/embed.html?kategorie=Kultur&tage=14"
-        title="Veranstaltungen in Weißensee"
+<iframe src="https://termine.musterstadt.example/embed.html?kategorie=Kultur&tage=14"
+        title="Veranstaltungen in Musterstadt"
         style="width:100%;height:600px;border:0" loading="lazy"></iframe>
 ```
 
@@ -32,8 +32,8 @@ address:
 ```html
 <script>
 addEventListener("message", function (e) {
-  if (e.origin !== "https://weissens.ee" || !e.data || e.data.type !== "openlitfass:height") return;
-  document.querySelector('iframe[src^="https://weissens.ee/embed.html"]').style.height = e.data.height + "px";
+  if (e.origin !== "https://termine.musterstadt.example" || !e.data || e.data.type !== "openlitfass:height") return;
+  document.querySelector('iframe[src^="https://termine.musterstadt.example/embed.html"]').style.height = e.data.height + "px";
 });
 </script>
 ```

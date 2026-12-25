@@ -11,15 +11,15 @@ form, also for recurring events.
 
 ```json
 {
-  "title": "Flohmarkt am Antonplatz",
+  "title": "Flohmarkt am Marktplatz",
   "date": "2026-12-05",
   "startTime": "10:00",
   "endTime": "16:00",
   "category": "Markt",
   "description": "Trödel, Bücher und Kuchen.",
-  "location": { "name": "Antonplatz", "address": "Antonplatz, 13086 Berlin" },
+  "location": { "name": "Marktplatz", "address": "Marktplatz, 99999 Musterstadt" },
   "organizer": "Kiezinitiative",
-  "url": "https://example.org/flohmarkt"
+  "url": "https://api.musterstadt.example/flohmarkt"
 }
 ```
 
@@ -74,7 +74,7 @@ For opening hours, weekly classes and similar, use `repeat` instead of
   "description": "Montag bis Freitag 9–16:30 Uhr, außer an Feiertagen.",
   "startTime": "09:00",
   "endTime": "16:30",
-  "location": { "name": "Kinderbauernhof", "address": "Musterweg 2, 12345 Berlin" },
+  "location": { "name": "Kinderbauernhof", "address": "Musterstraße 2, 99999 Musterstadt" },
   "repeat": {
     "weekdays": ["mo", "di", "mi", "do", "fr"],
     "from": "10-01",

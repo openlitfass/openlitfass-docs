@@ -201,7 +201,7 @@ the same status codes:
 
 ```json
 {
-  "instance": "weissens.ee",
+  "instance": "Musterstadt-Termine",
   "serving": true,
   "lastFetch": "2026-11-23T20:37:46Z",
   "lastFetchOk": true,
@@ -358,7 +358,7 @@ fields. The default format is `text`:
 
 ```text
 time=2026-12-22T22:10:17.285Z level=INFO msg="source fetched" source=kino-toni events=82 cache_hits=0 duration=2.35s
-time=2026-12-22T22:10:17.290Z level=ERROR msg="source failed" source=brotfabrik duration=30s err="fetch https://example.org/feed: unexpected status 503 Service Unavailable"
+time=2026-12-22T22:10:17.290Z level=ERROR msg="source failed" source=beispiel-rss duration=30s err="fetch https://kulturzentrum.example/events/feed: unexpected status 503 Service Unavailable"
 ```
 
 With `json` (`OL_LOG_FORMAT=json`, `instance.json` `logFormat`, flag

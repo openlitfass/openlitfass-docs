@@ -117,8 +117,8 @@ the selected period, and ignores accents (ß matches ss).
 
 From two characters on, it suggests:
 
-- **Ort:** venues and their individual words (for example "Brotfabrik" and
-  "Kino" from "KINO Brotfabrik");
+- **Ort:** venues and their individual words (for example "Kulturzentrum" and
+  "Kino" from "KINO im Kulturzentrum");
 - **Typ:** categories; choosing one sets the category filter;
 - **Termin:** event titles,
 
