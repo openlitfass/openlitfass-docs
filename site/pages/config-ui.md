@@ -8,8 +8,8 @@ loading, checking and downloading. This page covers what single forms do
 beyond filling in a file; what a setting means is in the
 [configuration reference](?page=configuration).
 
-`serve` reads `instance.json` at start, so restart it after you changed the
-file.
+`serve` reads its settings from `instance.json` at start, so restart it after
+you changed the file.
 
 ## Test a source with a sample
 
