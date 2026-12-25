@@ -43,4 +43,5 @@
 - [Settings on the device](?page=settings)
 - [Development](?page=development)
 - [Releases](?page=releases)
+- [Blog ↗](https://blog.openlitfass.org)
 
