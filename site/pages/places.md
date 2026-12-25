@@ -46,7 +46,7 @@ with a form.
 | `name` | required |
 | `type` | required; one of the `types` |
 | `description`, `address`, `url` | shown on the place page; `url` must be a plain `http` or `https` address without user information (`user:pass@host`), otherwise the file is rejected |
-| `lat`, `lon` | coordinates for the map link, the map snippet and the [`area`](?page=sources#area) of sources |
+| `lat`, `lon` | coordinates for the map link, the [map](?page=maps) and the [`area`](?page=sources#area) of sources; without them, an [index of addresses](?page=maps#addresses-without-coordinates) can supply them |
 | `openingHours`, `season` | free text |
 | `hours` | opening hours in OpenStreetMap syntax, see [Opening hours](#opening-hours) |
 | `match` | terms that link events by their location; default: the name |
@@ -61,7 +61,7 @@ with a form.
 
 The places page lists the places by type, with search, type chips and an
 overview map ([Places](?page=usage#places)). Each place page shows the description, the address with a map link
-(OpenStreetMap, at `lat`/`lon` if given), the map snippet, opening hours,
+(OpenStreetMap, at `lat`/`lon` if given), the map, opening hours,
 season, website, a share button, *Subscribe* for the place's
 [calendar feed](?page=calendar-feeds) and the **upcoming events held there**.
 

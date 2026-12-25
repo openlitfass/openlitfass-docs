@@ -213,7 +213,8 @@ The privacy policy should mention:
 - the host of the site and its server logs;
 - the map tiles from `tile.openstreetmap.org`, which are loaded after a click
   on *Show map*, or at once if the visitor has chosen so in the
-  settings, and receive the visitor's IP address;
+  settings, and receive the visitor's IP address; not needed with
+  [tiles of your own](?page=maps#tiles-of-your-own);
 - event images, if a source has them enabled, loaded from the organiser's
   server, which receives the visitor's IP address;
 - that saved events, the light/dark choice and a chosen language are stored only in the

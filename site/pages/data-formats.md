@@ -109,6 +109,19 @@ The public part of the source files (disabled sources left out) plus an entry
 sources on the About page. `label` defaults to `name`; `homepage` and
 `lastSuccess` may be missing. Feed URLs and errors are not included.
 
+## place-coordinates.json
+
+Only in the instance's `data/`: the coordinates that `fetch` found for places
+without `lat` and `lon` ([Maps](?page=maps#addresses-without-coordinates)), by
+place id. `build-site` uses an entry while the place still has that address and
+adds the coordinates to `places.json` of the site.
+
+```json
+{
+  "beispiel-buehne": { "address": "Musterstraße 4, 12345 Musterstadt", "lat": 51.16, "lon": 10.45 }
+}
+```
+
 ## places.json
 
 The checked content of the instance's `places.json`, with `types` and

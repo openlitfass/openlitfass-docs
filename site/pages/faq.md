@@ -47,7 +47,8 @@ address or a form elsewhere). Someone then adds it to the
 No. There are no cookies and no analytics. Third-party requests are only for
 map tiles from OpenStreetMap and event images from the organisers' servers, by
 default after a click (visitors can have them loaded at once), plus whatever
-an instance's `custom-script.js` loads. Saved events
+an instance's `custom-script.js` loads. An instance can serve
+[its own map tiles](?page=maps#tiles-of-your-own) instead. Saved events
 and the light/dark choice stay in the visitor's browser. The [nearby
 filter](?page=usage#nearby) asks for the location only when the visitor taps
 it; distances are calculated in the browser and the location is never sent

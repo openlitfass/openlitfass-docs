@@ -182,11 +182,10 @@ Tapping an event opens its details with a shareable address (`/#<event-id>`):
 - the event image from the source, if the source provides one
   ([Event images](?page=sources#event-images)): by default a button *Load image
   from …*, loaded only after a click;
-- when coordinates are known, *Show map*. Map tiles load only after a click, as
-  plain images without cookies, no iframe and no map library; below the opened
-  map, *Plan route* opens OpenStreetMap directions in a new tab. Maps and
-  images can be set to load always or never in the
-  [settings](?page=settings);
+- when coordinates are known, the [map](#the-map), and *Plan route*, which opens
+  OpenStreetMap directions in a new tab. If the map comes from another server,
+  it loads only after a click on *Show map*. Maps and images can be set to load
+  always or never in the [settings](?page=settings);
 - *Add to calendar* downloads an `.ics` file
   ([Calendar feeds](?page=calendar-feeds));
 - *Share* opens the system share sheet on mobile devices (only over HTTPS) or
@@ -207,8 +206,16 @@ the screen edge are left to the system's back gesture. While zoomed in, a
 horizontal swipe moves the zoomed page instead of paging. With "reduce motion"
 set on the device, the content changes without sliding.
 
-> **Note:** the map loads tiles from `tile.openstreetmap.org`, which receives
-> the visitor's IP address. Mention this in the instance's privacy policy.
+### The map
+
+Drag the map to move it, or use the arrow keys once it has the focus. The
+buttons +/− in its corner, the same keys and a double click zoom; the wheel zooms
+only with *Ctrl* or *Cmd*, so scrolling the page never gets stuck on the map. On
+a phone, one finger moves the map: scroll the page from beside it.
+
+> **Note:** by default the map loads tiles from `tile.openstreetmap.org`, which
+> receives the visitor's IP address. Mention this in the instance's privacy
+> policy, or serve [your own tiles](?page=maps#tiles-of-your-own).
 
 ## Saved events
 
@@ -222,9 +229,7 @@ With a `places.json`, the navigation has *Places*. Chips filter by type,
 headings group the list, and every card shows the name, the address, the
 opening hours today and the number of upcoming events. Places with upcoming
 events come first; *By distance* sorts by the position of the device, asked for
-only on that tap. A button loads one map section with all places as points
-(no request to OpenStreetMap before the click, unless the maps setting says
-*Always load*); the points follow the chips and the search. Each place has a
+only on that tap. A [map](#the-map) shows all places as points; the points follow the chips and the search. Each place has a
 page with details, map, opening hours and its upcoming events
 ([Places](?page=places)).
 

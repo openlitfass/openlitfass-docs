@@ -177,7 +177,8 @@ happens in one neighbourhood.
   and from the mapping rules `locationLat` and `locationLng` of `rss`,
   `json` and `html` sources
   ([Coordinates](?page=field-mapping#coordinates)); otherwise, give the
-  places `lat` and `lon`.
+  places `lat` and `lon`, or let `fetch`
+  [look up the addresses](?page=maps#addresses-without-coordinates).
 - **Events without coordinates are dropped** while `area` is set. For each
   source, the log says how many events were dropped outside the area and
   how many for lack of coordinates.

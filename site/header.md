@@ -19,6 +19,7 @@
 - [Event inbox](?page=inbox)
 - [Categories](?page=categories)
 - [Places](?page=places)
+- [Maps](?page=maps)
 
 #### Configuration
 
