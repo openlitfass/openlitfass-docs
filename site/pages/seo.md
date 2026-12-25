@@ -108,11 +108,16 @@ is updated with the next fetch.
 `build-site` writes a `404.html` per language, with or without static pages.
 GitHub Pages serves the one in the root for unknown addresses, and `serve`
 answers with status `404` and the page of the language in the address. It
-carries `noindex` and is not in the sitemap. An instance can bring its own
-`site/404.html`, which then stays untouched. Do not rely on inline styles in
-it: `serve` answers unknown addresses with the site's [Content Security
-Policy](?page=setup#security-headers), which blocks them. The default page uses the path of `baseUrl`, so an instance in a subdirectory shows it
-without styles on `localhost`.
+carries `noindex` and is not in the sitemap. Static hosting knows one such
+page for all addresses: with several [languages](?page=languages), a script
+leads from an unknown address below `/<language>/` to the page of that
+language; without JavaScript, the language menu does.
+
+An instance can bring its own `site/404.html`, which then stays untouched. Do
+not rely on inline styles in it: `serve` answers unknown addresses with the
+site's [Content Security Policy](?page=setup#security-headers), which blocks
+them. The default page uses the path of `baseUrl`, so an instance in a
+subdirectory shows it without styles on `localhost`.
 
 ## Templates
 
