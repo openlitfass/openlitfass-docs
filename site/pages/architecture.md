@@ -147,9 +147,9 @@ source map next to each file:
 
 | File | Loaded by |
 |---|---|
-| `js/app.bundle.js` | the app (`index.html`) |
-| `js/static.bundle.js` | the static event, list and place pages |
-| `js/embed.bundle.js` | `embed.html` |
+| `js/app.bundle.<hash>.js` | the app (`index.html`) |
+| `js/static.bundle.<hash>.js` | the static event, list and place pages |
+| `js/embed.bundle.<hash>.js` | `embed.html` |
 
 `js/data.js` stays a file of its own, so that the data is requested before the
 app has arrived, and the core's style sheets are minified in place
@@ -159,6 +159,16 @@ published, for pages of an instance that load them. With `-bundle=false` or
 `OL_BUNDLE=false` nothing is bundled or minified and the pages load the
 modules one by one. A `-web` directory whose `index.html` does not name
 `js/app.bundle.js` is built that way, too.
+
+The pages load the bundles, `data.js`, the style sheets and the other scripts
+under names with a hash of their content (`css/style.0123456789.css`), so that
+a browser never combines a new page with a file of an earlier build from its
+cache. The files of the previous build are not kept: a cached page has its
+files in the same cache. Except for the bundles they are published under their
+plain names too, for pages of an instance that link them. With
+`-bundle=false` the modules keep their names, so only the style sheets and the
+classic scripts are hashed; use it for working on the front end, not for a
+published site.
 
 The service worker (`sw.js`) precaches the app and keeps the most recently
 loaded data available offline, in a cache of its own that an update of the app
