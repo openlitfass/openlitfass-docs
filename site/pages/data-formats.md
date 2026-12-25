@@ -53,6 +53,8 @@ public files of the built site, for example `https://weissens.ee/data/events.jso
 | `source` | the source whose version is shown |
 | `sources` | all contributing sources, the shown one first |
 | `aliases` | optional: earlier ids of events that a [fuzzy merge](?page=sources#differently-worded-titles) joined with this one; links to them lead here |
+| `language` | only present if the event is in another language than the [content of the instance](?page=languages#language-of-the-content) |
+| `descriptionLanguage` | only present if the description comes from a source in another language than the rest |
 | `ticketRequired`, `registrationRequired`, `familyFriendly`, `cancelled` | always set |
 | `postponed` | only present, as `true`, when the event was moved to another date ([Postponed events](?page=sources#postponed-events)); such an event is always also `cancelled` |
 | `soldOut` | only present, as `true`, when the source reports the event as sold out ([Sold-out events](?page=sources#sold-out-events)) |
@@ -132,8 +134,8 @@ The checked content of the instance's `places.json`, with `types` and
 }
 ```
 
-The texts of events and places in a further [language](?page=languages) of the
-site, by the `id` in `events.json` and `places.json`. Every text is optional: a
+The texts of events and places in a [language](?page=languages) of the site other
+than their own, by the `id` in `events.json` and `places.json`. Every text is optional: a
 missing one, or a missing event, has no translation. `fetch` writes the events
 ([Events in further languages](?page=sources#events-in-further-languages));
 `build-site` adds the places. Without any text there is no file. Only pages in
@@ -142,7 +144,7 @@ that language load it, and `events.json` stays the same.
 ## site.json
 
 The content of `instance.json`, with the defaults for `title`, `language` and
-`shortName` filled in (`language` and `languages` as resolved from the settings) and `version` added if `showVersion` is on. Written by
+`shortName` filled in (`language`, `languages` and `contentLanguage` as resolved from the settings) and `version` added if `showVersion` is on. Written by
 `build-site`, for the front end.
 If the instance has events, `feeds` lists the [calendar
 feeds](?page=calendar-feeds), with paths relative to the site root:

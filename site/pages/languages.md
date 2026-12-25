@@ -1,22 +1,27 @@
 # Languages
 
 The interface of the calendar is available in British English (`en`, the base
-language) and German (`de`). A site has one language of its content and, if
-you want, further interface languages.
+language) and German (`de`). A site has a default interface language and, if
+you want, further ones. The language of its content is a setting of its own.
 
 ## Settings
 
 | `instance.json` | Variable | Flag | Default | Meaning |
 |---|---|---|---|---|
-| `language` | `OL_LANGUAGE` | `-language` | `en` | language of the content and default interface language: a tag such as `en`, `de` or `de-AT` |
+| `language` | `OL_LANGUAGE` | `-language` | `en` | default interface language: a tag such as `en`, `de` or `de-AT` |
 | `languages` | `OL_LANGUAGES` | `-languages` | `[]` | further interface languages, out of `en` and `de`, without the one of `language`; comma-separated in the variable and the flag |
+| `contentLanguage` | `OL_CONTENT_LANGUAGE` | `-content-language` | `language` | [language of the content](#language-of-the-content): a tag as for `language` |
 
 ```json
 {
-  "language": "de",
-  "languages": ["en"]
+  "language": "en",
+  "languages": ["de"],
+  "contentLanguage": "de"
 }
 ```
+
+This site opens in English, offers German, and has German events. An instance in
+one language sets only `language`.
 
 The flag wins over the variable, the variable over `instance.json`
 ([Precedence](?page=configuration#precedence)). A malformed tag, an unknown or
@@ -24,16 +29,33 @@ repeated further language, or the site's own language among the further ones
 stops `fetch`, `build-site` and `serve` with exit code 2.
 
 A well-formed `language` without interface texts, such as `fr`, is accepted
-with a warning: it still describes the content. Missing texts fall back from
+with a warning. Missing texts fall back from
 the variant (`de-AT`) to the language (`de`) and then to `en`.
+
+## Language of the content
+
+Events and places have a language of their own, whatever the interface shows. For
+an event it is the first of these that is set:
+
+1. `language` in its [source](?page=sources#fields-for-every-source) or [inbox
+   file](?page=inbox);
+2. `contentLanguage` of the instance;
+3. `language` of the instance.
+
+Places, categories and the texts of `instance.json`, such as `about`, are in the
+language of points 2 and 3.
+
+If the same event comes from two sources in different languages, the one with the
+higher `priority` is shown. A description that only the other one has is taken over
+and keeps its language; if both have one, the second is the translation.
 
 ## What is translated
 
 The interface is translated: labels, buttons, messages, dates, numbers and
 prices, the frame of the static pages and the words in the addresses.
 
-The content of the instance has one language, that of `language`. Two parts can
-have texts in the further ones:
+The content is shown in its own language. Two parts can have texts in the other
+languages of the site, the default one included:
 
 - **events** of sources that offer them: title, description and link
   ([Events in further languages](?page=sources#events-in-further-languages));
@@ -44,7 +66,7 @@ Everything else appears as written on every language version, and so does a text
 without a translation: names of places and organisers, categories, `about`, own
 pages in `site/` such as the legal notice. The search finds an event by its
 original title too. [Calendar feeds](?page=calendar-feeds) exist once, in the
-language of the content. On pages in another language, untranslated content
+original language of each event. Content in another language than the page
 carries a `lang` attribute, so that screen readers pronounce it correctly.
 
 ## Addresses
@@ -93,7 +115,7 @@ With several languages, every page names all its versions in `<link
 rel="alternate" hreflang="…">`, and the [sitemap](?page=seo#sitemap-and-robotstxt)
 lists them with `x-default` for the default language. Both need `baseUrl`. The
 event pages state the language of the event in their JSON-LD (`inLanguage`), or both
-if only a part is translated.
+if its title and description are in different ones.
 
 ## Commands
 

@@ -33,6 +33,7 @@ events and logs a warning; every run logs how many inbox events it loaded.
 | `date` | required (unless `repeat` is set), `YYYY-MM-DD` |
 | `startTime`, `endTime` | `HH:MM`; without `startTime` the event is all-day |
 | `description`, `category`, `organizer`, `url` | as for any event |
+| `language` | optional: language of the event, a tag such as `en`, if it is not that of the [content of the instance](?page=languages#language-of-the-content) |
 | `categories` | optional: several categories; the first one is the main category |
 | `image` | optional `https` URL of an image at its source; it is linked, not copied ([Event images](?page=sources#event-images)) |
 | `location` | `{ "name": …, "address": …, "lat": …, "lng": … }`; the coordinates are optional |

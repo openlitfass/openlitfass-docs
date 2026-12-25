@@ -63,7 +63,7 @@ another language has `events/` and `places/`
   Graph tags and a schema.org `Event` as JSON-LD. Its `eventStatus` is
   `EventScheduled`, `EventCancelled` or, for a
   [postponed event](?page=sources#postponed-events), `EventPostponed`;
-  `inLanguage` names the language of the content. `offers` has one `Offer` per
+  `inLanguage` names the language of its texts. `offers` has one `Offer` per
   known price: a price without a kind stays one unnamed `Offer`, advance and
   door prices become `Offer`s named "Advance sale" and "Box office", in the
   language of the page. For a

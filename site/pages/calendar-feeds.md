@@ -48,8 +48,8 @@ interval instead.
 
 ## What is in a feed
 
-Feeds exist once, with their texts in the [language](?page=languages) of the
-instance.
+Feeds exist once: with the events in their original language and the few texts of
+the feed itself in the default interface [language](?page=languages).
 
 - **Range:** the events in `data/events.json` from today on, up to the
   sources' `daysAhead`. Past events are not in the data, so they also

@@ -96,7 +96,8 @@ A complete iCalendar source needs only a few lines:
 | `locationDefault` | – | venue for events without one (`wcs`, `ical`) |
 | `icalUTCAs` | – | `ical` only: read wrong UTC times as `"+01:00"` or `"local"` ([details](?page=source-types#icalendar)) |
 | `images` | `false` | keep the event images the source provides ([Event images](#event-images)) |
-| `translations` | – | where the source has its events in a further language of the site ([Events in further languages](#events-in-further-languages)) |
+| `language` | – | language of its events, a tag such as `en`, if it is not that of the [content of the instance](?page=languages#language-of-the-content) |
+| `translations` | – | where the source has its events in another language of the site ([Events in further languages](#events-in-further-languages)) |
 | `ignoreRobots` | `false` | skip the robots.txt check, only with the publisher's permission ([User-Agent and robots.txt](#user-agent-and-robotstxt)) |
 | `ignoreTdm` | `false` | skip the TDM reservation check, only with the publisher's permission ([Other opt-out signals](#other-opt-out-signals)) |
 | `ignoreNoindex` | `false` | skip the noindex/noarchive check, only with the publisher's permission ([Other opt-out signals](#other-opt-out-signals)) |
@@ -290,8 +291,8 @@ event are passed over in favour of the place's or the source's.
 ## Events in further languages
 
 On a site with [several languages](?page=languages), a source can deliver its
-events in the further ones too. `translations` names, per language, what is
-different there; everything else stays as in the source:
+events in the other ones too. `translations` names, per language other than that of
+the source, what is different there; everything else stays as in the source:
 
 ```json
 {
@@ -328,7 +329,7 @@ different there; everything else stays as in the source:
 
 Taken over are the **title, description and link** of an event. Date, place,
 price, categories and everything else come from the source itself, and so does
-the choice of events: an event that is only listed in the further language is
+the choice of events: an event that is only listed in the other language is
 not added. The names of venues and organisers and the categories stay as they
 are.
 
