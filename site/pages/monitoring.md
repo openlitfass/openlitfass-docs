@@ -233,7 +233,7 @@ Set `OL_METRICS_ADDR` and publish that port only where Prometheus can reach
 it, not to the internet:
 
 ```sh
-docker run -d … -p 8080:8080 -p 127.0.0.1:9090:9090 -e OL_METRICS_ADDR=:9090 ghcr.io/schreibtischhelden/openlitfass:0.14
+docker run -d … -p 8080:8080 -p 127.0.0.1:9090:9090 -e OL_METRICS_ADDR=:9090 ghcr.io/schreibtischhelden/openlitfass:0.15
 ```
 
 Without `OL_METRICS_ADDR` there are no metrics; `/metrics` on the main port

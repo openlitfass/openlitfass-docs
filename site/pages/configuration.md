@@ -328,6 +328,6 @@ See [Setup](?page=setup#run-as-a-container) and [Monitoring](?page=monitoring).
 ### Running the commands in the image
 
 ```sh
-docker run --rm -v "$PWD:/instance" -w /instance ghcr.io/schreibtischhelden/openlitfass:0.14 fetch .
-docker run --rm -v "$PWD:/instance" -w /instance ghcr.io/schreibtischhelden/openlitfass:0.14 build-site -out public .
+docker run --rm -v "$PWD:/instance" -w /instance ghcr.io/schreibtischhelden/openlitfass:0.15 fetch .
+docker run --rm -v "$PWD:/instance" -w /instance ghcr.io/schreibtischhelden/openlitfass:0.15 build-site -out public .
 ```

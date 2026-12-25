@@ -28,7 +28,7 @@ Or with the variables, which override `instance.json`
 ([Precedence](?page=configuration#precedence)). As a container:
 
 ```sh
-docker run -d … -e OL_STATIC_PAGES=true -e OL_SITEMAP_GENERATOR=true ghcr.io/schreibtischhelden/openlitfass:0.14
+docker run -d … -e OL_STATIC_PAGES=true -e OL_SITEMAP_GENERATOR=true ghcr.io/schreibtischhelden/openlitfass:0.15
 ```
 
 In the GitHub Actions workflow, pass the variables to `build-site`:
