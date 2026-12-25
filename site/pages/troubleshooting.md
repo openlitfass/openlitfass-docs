@@ -4,6 +4,13 @@ Start with three places: the **log** of the run (`docker logs`, or the
 *Actions* tab), the **`status`** in the affected source file, and the
 generated **`data/events.json`**.
 
+## The instance does not start: `schemaVersion`
+
+`fetch`, `build-site` or `serve` exit with code 2 and a message that names
+`schemaVersion`. Either the instance is older than the core needs and has to be
+[migrated](?page=upgrading-0-16#2-migrate-the-instance), or it was migrated for
+a newer release than the image: update the image.
+
 ## A source delivers no events
 
 Look at its `status`:

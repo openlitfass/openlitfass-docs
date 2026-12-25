@@ -131,7 +131,9 @@ all other files for an hour.
 The front end is plain HTML, CSS and JavaScript without a framework and
 without a build step. Its scripts are ES modules: `main.js` is the entry,
 `lib/` holds logic without DOM access, `ui/` the controls and `views/` the
-views; every visible text comes from `t()` (`i18n.js`). It reads:
+views; every visible text comes from `t()` (`i18n.js`), from one catalogue per
+language (`web/locales/<language>.json`, used by `build-site` and the scripts
+[alike](?page=languages)). It reads:
 
 | File | Content |
 |---|---|
@@ -145,7 +147,7 @@ The service worker (`sw.js`) precaches the app and keeps the most recently
 loaded data available offline, in a cache of its own that an update of the app
 does not delete.
 
-Visitor preferences (colour scheme, maps, images) and the saved events live
+Visitor preferences (colour scheme, language, maps, images) and the saved events live
 only in the browser's `localStorage`; there are no cookies and no server-side
 state. The storage schema and its migrations: [Settings on the
 device](?page=settings).

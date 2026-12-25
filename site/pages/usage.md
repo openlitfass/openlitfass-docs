@@ -1,224 +1,267 @@
 # Using the calendar
 
-This page describes the front end that visitors see. It is the same for
-every instance; only colours, logo, texts and content differ. The interface
-texts are currently German, so German labels are quoted here as they appear.
+This page describes the front end that visitors see. It is the same for every
+instance; only colours, logo, texts and content differ. The English interface
+texts are quoted here; a German site shows the German ones
+([Languages](?page=languages)).
 
-![The calendar in dark mode](assets/img/weissensee-dark.png)
+![The calendar in dark mode](assets/img/example-dark.png)
 
-## Toolbar and periods
+## Header and navigation
 
-Below the header, the toolbar summarises what is shown:
-`[‹] [today] [date] [›] … [active filters] [Filter]`.
+On wider screens (from 48rem, about 768 px) the header holds the logo, the
+search field, the language menu (only on sites with several languages) and the
+light/dark switch. Below it, a row of navigation entries leads to *Events*,
+*Places* (only with [places](?page=places)), *Saved* and *About*; the header
+stays at the top.
+
+On phones, the header has a lens instead of the search field and scrolls away;
+the navigation is at the bottom. It slides out while the visitor scrolls down
+and comes back when they scroll up, at the end of the page and when it has the
+keyboard focus. In a window lower than 500 px, nothing sticks.
+
+## Periods
+
+The date bar summarises what is shown: `[‹] [today] [date] [›]`, the filter
+button and the choice of the period.
 
 - The calendar button jumps back to today.
-- The arrows step through the selected period; the date opens the native
-  date picker.
-- Swiping the list does the same: swipe left for the next day, weekend or
-  seven days, swipe right for the previous one. On a keyboard, the left and
-  right arrow keys work too. While a search is active, the list covers all
-  dates, so swiping and the arrows do nothing. See
-  [Swiping](?page=usage#swiping).
-- The calendar starts on today and never shows earlier days.
-- The date label always shows weekday and date (for example "Sa, 21.11." or
-  "21.–27.11."), so its width stays the same while paging.
-- Active filters appear as small icons. Tapping one removes that filter.
-  The *Filter* button shows how many filters are active and opens the filter
-  panel. If space runs out, the icons are hidden first.
+- The arrows step through the period; the date opens the native date picker.
+- The period is *Day*, *Weekend* or *7 days*. While *7 days* is chosen, a
+  field sets the number of days (1 to 60), and the choice shows it, for
+  example "10 days". The arrows move by that length; choosing *7 days* again
+  starts from the preset.
+- Swiping the list does the same as the arrows, and so do the left and right
+  arrow keys ([Swiping](#swiping)). While a search covers all days, swiping,
+  arrows and the period do nothing.
+- The calendar starts on today and never shows earlier days. A period that has
+  begun keeps its end.
+
+The period is part of the address, so a view can be shared:
+`#tag/2026-11-22`, `#wochenende/…`, `#woche/<start>` for seven days and
+`#zeitraum/<start>/<days>` otherwise.
 
 ## Filters
 
-The filter panel has four groups:
+Below about 1024 px, the filter button opens a sheet at the bottom of the
+screen with a close button, *Reset* and a button with the number of hits
+("Show 42 events"). Choices take effect at once. From 1024 px, the filters are
+a sidebar next to the list. A week in columns needs the whole width: the
+sidebar then folds back into the filter button.
 
-- **Period:** a day, the weekend, or seven days from the selected date. The
-  period is part of the URL (`#tag/2026-11-22`, `#wochenende/…`, `#woche/…`),
-  so a view can be shared. If the period is empty, "Nächster Termin" (next
-  event) jumps to the next day with matching events.
-- **Nearby** ("In der Nähe"): events within 1, 3 or 10 km of the visitor,
-  and "Nach Entfernung" to sort each day by distance. See
-  [Nearby](?page=usage#nearby).
-- **Categories** from the instance's `categories.json`. A category can belong
-  to a group (for example cinema, theatre and music in *Kultur*). Selecting
-  the group selects all its members; selecting a member while the group is
-  active narrows the choice to that member. See
-  [Categories](?page=categories#category-groups).
-- **Attributes:** free entry, family-friendly, ticket required, registration
-  required.
+The panel has three groups:
 
-Each group has a reset link, and Escape closes the panel.
+- **Nearby:** events within 1, 3 or 10 km of the visitor, and *By distance*.
+  See [Nearby](#nearby).
+- **Categories** from the instance's `categories.json`. A
+  [group](?page=categories#category-groups) selects all its members; its
+  sub-categories unfold below it, and selecting a member narrows the choice
+  to that member. With more than seven main categories, the six with the most
+  upcoming events stay in sight and the rest are behind *More*.
+- **Features:** free entry, family and children, ticket needed, registration
+  needed.
+
+Chosen filters appear as removable chips above the list; the filter button
+shows their number. *Saved* ignores the filters.
 
 ### Nearby
 
-The "In der Nähe" group filters and sorts events by their distance from the
-visitor:
-
-- **Asking for the location:** the browser asks for the location only when
-  the visitor taps a radius chip or "Nach Entfernung", never when the page
-  loads.
-- **Radius:** 1 km, 3 km or 10 km. Tapping the active chip again turns the
-  filter off.
-- **Sorting:** "Nach Entfernung" sorts the events of each day by distance,
-  nearest first; the days stay in order. It works with or without a radius.
-  While it is on, the list starts at the top instead of scrolling to the
-  current time.
+- **Asking for the location:** the browser asks only when the visitor taps a
+  radius or *By distance*, never when the page loads.
+- **Radius:** 1, 3 or 10 km. Tapping the active chip turns the filter off.
+- **Sorting:** *By distance* sorts the events of each day, nearest first; the
+  days stay in order. It works with or without a radius.
 - **Distance on cards and details:** once the location is known, cards and
-  the event details show the distance ("750 m", "2,4 km", "12 km").
-- **Where the coordinates come from:** the event's own coordinates from the
-  source (iCal `GEO`, or the mapping rules `locationLat` and `locationLng`;
-  see [Field mapping](?page=field-mapping)). If the event has none, the
-  coordinates of its matched [place](?page=places) are used.
-- **Events without coordinates:** while a radius is active, they are hidden.
-  The line above the list says how many were hidden, with a link
-  "Entfernung aus" that turns the distance filter off in one tap.
+  event details show the distance.
+- **Coordinates:** the event's own coordinates from the source (iCalendar
+  `GEO`, or the mapping rules `locationLat` and `locationLng`, see
+  [Field mapping](?page=field-mapping)), otherwise those of its matched
+  [place](?page=places).
+- **Events without coordinates** are hidden while a radius is active. The line
+  above the list says how many, with *Distance off*.
 - **Errors:** if the visitor denies access, the position is unavailable,
-  locating takes too long, or the page is not served over HTTPS, a German
-  hint below the chips explains why.
-- **Reset:** "zurücksetzen" turns off radius and sorting and forgets the
-  location; the next tap asks again.
+  locating takes too long or the page is not served over HTTPS, a message
+  explains why.
+- **Reset** turns off radius and sorting and forgets the location.
 
 The group is missing when the site's
-[Permissions-Policy](?page=setup#security-headers) forbids locating; a browser
-that cannot locate shows a hint on tap. The
+[Permissions-Policy](?page=setup#security-headers) forbids locating. The
 [embedded list](?page=embed) has no nearby filter.
 
 > **Privacy:** the location stays on the visitor's device. The browser
-> calculates the distances itself; the location is not sent to the server
-> or anyone else, not stored in the browser and not written to the URL
-> (only the period is). It is kept in the page's memory until the visitor
-> resets the filter or closes the page. Locating itself is done by the
-> browser and operating system, which may use their own location services;
-> that is outside openLitfass. A hint below the chips tells visitors this.
+> calculates the distances itself; the location is not sent to the server or
+> anyone else, not stored and not written to the address. It is kept in the
+> page's memory until the visitor resets the filter or closes the page.
+> Locating itself is done by the browser and operating system, which may use
+> their own location services; that is outside openLitfass.
 
 ## The event list
 
-Events are listed by day; the day headings stick below the toolbar.
+Events are listed by day; the day headings stick below the date bar.
 
-- **Several days side by side:** as many columns as fit at a minimum of
-  260 px each, but no more than the days in the period. On a tablet in
-  portrait this is the weekend, in landscape four days, and from about
-  1950 px the whole week. The cards then become compact.
-- **Today's status:** events in progress are tinted green and labelled
-  "Läuft" (in progress); finished events are dimmed. An event without an
-  end time counts as in progress for two hours, an all-day event for the
-  whole day. The list scrolls to the first event that has not yet finished,
-  and the status is refreshed every minute.
-- **Cancelled events** stay in the list, marked "Abgesagt" with a
-  struck-through title, so that nobody turns up in vain. See
-  [Cancelled events](?page=sources#cancelled-events). Postponed events are
-  marked "Verschoben" in the same way.
-- **Sold-out events** stay in the list with the label "Ausverkauft"; the
-  detail view says that no places are left
+- **Columns:** from 1280 px, a period of two to seven days shows as columns,
+  up to three as wide as the content and four to seven using the whole window.
+  A day without events keeps its column with "No events". In a week a column
+  shows ten events and "+ N more", a link to that day, so *Back* returns to the
+  week. Longer periods, a search and *Saved* are lists.
+- **Today's status:** events in progress are tinted and labelled "On now";
+  finished events step back and are labelled "Ended". An event without an end
+  time counts as in progress for two hours, an all-day event for the whole
+  day. The list scrolls to the first event that has not finished, and the
+  status is refreshed every minute.
+- **Cancelled events** stay in the list, marked "Cancelled" with a
+  struck-through title, so that nobody turns up in vain
+  ([Cancelled events](?page=sources#cancelled-events)). Postponed events are
+  marked "Postponed".
+- **Sold-out events** stay in the list with the label "Sold out"
   ([Sold-out events](?page=sources#sold-out-events)).
+
+When there is nothing to show, the message says why (the period, the filters,
+the search, no saved events) and offers one way on, such as *Show next events*
+or *Reset filters*. An address that leads to no event or place gets a message,
+too. Offline or on a bad connection, the app shows the last saved copy with
+its age and a *Try again* button.
 
 ## Search
 
-The magnifier icon opens the search. It covers all upcoming events, not just
-the selected period, and ignores accents (ß matches ss).
+The search covers all upcoming events, not just the selected period, and
+ignores accents (ß matches ss). The placeholder reads "Search or / for
+commands".
 
-From two characters on, it suggests:
+From two characters on, it suggests up to three entries per group, each with
+the number of upcoming events:
 
-- **Ort:** venues and their individual words (for example "Brotfabrik" and
-  "Kino" from "KINO Brotfabrik");
-- **Typ:** categories; choosing one sets the category filter;
-- **Termin:** event titles,
+- **Places:** a place opens its page; a venue without a page shows its events.
+  A place is also found by the locations of its events.
+- **Categories:** choosing one sets the category filter; the period stays.
+- **Events:** choosing a title shows exactly the events with that title.
 
-each with the number of upcoming events. Arrow keys, Enter and Escape work as
-expected.
+Names that differ only in case, spaces, punctuation or accents are one entry.
+The last line shows all hits for the term. While searching, a heading names the
+term and the number of hits, and says that all upcoming days were searched.
+Arrow keys, Enter and Escape work as expected.
+
+On the places page, the search field searches places (name, type, address)
+instead.
+
+### Commands
+
+A leading `/` addresses a section and, for events, sets filters. Commands work
+in the language of the instance and in English, on every language version; on a
+German site:
+
+| Section | English | German | Leads to |
+|---|---|---|---|
+| Events | `/events` | `/termine` | the list, with the filters of the command only |
+| Places | `/places` | `/orte` | the places (only with places) |
+| Saved | `/saved` | `/gemerkt` | the saved events |
+| About | `/about` | `/über`, `/ueber` | the About page |
+| Settings | `/settings` | `/einstellungen` | the settings on the About page |
+
+| Filter of `/events` | English | German | Values |
+|---|---|---|---|
+| Distance | `location:` | `ort:` | `1km`, `3km`, `10km` (the unit may be left out) |
+| Category | `category:` | `kategorie:` | categories and groups of the instance, several allowed, such as `kinder-familie` or `"Kinder & Familie"` |
+| Feature | `feature:` | `merkmal:` | `free`, `family`, `ticket`, `registration` / `kostenlos`, `familie`, `ticket`, `anmeldung`; several allowed |
+| Period | `period:` | `zeitraum:` | `today`, `weekend`, `week` / `heute`, `wochenende`, `woche` |
+
+Example: `/events location:3km category:sport`. Case, accents, spaces around
+`:` and mixing the two languages do not matter. A command replaces all
+filters; the period stays unless the command names one. A pair that does not
+fit is named in the suggestions, and Enter then changes nothing. The position
+of the device never goes into the address.
 
 ## Event details
 
-Tapping an event opens its details with a shareable URL (`/#<event-id>`):
+Tapping an event opens its details with a shareable address (`/#<event-id>`):
 
-- description, time, place, price, organiser and source ("Quelle: …"; with
-  several sources "Quellen: A, B");
+- labelled rows: when, place (with a link to the [place page](?page=places)
+  and the address), price, registration, suitable for and organiser; an unknown
+  fact has no row;
+- the description, with web addresses turned into links, and the sources;
 - the event image from the source, if the source provides one
-  ([Event images](?page=sources#event-images)): by default a button "Bild
-  von … laden" (load image from …), loaded only after a click;
-- a map link (OpenStreetMap) and, when coordinates are known, a "Karte
-  anzeigen" (show map) button. Map tiles are loaded only after a click, as
-  plain images without cookies, no iframe and no map library. Both can be
-  set to load always or never in the [settings](?page=settings);
-- "In Kalender" downloads the event as an `.ics` file
+  ([Event images](?page=sources#event-images)): by default a button *Load image
+  from …*, loaded only after a click;
+- when coordinates are known, *Show map*. Map tiles load only after a click, as
+  plain images without cookies, no iframe and no map library; below the opened
+  map, *Plan route* opens OpenStreetMap directions in a new tab. Maps and
+  images can be set to load always or never in the
+  [settings](?page=settings);
+- *Add to calendar* downloads an `.ics` file
   ([Calendar feeds](?page=calendar-feeds));
-- "Teilen" opens the system share sheet on mobile devices (Web Share API,
-  only over HTTPS) or copies the link;
-- a link to the event's place, if it has one ([Places](?page=places)).
+- *Share* opens the system share sheet on mobile devices (only over HTTPS) or
+  copies the link.
 
-Web addresses in descriptions become links. External links open in a new tab.
-
-The buttons ‹ and › next to the star open the previous and next event;
-swiping left (next) and right (previous) or the left and right arrow keys do
-the same. The order is that of the view the event was opened from: the list
-with the active filters and search, continuing past the selected period;
-"Gemerkt"; or the place page. An event opened from a shared link pages
-through all upcoming events. Paging replaces the URL instead of adding a
-history entry, so "Zurück" still returns to the list.
+The buttons ‹ and › next to the star open the previous and next event; swiping
+left and right and the left and right arrow keys do the same. The order is
+that of the view the event was opened from: the list with its filters and
+search, continuing past the period; *Saved*; or the place page. A shared link
+pages through all upcoming events. Paging replaces the address, so *Back*
+still returns to the list.
 
 ### Swiping
 
-Swiping works in the list and in the event details, as described above. It
-reacts only to mainly horizontal movements, so scrolling is unaffected.
-Touches that start right at the screen edge are left to the system's back
-gesture. Pinch-zoom keeps working; while zoomed in, a horizontal swipe moves
-the zoomed page instead of paging. With "reduce motion" set on the device,
-the content changes without sliding.
+Swiping works in the list and in the event details. It reacts only to mainly
+horizontal movements, so scrolling is unaffected. Touches that start right at
+the screen edge are left to the system's back gesture. While zoomed in, a
+horizontal swipe moves the zoomed page instead of paging. With "reduce motion"
+set on the device, the content changes without sliding.
 
 > **Note:** the map loads tiles from `tile.openstreetmap.org`, which receives
 > the visitor's IP address. Mention this in the instance's privacy policy.
 
 ## Saved events
 
-Every card has a star. A filled star means the event is saved ("Gemerkt").
-Saved events are stored only in the visitor's browser; no account is needed
-and nothing is sent anywhere.
-
-## Subscribing
-
-"Termine abonnieren" in the filter panel and "Abonnieren" on a place page
-offer the matching [calendar feeds](?page=calendar-feeds): all events, the
-selected category, or the place. Calendar apps keep subscribed events up to
-date.
+Every card has a star. A filled star means the event is saved. Saved events
+are stored only in the visitor's browser; no account is needed and nothing is
+sent anywhere.
 
 ## Places
 
-If the instance has a `places.json`, a tab "Orte" appears next to
-"Termine". It lists venues, parks, sights and markets by type, each with
-description, address, map, opening hours and the upcoming events held there.
-See [Places](?page=places).
+With a `places.json`, the navigation has *Places*. Chips filter by type,
+headings group the list, and every card shows the name, the address, the
+opening hours today and the number of upcoming events. Places with upcoming
+events come first; *By distance* sorts by the position of the device, asked for
+only on that tap. A button loads one map section with all places as points
+(no request to OpenStreetMap before the click, unless the maps setting says
+*Always load*); the points follow the chips and the search. Each place has a
+page with details, map, opening hours and its upcoming events
+([Places](?page=places)).
 
-## About page
+## About page, subscribing and settings
 
-The "Über" (about) page shows the instance's `about` text, the list of
-sources with their websites, "Termin melden" (submit an event), links to the
-issue trackers. All of it comes from
-[instance.json](?page=configuration#instancejson). The legal notice and the
-privacy policy are linked in the footer.
+The *About* page shows the instance's `about` text, *Subscribe to events* and
+*Report event*, the sources behind one row "Events from N sources, updated …",
+the settings, the legal notice and privacy policy, the feedback links for this
+site and "Run with openLitfass". All of it comes from
+[instance.json](?page=configuration#instancejson). Other pages show the footer
+instead.
+
+*Subscribe to events* and *Subscribe* on a place page offer the matching
+[calendar feeds](?page=calendar-feeds): all events, the chosen categories or
+the place.
+
+The **settings** section holds the language (only with several), the colour
+scheme, whether maps and event images from other servers load after a click,
+always or never, and everything the calendar has stored in the browser, with
+buttons to delete it. Details: [Settings on the device](?page=settings).
 
 ## Light and dark mode
 
-Without a choice, the system setting applies. The moon/sun switch in the
-header sets the scheme and remembers it in the browser. If the choice matches
-the system setting again, the page follows the system once more. The same
-choice is in the settings.
-
-## Settings
-
-"Einstellungen" (settings, in the footer, `/#einstellungen`) holds what a
-visitor can choose on their device: colour scheme, and whether maps and event
-images from other servers load after a click, always or never. It also lists
-everything the calendar has stored in the browser and deletes it. Nothing
-leaves the device and no cookies are used. Details: [Settings on the
-device](?page=settings).
+Without a choice, the system setting applies. The switch in the header sets the
+scheme and remembers it. If the choice matches the system setting again, the
+page follows the system once more.
 
 ## Install and offline use
 
-The calendar is a progressive web app (PWA): it can be installed on the home
-screen, and the service worker keeps the page and the most recently loaded
-events available offline. Installable icons need `site/icon-192.png` and
+The calendar is a progressive web app: it can be installed on the home screen,
+and the service worker keeps the page and the most recently loaded events
+available offline. Installable icons need `site/icon-192.png` and
 `site/icon-512.png` in the instance ([Theming](?page=theming#icons)).
 
 ## Without JavaScript
 
-With [static pages](?page=seo) enabled, the start page already contains
-today's events in its HTML, and `termine/` lists all upcoming events with a
-page per event. Visitors without JavaScript and search engines see those.
+With [static pages](?page=seo) enabled, the start page already contains today's
+events, and `termine/` (`events/`) lists the next seven days with links to
+month pages and a page per event. Visitors without JavaScript and search
+engines see those.

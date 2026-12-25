@@ -11,8 +11,8 @@ The image tag decides how closely an instance follows the core:
 | Tag | Gets | For |
 |---|---|---|
 | `:latest` | the newest release (never a pre-release) | trying releases without choosing a version |
-| `:0.14` | every patch release of 0.14 | servers that pull by themselves |
-| `:0.14.0` | exactly this release | fully reproducible runs |
+| `:0.16` | every patch release of 0.16 | servers that pull by themselves |
+| `:0.16.0` | exactly this release | fully reproducible runs |
 | `:edge`, `:main` | every commit on `main` that changes the image (same image), unreleased | trying new features early |
 | `:sha-<commit>` | exactly one build of `main` (not every commit has one) | pinning an unreleased state |
 
@@ -21,7 +21,7 @@ template's GitHub Actions workflow therefore pins both, in
 `.github/openlitfass/Dockerfile` (recommended):
 
 ```dockerfile
-FROM ghcr.io/schreibtischhelden/openlitfass:0.14.0@sha256:…
+FROM ghcr.io/schreibtischhelden/openlitfass:0.16.0@sha256:…
 ```
 
 The workflow reads the image from this line; nothing is built. Dependabot
@@ -29,7 +29,7 @@ The workflow reads the image from this line; nothing is built. Dependabot
 pull request with the new version and digest, 7 days after a release
 (cooldown: a compromised release is usually found and pulled by then). Without
 Dependabot, look up the digest with
-`docker buildx imagetools inspect ghcr.io/schreibtischhelden/openlitfass:0.14.0`.
+`docker buildx imagetools inspect ghcr.io/schreibtischhelden/openlitfass:0.16.0`.
 
 For a container on your own server, set the tag in the `docker run` command
 or Compose file.
@@ -43,7 +43,7 @@ workflow built exactly this image from a given commit. To check an image
 before you use it, run the [GitHub CLI](https://cli.github.com/):
 
 ```sh
-gh attestation verify oci://ghcr.io/schreibtischhelden/openlitfass:0.14 \
+gh attestation verify oci://ghcr.io/schreibtischhelden/openlitfass:0.16 \
   -R schreibtischhelden/openlitfass
 ```
 
@@ -61,9 +61,9 @@ The image index also carries an SPDX software bill of materials (SBOM) and
 BuildKit provenance for each platform. Read them with Docker Buildx:
 
 ```sh
-docker buildx imagetools inspect ghcr.io/schreibtischhelden/openlitfass:0.14 \
+docker buildx imagetools inspect ghcr.io/schreibtischhelden/openlitfass:0.16 \
   --format '{{ json .SBOM }}'
-docker buildx imagetools inspect ghcr.io/schreibtischhelden/openlitfass:0.14 \
+docker buildx imagetools inspect ghcr.io/schreibtischhelden/openlitfass:0.16 \
   --format '{{ json .Provenance }}'
 ```
 
@@ -80,14 +80,14 @@ run of the [Image workflow](https://github.com/schreibtischhelden/openlitfass/ac
 2. Make those changes in the instance, if any.
 3. GitHub Actions: merge the Dependabot pull request, or change the `FROM`
    line in `.github/openlitfass/Dockerfile` (version and digest) yourself.
-   Container: change the image tag, for example from `:0.13` to `:0.14`.
+   Container: change the image tag, for example from `:0.15` to `:0.16`.
 4. GitHub Actions: the next run uses the new image; the push of the
    `Dockerfile` starts one. Container: pull and restart:
 
    ```sh
-   docker pull ghcr.io/schreibtischhelden/openlitfass:0.14
+   docker pull ghcr.io/schreibtischhelden/openlitfass:0.16
    docker stop my-calendar && docker rm my-calendar
-   docker run -d --name my-calendar … ghcr.io/schreibtischhelden/openlitfass:0.14
+   docker run -d --name my-calendar … ghcr.io/schreibtischhelden/openlitfass:0.16
    ```
 
    With Compose: `docker compose pull && docker compose up -d`.
@@ -97,6 +97,11 @@ The version in use is reported by `fetch`, `build-site` and `serve` with `-versi
 in the first log line of `serve`, which also shows the commit, commit time and build time.
 
 ## Upgrade notes
+
+### 0.16.0
+
+An instance that has not been migrated no longer starts. Follow
+[Upgrading to 0.16.0](?page=upgrading-0-16).
 
 ### 0.15.0
 

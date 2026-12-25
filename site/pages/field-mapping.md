@@ -93,6 +93,9 @@ date.
 | `placeRef` | place reference for sources with several venues ([Places](?page=places)) |
 | `start`, `end` | timestamps with `format` (recommended) |
 | `date`, `startTime`, `endTime` | alternatively the parts, already as `YYYY-MM-DD` and `HH:MM` |
+| `dateRange` | "start – end" or a single date in one field; sets the date ([Date ranges](#date-ranges)) |
+| `endDate` | last day of an event that starts on `date` or `start` |
+| `hours` | the event's own opening hours, OpenStreetMap syntax ([Events over several days](?page=sources#events-over-several-days)) |
 | `price` | [price object](#price) |
 | `ticketRequired`, `registrationRequired`, `familyFriendly`, `cancelled`, `postponed`, `soldOut` | [attribute rules](#attributes) |
 
@@ -153,6 +156,35 @@ the source uses: `02.01.2006 15:04` for "21.11.2026 20:00",
 If a source already delivers `date` (`YYYY-MM-DD`), `startTime` and `endTime`
 (`HH:MM`) separately in exactly this form, map them directly; they are taken
 over without conversion.
+
+## Date ranges
+
+`dateRange` reads "start – end" from one value and takes over the event's date
+from `start` and `date`. It understands German and ISO dates, for example:
+
+- `5. Dezember 2026 – 15. Januar 2027`
+- `05.12. – 15.01.2027`
+- `5.–8. Dezember 2026`
+- `2026-12-05/2027-01-15`
+- `vom 5. bis zum 8. Mai`
+
+A month or year missing at the start comes from the end; a range without a year
+is completed like other dates without one. A single date gives one day. In
+numeric dates the month needs its dot, so that "10.00 – 18.00" is not read as a
+range.
+
+`endDate` names the last day separately; with `format` it is read like `start`,
+without it as ISO or German date. The last day comes from `dateRange`, else
+`endDate`, else an `end` with `format` on a later day; a timed event shorter
+than 24 hours stays on its first day. How the days become events:
+[Events over several days](?page=sources#events-over-several-days).
+
+```json
+"mapping": {
+  "dateRange": { "path": "when" },
+  "hours": { "path": "openingHours" }
+}
+```
 
 ## Price
 
