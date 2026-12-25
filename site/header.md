@@ -23,6 +23,7 @@
 #### Configuration
 
 - [Configuration reference](?page=configuration)
+- [Config UI](?page=config-ui)
 - [Config UI ↗](https://config.openlitfass.org)
 - [Languages](?page=languages)
 - [Theming](?page=theming)
