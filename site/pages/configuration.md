@@ -158,6 +158,7 @@ type-specific ones in [Source types](?page=source-types).
 | `mapping` | `rss`, `json`, `html` | [field mapping](?page=field-mapping) |
 | `wcsTypeIds` | `wcs` | plugin type IDs to request |
 | `images` | all | keep the [event images](?page=sources#event-images) the source provides, default `false` |
+| `translations` | all but `openlitfass` | `{ "en": { "url": … } }`, what differs in a further language ([details](?page=sources#events-in-further-languages)) |
 | `status` | all | written by the pipeline; do not edit |
 
 ## Environment variables

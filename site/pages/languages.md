@@ -32,12 +32,20 @@ the variant (`de-AT`) to the language (`de`) and then to `en`.
 The interface is translated: labels, buttons, messages, dates, numbers and
 prices, the frame of the static pages and the words in the addresses.
 
-The content of the instance is not: names, titles, descriptions, categories,
-places and `about` appear as written, on every language version. Data files and
-[calendar feeds](?page=calendar-feeds) exist once. Own pages in `site/`, such
-as the legal notice, are not translated either. On pages in another language,
-content carries a `lang` attribute with the language of the content, so that
-screen readers pronounce it correctly.
+The content of the instance has one language, that of `language`. Two parts can
+have texts in the further ones:
+
+- **events** of sources that offer them: title, description and link
+  ([Events in further languages](?page=sources#events-in-further-languages));
+- **places**: description, opening hours and season, written by hand
+  ([places.json](?page=places#placesjson)).
+
+Everything else appears as written on every language version, and so does a text
+without a translation: names of places and organisers, categories, `about`, own
+pages in `site/` such as the legal notice. The search finds an event by its
+original title too. [Calendar feeds](?page=calendar-feeds) exist once, in the
+language of the content. On pages in another language, untranslated content
+carries a `lang` attribute, so that screen readers pronounce it correctly.
 
 ## Addresses
 
@@ -84,7 +92,8 @@ but nothing is stored or detected.
 With several languages, every page names all its versions in `<link
 rel="alternate" hreflang="…">`, and the [sitemap](?page=seo#sitemap-and-robotstxt)
 lists them with `x-default` for the default language. Both need `baseUrl`. The
-event pages state the language of the event in their JSON-LD (`inLanguage`).
+event pages state the language of the event in their JSON-LD (`inLanguage`), or both
+if only a part is translated.
 
 ## Commands
 

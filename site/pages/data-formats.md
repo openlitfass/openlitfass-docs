@@ -117,6 +117,28 @@ The checked content of the instance's `places.json`, with `types` and
 `hours`) and `hoursView` (the weekly table) to each place, plus `hoursViews` for every further [language](?page=languages), and `holidayDates`
 (public holidays of this and next year) next to `publicHolidays`.
 
+## translations.<language>.json
+
+```json
+{
+  "format": 1,
+  "language": "en",
+  "events": {
+    "lesung-3f9a1b2c": { "title": "Reading", "description": "…", "url": "https://buehne.example/en/lesung" }
+  },
+  "places": {
+    "beispiel-buehne": { "description": "…", "openingHours": "…", "season": "…" }
+  }
+}
+```
+
+The texts of events and places in a further [language](?page=languages) of the
+site, by the `id` in `events.json` and `places.json`. Every text is optional: a
+missing one, or a missing event, has no translation. `fetch` writes the events
+([Events in further languages](?page=sources#events-in-further-languages));
+`build-site` adds the places. Without any text there is no file. Only pages in
+that language load it, and `events.json` stays the same.
+
 ## site.json
 
 The content of `instance.json`, with the defaults for `title`, `language` and
