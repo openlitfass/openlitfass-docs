@@ -93,6 +93,10 @@ site.
 
 ## What else changes
 
+- `serve` opens its ports before the first build and answers `503` until it is
+  online; a stop cancels a running build
+  ([Health endpoint](?page=monitoring#health-endpoint),
+  [Shutdown](?page=monitoring#shutdown)).
 - Events over several days from iCalendar sources now follow the
   [opening hours](?page=sources#events-over-several-days): at a place with
   `hours` they get those times and are left out on closed days.

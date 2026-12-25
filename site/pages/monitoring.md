@@ -86,6 +86,11 @@ first build is online, then `200`, and `503` again once shutdown starts
 ([Liveness and readiness](?page=monitoring#liveness-and-readiness)). A failing source does not make the
 instance unhealthy.
 
+From 0.16 on, `serve` opens its ports before the first build and builds in
+the background: until the build is online, the site and `/healthz` answer
+`503`, and `/livez` answers `200`. Up to 0.15, connections are refused until
+the first build is done.
+
 The first build usually takes seconds, but on slow storage (for example a
 bind-mounted Windows folder) it can take several minutes. The image's
 `HEALTHCHECK` therefore has a start period of 10 minutes: until the first
@@ -147,9 +152,12 @@ process runs.
 From 0.15 on, `serve` stops in this order on `SIGTERM` or `SIGINT`:
 
 1. `/healthz` answers `503`, `/livez` still `200`. A running fetch is
-   cancelled and writes nothing, and no new one starts.
+   cancelled and writes nothing, and no new one starts. From 0.16 on, a
+   running build is cancelled, too: the unfinished build is never served and
+   is removed by a later one.
 2. For the **shutdown delay** the site keeps accepting and serving requests
-   as before. The delay is `0` by default.
+   as before. The delay is `0` by default. From 0.16 on there is no delay
+   while there is no build to serve yet.
 3. The site's port closes and open requests finish, within 8 s.
 4. The `OL_HEALTH_ADDR` port and the metrics port close, and the process
    ends. Until then they answer `503` on `/healthz`; the site's port does so
@@ -157,6 +165,10 @@ From 0.15 on, `serve` stops in this order on `SIGTERM` or `SIGINT`:
 
 A second `SIGTERM` or `SIGINT` ends the process at once. Each step is logged
 at `info` level.
+
+The exit status is `0` after a signal, from 0.16 on also when it interrupted
+a build or a fetch. It is `1` if open requests or background tasks do not end
+within 8 s.
 
 A load balancer needs a few health checks to notice the `503`. Without a
 delay the site's port closes before that, and visitors sent there in the
