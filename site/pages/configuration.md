@@ -171,6 +171,7 @@ variables have a matching command-line flag.
 | `OL_STATIC_PAGES` | `-static-pages` | `instance.json` `staticPages` (`false`) | static event and place pages, pre-rendered start page ([SEO](?page=seo)) |
 | `OL_SITEMAP_GENERATOR` | `-sitemap` | `instance.json` `sitemap` (`false`) | `sitemap.xml` and `robots.txt`; needs `baseUrl` ([SEO](?page=seo)) |
 | `OL_EMBED` | `-embed` | `instance.json` `embed` (`false`) | `embed.html`, an event list for iframes on other websites ([Embedding](?page=embed)) |
+| `OL_BUNDLE` | `-bundle` | `true` | `build-site`, `serve`: bundled and minified scripts and style sheets; `false` for working on the front end ([The front end](?page=architecture#the-front-end)). There is no `instance.json` field |
 | `OL_HTTP_CACHE` | – | `instance.json` `httpCache` (`true`) | `fetch`, `serve`: HTTP cache on or off ([HTTP cache](?page=sources#http-cache)) |
 | `OL_HTTP_CACHE_MAX_MB` | – | `instance.json` `httpCacheMaxMB` (`256`) | `fetch`, `serve`: size limit of the HTTP cache in MiB ([HTTP cache](?page=sources#http-cache)) |
 | `OL_USER_AGENT_CONTACT` | – | `instance.json` `userAgentContact` (`baseUrl`) | `fetch`, `serve`: contact in the [User-Agent](?page=sources#user-agent-and-robotstxt), for example when a fork or a hosting service runs the fetch |
@@ -245,7 +246,7 @@ Every setting with both an `instance.json` field and an `OL_` variable in the
 table above follows the same order. Each command takes the first of these that
 is set:
 
-1. the command-line flag (`-static-pages`, `-sitemap`, `-embed`, `-interval`,
+1. the command-line flag (`-static-pages`, `-sitemap`, `-embed`, `-bundle`, `-interval`,
    `-log-client-ip`, `-shutdown-delay`, `-log-format`, `-log-level`);
 2. the `OL_` variable (set means not empty);
 3. the field in `instance.json`;
@@ -305,7 +306,7 @@ cancelled it.
 ### build-site
 
 ```sh
-build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [-log-format text|json] [-log-level level] [instance-dir]
+build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Builds the static site into `-out` (default `<instance>/public`) from the
@@ -316,7 +317,7 @@ directory first, but only if it created it itself (marker file
 ### serve
 
 ```sh
-serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [-log-client-ip full|truncated|off] [-shutdown-delay duration] [-log-format text|json] [-log-level level] [instance-dir]
+serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-log-client-ip full|truncated|off] [-shutdown-delay duration] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Fetches and builds in a loop and serves the site and a minimal `/healthz`;

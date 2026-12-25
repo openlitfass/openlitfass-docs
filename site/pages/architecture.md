@@ -30,9 +30,9 @@ Three Go programs work on an instance directory:
 - **`serve`** runs both on an interval and serves the result.
 
 The front end (entry `web/js/main.js`) loads the JSON files with `fetch()`;
-there is no API server. Apart from `golang.org/x/net/html` for HTML parsing and
-`github.com/temoto/robotstxt` for `robots.txt`, the back end uses only the Go
-standard library.
+there is no API server. Apart from `golang.org/x/net/html` for HTML parsing,
+`github.com/temoto/robotstxt` for `robots.txt` and `github.com/evanw/esbuild`
+for bundling, the back end uses only the Go standard library.
 
 ## A fetch run
 
@@ -129,7 +129,7 @@ all other files for an hour.
 ## The front end
 
 The front end is plain HTML, CSS and JavaScript without a framework and
-without a build step. Its scripts are ES modules: `main.js` is the entry,
+without a build step for development. Its scripts are ES modules: `main.js` is the entry,
 `lib/` holds logic without DOM access, `ui/` the controls and `views/` the
 views; every visible text comes from `t()` (`i18n.js`). It reads:
 
@@ -140,6 +140,25 @@ views; every visible text comes from `t()` (`i18n.js`). It reads:
 | `data/sources.json` | labels and websites of the sources |
 | `data/places.json` | places (optional) |
 | `data/site.json` | the values from `instance.json` and the list of calendar feeds |
+
+`build-site` bundles and minifies the scripts with
+[esbuild](https://esbuild.github.io/), used as a Go library, and writes a
+source map next to each file:
+
+| File | Loaded by |
+|---|---|
+| `js/app.bundle.js` | the app (`index.html`) |
+| `js/static.bundle.js` | the static event, list and place pages |
+| `js/embed.bundle.js` | `embed.html` |
+
+`js/data.js` stays a file of its own, so that the data is requested before the
+app has arrived, and the core's style sheets are minified in place
+(`css/theme.css` is left as the instance wrote it). The modules of the
+instance's `site/js/` are part of the bundles. The separate modules are still
+published, for pages of an instance that load them. With `-bundle=false` or
+`OL_BUNDLE=false` nothing is bundled or minified and the pages load the
+modules one by one. A `-web` directory whose `index.html` does not name
+`js/app.bundle.js` is built that way, too.
 
 The service worker (`sw.js`) precaches the app and keeps the most recently
 loaded data available offline, in a cache of its own that an update of the app

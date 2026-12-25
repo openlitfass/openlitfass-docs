@@ -56,9 +56,10 @@ openlitfass/
 ```
 
 The front end is plain JavaScript, HTML and CSS with no framework, no npm
-and no build step (npm is used only by the browser tests and the type check,
+and no build step for development (npm is used only by the browser tests and the type check,
 from `e2e/`). The back end depends only on the Go standard library,
-`golang.org/x/net` and `github.com/temoto/robotstxt`. New dependencies need a good reason.
+`golang.org/x/net`, `github.com/evanw/esbuild` (bundling in `build-site`) and
+`github.com/temoto/robotstxt`. New dependencies need a good reason.
 
 The site's Content Security Policy (`backend/internal/site/csp.go`) allows
 no inline scripts: put scripts in `web/js/`, never in `<script>` blocks or
@@ -95,6 +96,11 @@ writes nothing, because it has only templates.
 To try changes against a real instance, mount it instead of
 `example-instance`, for example a clone of
 [weissens.ee](https://github.com/weissensee/weissens.ee).
+
+`build-site` and `serve` [bundle the scripts](?page=architecture#the-front-end).
+While working on the front end, add `-bundle=false`: the pages then load the
+modules one by one, as they are in `web/js/`. The browser tests run against
+the bundles.
 
 > **Note:** after changing front-end files, the service worker may keep
 > serving the old scripts. Unregister it and clear the site data in the
