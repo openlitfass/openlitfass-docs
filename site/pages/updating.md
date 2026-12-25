@@ -100,7 +100,8 @@ in the first log line of `serve`, which also shows the commit, commit time and b
 
 ### 0.16.0
 
-An instance that has not been migrated no longer starts. Follow
+An instance that has not been migrated still runs, migrated in memory, but
+every run logs an error until its files are migrated. Follow
 [Upgrading to 0.16.0](?page=upgrading-0-16).
 
 ### 0.15.0

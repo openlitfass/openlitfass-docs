@@ -4,12 +4,15 @@ Start with three places: the **log** of the run (`docker logs`, or the
 *Actions* tab), the **`status`** in the affected source file, and the
 generated **`data/events.json`**.
 
-## The instance does not start: `schemaVersion`
+## `schemaVersion` in the log
 
-`fetch`, `build-site` or `serve` exit with code 2 and a message that names
-`schemaVersion`. Either the instance is older than the core needs and has to be
-[migrated](?page=upgrading-0-16#2-migrate-the-instance), or it was migrated for
-a newer release than the image: update the image.
+- **An error `instance in an outdated format, migrated in memory`:** the
+  instance is older than the core. It still runs, migrated in memory on every
+  run; [migrate its files](?page=upgrading-0-16#2-migrate-the-instance) to end
+  the error.
+- **Exit code 2 and a message that names `schemaVersion`:** the instance was
+  migrated for a newer release than the image (update the image), or the value
+  is not a version such as `0.16.0`.
 
 ## A source delivers no events
 

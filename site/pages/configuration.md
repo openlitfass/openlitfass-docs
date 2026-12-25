@@ -67,7 +67,7 @@ extra keys do not belong in these files: keep notes in a separate file.
 
 | Field | Default | Meaning |
 |---|---|---|
-| `schemaVersion` | counts as `0.15.0` | version of openLitfass whose format the whole instance follows, theme included; `0.16.0` or later is needed, a newer one than the core understands is refused (exit code 2, [Upgrading](?page=upgrading-0-16#2-migrate-the-instance)) |
+| `schemaVersion` | counts as `0.15.0` | version of openLitfass whose format the whole instance follows, theme included; an older one is migrated in memory and logged as an error on every run, a newer one than the core understands or an invalid one is refused (exit code 2, [Upgrading](?page=upgrading-0-16#2-migrate-the-instance)) |
 | `name` | required | short name; the wordmark in the header |
 | `title` | `name` | the page `<title>` |
 | `description` | – | `<meta name="description">` and link previews |

@@ -390,7 +390,7 @@ cannot forge log lines.
 
 | Level | Meaning |
 |---|---|
-| `error` | a failed source or run, a broken source or inbox file, a failed build |
+| `error` | a failed source or run, a broken source or inbox file, a failed build, an instance in an outdated format ([Upgrading to 0.16.0](?page=upgrading-0-16#2-migrate-the-instance)) |
 | `warn` | likely misconfiguration, or input that was ignored or cut: an `OL_` variable that differs from `instance.json`, dropped items, deprecated fields, a newer release |
 | `info` | normal progress: the settings, each source with its events, the files written, the site built |
 | `debug` | details, such as the number of static pages, place pages and sitemap entries |

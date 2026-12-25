@@ -1,8 +1,9 @@
 # Upgrading to 0.16.0
 
-openLitfass 0.16.0 has breaking changes. Above all, an instance that has not
-been migrated does not start: `fetch`, `build-site` and `serve` stop with exit
-code 2. Work through the steps in this order.
+openLitfass 0.16.0 changes the format of an instance. An instance that has
+not been migrated still runs: the core migrates it in memory on every run and
+logs an error until its files are migrated. Work through the steps in this
+order.
 
 ## 1. Check what concerns you
 
@@ -18,14 +19,23 @@ code 2. Work through the steps in this order.
 
 The core checks `schemaVersion` in `instance.json`: the version whose format
 the whole instance follows, theme included. A missing field counts as
-`0.15.0`; 0.16.0 needs `0.16.0` or later. A version newer than the core
-understands stops it, too. The message says which:
+`0.15.0`; 0.16.0 works with `0.16.0` or later.
+
+An older instance does not stop the core. `fetch`, `build-site` and `serve`
+apply the same changes as the migration below in memory: `language` becomes
+`de` where it is missing, and the renamed colour tokens are renamed in the
+`theme.css` of the built site. They write nothing into the instance, exit with
+code 0 and log at level `error` on every run:
 
 ```text
-instance.json: "schemaVersion" is missing, which counts as 0.15.0, but this openLitfass needs 0.16.0 or later: migrate the instance with the config UI at https://config.openlitfass.org
+level=ERROR msg="instance in an outdated format, migrated in memory" err="instance.json: \"schemaVersion\" is missing, which counts as 0.15.0, but this openLitfass works with 0.16.0 or later: it migrates the instance in memory on every run; migrate its files with the config UI at https://config.openlitfass.org"
 ```
 
-Migrate with the [config UI](https://config.openlitfass.org):
+A `schemaVersion` newer than the core understands, or one that is not a
+version, still stops the commands with exit code 2. So does an older instance
+with a field that 0.16.0 rejects; the log then names both.
+
+Migrate the files with the [config UI](https://config.openlitfass.org):
 
 1. On the start page, load the whole instance: its folder, a ZIP or its public
    git repository. `site/css/theme.css` has to be part of it, or its colours
@@ -35,17 +45,19 @@ Migrate with the [config UI](https://config.openlitfass.org):
    missing and writes `"schemaVersion": "0.16.0"`. Nothing else is changed.
 3. Choose *Download all (ZIP)* and put the changed files into the instance.
 
-> **Important:** update the image in the same step. openLitfass 0.15 does not
-> know `schemaVersion` and stops at the unknown field, and 0.16.0 refuses an
-> instance that is not migrated. With the template's GitHub Actions workflow,
-> put the migrated files and the new `FROM` line in one commit, or add them to
-> the Dependabot pull request before you merge it.
+> **Important:** migrate the files after the image, not before. openLitfass
+> 0.15 does not know `schemaVersion` and stops at the unknown field. 0.16.0
+> runs an instance that is not migrated, so updating the image first (for
+> example by merging the Dependabot pull request of the template's GitHub
+> Actions workflow) keeps the site online; migrate the files afterwards to end
+> the error in the log. Migrated files and the new `FROM` line in one commit
+> work, too.
 
 ### Language
 
 The default of `language` changed from `de` to `en`. The migration writes
 `"language": "de"` for an instance that sets none, which keeps a German site
-German. If your site is English, change it to `"en"` or remove it. A malformed
+German; until then, the core uses `de` in memory. If your site is English, change it to `"en"` or remove it. A malformed
 value such as `de_DE` now stops the commands with exit code 2.
 [Languages](?page=languages) explains further interface languages.
 
