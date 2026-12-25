@@ -9,13 +9,22 @@ texts are currently German, so German labels are quoted here as they appear.
 ## Toolbar and periods
 
 Below the header, the toolbar summarises what is shown:
-`[‹] [today] [date] [›] … [active filters] [Filter]`.
+`[‹] [today] [date] [›] … [Filter] [Day | Weekend | Period]`.
 
+- **Period:** a day, the weekend, or a period. *Period* shows two date
+  fields, *From* and *Until*; the first time it covers today and the six days
+  after it. A period has at most 60 days. An *Until* date before the *From*
+  date is corrected, and a *From* date after the *Until* date moves the period
+  along. On small screens the date fields have a row of their own.
+- The period is part of the URL (`#tag/2026-11-22`, `#wochenende/…`,
+  `#woche/…` for seven days, `#zeitraum/<first day>/<number of days>`), so a
+  view can be shared. If the period is empty, "Nächster Termin" (next event)
+  jumps to the next day with matching events.
 - The calendar button jumps back to today.
-- The arrows step through the selected period; the date opens the native
-  date picker.
+- The arrows move by the length of the selected period; the date opens the
+  native date picker.
 - Swiping the list does the same: swipe left for the next day, weekend or
-  seven days, swipe right for the previous one. On a keyboard, the left and
+  period, swipe right for the previous one. On a keyboard, the left and
   right arrow keys work too. While a search is active, the list covers all
   dates, so swiping and the arrows do nothing. See
   [Swiping](?page=usage#swiping).
@@ -28,12 +37,8 @@ Below the header, the toolbar summarises what is shown:
 
 ## Filters
 
-The filter panel has four groups:
+The filter panel has three groups:
 
-- **Period:** a day, the weekend, or seven days from the selected date. The
-  period is part of the URL (`#tag/2026-11-22`, `#wochenende/…`, `#woche/…`),
-  so a view can be shared. If the period is empty, "Nächster Termin" (next
-  event) jumps to the next day with matching events.
 - **Nearby** ("In der Nähe"): events within 1, 3 or 10 km of the visitor,
   and "Nach Entfernung" to sort each day by distance. See
   [Nearby](?page=usage#nearby).
