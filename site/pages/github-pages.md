@@ -45,7 +45,9 @@ env:
 - `CNAME` contains the custom domain. Without a custom domain, leave out the
   `echo` line; the site is then served at
   `https://<owner>.github.io/<repository>/`. Set `baseUrl` in
-  `instance.json` to the address the site is served at.
+  `instance.json` to the address the site is served at: such a project site
+  [runs under a path](?page=setup#run-under-a-path-of-a-domain) without
+  further configuration.
 - The workflow needs `permissions: contents: write`, which the template
   already has.
 
