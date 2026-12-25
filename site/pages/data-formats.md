@@ -12,7 +12,7 @@ public files of the built site, for example `https://termine.musterstadt.example
   "generatedAt": "2026-07-05T15:40:00Z",
   "events": [
     {
-      "id": "flohmarkt-am-antonplatz-3f9a1b2c",
+      "id": "flohmarkt-am-marktplatz-3f9a1b2c",
       "title": "Flohmarkt am Marktplatz",
       "description": "…",
       "category": "Markt",

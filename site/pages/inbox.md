@@ -54,7 +54,7 @@ is ignored and logged as a warning.
 
 | File name (without `.json`) | ID |
 |---|---|
-| up to 100 lower-case ASCII letters, digits, `-` and `_`, starting with a letter or digit | the name as it is: `flohmarkt-antonplatz` |
+| up to 100 lower-case ASCII letters, digits, `-` and `_`, starting with a letter or digit | the name as it is: `flohmarkt-marktplatz` |
 | any other name, such as one with capitals, umlauts, spaces or dots | a readable form of the name plus a hash of it: `Frühlingsfest.json` becomes `fruehlingsfest-` and 8 hex digits |
 | `index`, `gemerkt`, `ueber`, `einstellungen`, `orte` and the device names of Windows (`con`, `nul`, …) | the name plus its hash |
 

@@ -45,7 +45,7 @@ The message carries only the page height in pixels, nothing else.
 | Parameter | Example | Effect |
 |---|---|---|
 | `kategorie` | `kategorie=Musik` | only events of this main category; may be repeated (`kategorie=Musik&kategorie=Kino`); a [category group](?page=categories) includes its members. Not case-sensitive |
-| `ort` | `ort=brotfabrik` | only events at this [place](?page=places) (its `id`), or whose venue name contains the text |
+| `ort` | `ort=beispiel-buehne` | only events at this [place](?page=places) (its `id`), or whose venue name contains the text |
 | `tage` | `tage=14` | only the next n days (at most the 60 days the page contains) |
 | `anzahl` | `anzahl=10` | at most n events |
 | `design` | `design=dunkel` | `hell`, `dunkel` or `auto` (default: the visitor's system setting) |

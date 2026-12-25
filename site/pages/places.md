@@ -194,7 +194,7 @@ Refs let sources with many venues point to the right place:
 
 ```json
 "mapping": {
-  "placeRef": { "template": "brotfabrik:{venue.id}" }
+  "placeRef": { "template": "beispiel-buehne:{venue.id}" }
 }
 ```
 
