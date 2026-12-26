@@ -91,6 +91,7 @@ extra keys do not belong in these files: keep notes in a separate file.
 | `mapArea` | – | `{ "south", "west", "north", "east" }` in degrees, where the maps end ([Maps](?page=maps#settings)) |
 | `mapMinZoom` | `12` with `mapTiles`, else `0` | lowest zoom level of the maps |
 | `mapMaxZoom` | `17` | highest zoom level of the maps |
+| `mapBorder` | – | number of an OpenStreetMap relation whose border the maps show ([Maps](?page=maps#border-of-a-place)) |
 | `fetchIntervalMinutes` | `360` | `serve`: minutes between fetch runs; `0` = only serve; `OL_FETCH_INTERVAL` overrides it |
 | `fetchTimeoutMinutes` | `5` | time limit of a whole fetch run; the sources run one after another, so raise it for many or paced (`requestDelaySeconds`) sources; `OL_FETCH_TIMEOUT` overrides it |
 | `userAgentContact` | `baseUrl` | URL or `mailto:` address added to the [User-Agent](?page=sources#user-agent-and-robotstxt) of every source request, so site operators can see which instance fetches; `OL_USER_AGENT_CONTACT` overrides it |
@@ -222,7 +223,7 @@ variables) this way: a value that is set needs the form `host:port`, such as
 
 Problems that are found while `instance.json` is read end the commands with
 exit code 1 instead: invalid JSON, a missing `name`, an unknown `timezone`
-and an invalid `mapArea`, `mapMinZoom` or `mapMaxZoom`.
+and an invalid `mapArea`, `mapBorder`, `mapMinZoom` or `mapMaxZoom`.
 
 Booleans accept `true`/`false` and `1`/`0`; durations need a unit and may not
 exceed one year. Whole numbers have an upper bound: `OL_HTTP_CACHE_MAX_MB` up
