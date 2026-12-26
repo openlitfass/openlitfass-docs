@@ -44,19 +44,19 @@ extra keys do not belong in these files: keep notes in a separate file.
 
 ```json
 {
-  "name": "weissens.ee",
-  "title": "weissens.ee – Events in Weißensee",
-  "description": "Der Event-Kalender für Berlin-Weißensee.",
-  "baseUrl": "https://weissens.ee",
+  "name": "Musterstadt-Termine",
+  "title": "Musterstadt-Termine – Veranstaltungen in Musterstadt",
+  "description": "Der Event-Kalender für Musterstadt.",
+  "baseUrl": "https://termine.musterstadt.example",
   "timezone": "Europe/Berlin",
   "language": "de",
   "themeColor": "#17383D",
-  "shortName": "weissens.ee",
+  "shortName": "Termine",
   "about": "Paragraph 1 …\n\nParagraph 2 …",
   "imprintUrl": "impressum.html",
   "privacyUrl": "datenschutz.html",
-  "submitUrl": "mailto:termine@weissens.ee",
-  "issuesUrl": "https://github.com/weissensee/weissens.ee/issues"
+  "submitUrl": "mailto:termine@musterstadt.example",
+  "issuesUrl": "https://git.musterstadt.example/termine/issues"
 }
 ```
 
@@ -259,7 +259,7 @@ warning naming both values and the one in effect. Every command also logs
 one line with the effective values and where each comes from:
 
 ```text
-settings: static pages true (instance.json staticPages), sitemap true (OL_SITEMAP_GENERATOR), fetch interval 6h0m0s (default), fetch timeout 5m0s (default), http cache true (default), user-agent contact "https://weissens.ee" (instance.json baseUrl)
+settings: static pages true (instance.json staticPages), sitemap true (OL_SITEMAP_GENERATOR), fetch interval 6h0m0s (default), fetch timeout 5m0s (default), http cache true (default), user-agent contact "https://termine.musterstadt.example" (instance.json baseUrl)
 ```
 
 The image sets none of these variables itself, so an instance that sets

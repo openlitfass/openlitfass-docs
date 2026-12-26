@@ -16,7 +16,7 @@ in `.github/workflows/update-events.yml`:
 
 ```yaml
 env:
-  PAGES_DOMAIN: calendar.example.org   # written as CNAME
+  PAGES_DOMAIN: termine.musterstadt.example   # written as CNAME
 
 # … steps "Fetch events", "Build site", "Commit and push if changed" …
 
@@ -53,7 +53,7 @@ Run the workflow once; it creates the `pages` branch.
 
 ## 2. DNS
 
-For an apex domain (`example.org`), create these records at your DNS
+For an apex domain (`musterstadt.example`), create these records at your DNS
 provider:
 
 | Type | Name | Value |
@@ -68,7 +68,7 @@ provider:
 | AAAA | `@` | `2606:50c0:8003::153` |
 | CNAME | `www` | `<owner>.github.io.` |
 
-For a subdomain (`calendar.example.org`), a single record is enough:
+For a subdomain (`termine.musterstadt.example`), a single record is enough:
 
 | Type | Name | Value |
 |---|---|---|
@@ -110,8 +110,8 @@ container.
 ## Checking
 
 ```sh
-dig +short example.org A
-dig +short www.example.org CNAME
+dig +short musterstadt.example A
+dig +short www.musterstadt.example CNAME
 ```
 
 Expected: the four `185.199.10x.153` addresses, and `<owner>.github.io.`.

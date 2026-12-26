@@ -338,7 +338,7 @@ also sends [security headers](#security-headers).
 With Caddy, for example:
 
 ```
-calendar.example.org {
+termine.musterstadt.example {
 	reverse_proxy localhost:8080
 }
 ```
@@ -408,7 +408,7 @@ cannot tell whether the visitor came over HTTPS. With Caddy, HTTPS is
 automatic; HSTS takes one more line:
 
 ```
-calendar.example.org {
+termine.musterstadt.example {
 	header Strict-Transport-Security "max-age=31536000"
 	reverse_proxy localhost:8080
 }

@@ -38,7 +38,7 @@ Each entry in `mapping` is a rule with these fields:
 
 `template` replaces every `{dot.path}` with its value and tidies separators
 next to empty values: if the street is missing,
-`"{street}, {zip} {city}"` gives "13086 Berlin", not ", 13086 Berlin".
+`"{street}, {zip} {city}"` gives "99999 Musterstadt", not ", 99999 Musterstadt".
 `{a|b}` takes the first non-empty value, for example `{beginn|einlass}`.
 
 ### Extracting with regex
@@ -248,7 +248,7 @@ only detected by its rule.
 1. Look at the raw data first:
 
    ```sh
-   curl -sL "https://example.org/api/events" | python3 -m json.tool | head -50
+   curl -sL "https://api.musterstadt.example/events" | python3 -m json.tool | head -50
    ```
 
 2. Run `fetch` against the instance (see
