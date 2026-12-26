@@ -27,4 +27,22 @@ cp "$renderer/LICENSE" "$out/LICENSE-markdown-pages.txt"
 mkdir -p "$out/assets"
 cp -r "$renderer/assets/vendor" "$out/assets/"
 cp -r "$root/site/." "$out/"
+
+# Each older version (out/v<X.Y>/) gets the renderer too, and every folder
+# the same list of versions plus its own number, read by assets/docs.js.
+latest=$(cat "$root/site/VERSION")
+older=$(for dir in "$out"/v[0-9]*; do
+  if [ -d "$dir" ]; then echo "${dir##*/v}"; fi
+done | sort -rV)
+list=$(for v in $older; do printf '"%s",' "$v"; done)
+versions() {
+  printf '{"current":"%s","latest":"%s","older":[%s]}\n' "$1" "$latest" "${list%,}"
+}
+versions "$latest" > "$out/versions.json"
+for v in $older; do
+  cp "$out/markdown-pages.js" "$out/LICENSE-markdown-pages.txt" "$out/v$v/"
+  mkdir -p "$out/v$v/assets"
+  cp -r "$out/assets/vendor" "$out/v$v/assets/"
+  versions "$v" > "$out/v$v/versions.json"
+done
 echo "assembled $(find "$out" -type f | wc -l | tr -d ' ') files in $out"

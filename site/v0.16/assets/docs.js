@@ -46,6 +46,72 @@
 		return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 	}
 
+	/* versions: every folder has its own versions.json (scripts/assemble.sh).
+	   The newest docs are at the root, each older version in v<X.Y>/. */
+
+	var versions = fetch('versions.json')
+		.then(function (r) { return r.ok ? r.json() : null; })
+		.catch(function () { return null; });
+
+	function isOlder(list) {
+		return list.current !== list.latest;
+	}
+
+	// the same page in another version, or its start page when it is not there
+	function versionLink(list, version, text) {
+		var folder = (isOlder(list) ? '../' : './') + (version === list.latest ? '' : 'v' + version + '/');
+		var link = document.createElement('a');
+		link.textContent = text;
+		link.href = folder + window.location.search;
+		if (currentPage) {
+			fetch(folder + sourceFile(currentPage), { method: 'HEAD' }).then(function (r) {
+				if (!r.ok) link.href = folder;
+			}).catch(function () {});
+		}
+		return link;
+	}
+
+	function addVersionMenu(header, before) {
+		var menu = document.createElement('nav');
+		menu.className = 'versions';
+		menu.setAttribute('aria-label', 'Version');
+		header.insertBefore(menu, before);
+		versions.then(function (list) {
+			if (!list || !list.older.length) {
+				menu.remove();
+				return;
+			}
+			var details = document.createElement('details');
+			var summary = document.createElement('summary');
+			summary.textContent = 'Version ' + list.current;
+			details.appendChild(summary);
+			var ul = document.createElement('ul');
+			[list.latest].concat(list.older).forEach(function (version) {
+				var li = document.createElement('li');
+				var link = versionLink(list, version, version + (version === list.latest ? ' (latest)' : ''));
+				if (version === list.current) link.setAttribute('aria-current', 'true');
+				li.appendChild(link);
+				ul.appendChild(li);
+			});
+			details.appendChild(ul);
+			menu.appendChild(details);
+		});
+	}
+
+	// note on older versions, and "Edit this page" pointing into their folder
+	function markOlderVersion(main, edit) {
+		versions.then(function (list) {
+			if (!list || !isOlder(list)) return;
+			if (edit) edit.href = REPO + '/edit/main/site/v' + list.current + '/' + sourceFile(currentPage);
+			var note = document.createElement('p');
+			note.className = 'version-note';
+			note.appendChild(document.createTextNode('You are reading the documentation for version ' + list.current + '. '));
+			note.appendChild(versionLink(list, list.latest, 'See the latest version (' + list.latest + ')'));
+			note.appendChild(document.createTextNode('.'));
+			main.insertBefore(note, main.firstChild);
+		});
+	}
+
 	/* sidebar */
 
 	function enhanceSidebar(header) {
@@ -81,6 +147,7 @@
 		label();
 		header.appendChild(toggle);
 
+		addVersionMenu(header, header.querySelector('.search'));
 		setUpSearch(header, nav);
 	}
 
@@ -273,15 +340,17 @@
 			main.insertBefore(toc, h2s[0]);
 		}
 
+		var edit = null;
 		if (!notFound) {
 			var meta = document.createElement('p');
 			meta.className = 'page-meta';
-			var edit = document.createElement('a');
+			edit = document.createElement('a');
 			edit.href = REPO + '/edit/main/site/' + sourceFile(currentPage);
 			edit.textContent = 'Edit this page on GitHub';
 			meta.appendChild(edit);
 			main.appendChild(meta);
 		}
+		markOlderVersion(main, edit);
 
 		if (window.location.hash) {
 			var target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
