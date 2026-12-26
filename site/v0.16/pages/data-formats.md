@@ -2,7 +2,7 @@
 
 `fetch` and `build-site` write JSON files that the front end reads. They are
 also useful for anything else that wants the events of an instance: they are
-public files of the built site, for example `https://weissens.ee/data/events.json`.
+public files of the built site, for example `https://termine.musterstadt.example/data/events.json`.
 
 ## events.json
 
@@ -12,18 +12,18 @@ public files of the built site, for example `https://weissens.ee/data/events.jso
   "generatedAt": "2026-07-05T15:40:00Z",
   "events": [
     {
-      "id": "flohmarkt-am-antonplatz-3f9a1b2c",
-      "title": "Flohmarkt am Antonplatz",
+      "id": "flohmarkt-am-marktplatz-3f9a1b2c",
+      "title": "Flohmarkt am Marktplatz",
       "description": "…",
       "category": "Markt",
       "date": "2026-07-07",
       "startTime": "10:00",
       "endTime": "16:00",
-      "location": { "name": "Antonplatz", "address": "Antonplatz, 13086 Berlin" },
+      "location": { "name": "Marktplatz", "address": "Marktplatz, 99999 Musterstadt" },
       "price": { "free": true, "amount": null },
       "organizer": "Kiezinitiative",
-      "url": "https://example.org/flohmarkt",
-      "image": "https://example.org/img/flohmarkt.jpg",
+      "url": "https://api.musterstadt.example/flohmarkt",
+      "image": "https://api.musterstadt.example/img/flohmarkt.jpg",
       "source": "kiezkalender",
       "sources": ["kiezkalender"],
       "ticketRequired": false,
@@ -95,9 +95,9 @@ two never diverge.
   "generatedAt": "2026-11-23T20:37:46Z",
   "sources": [
     {
-      "name": "brotfabrik",
-      "label": "Brotfabrik",
-      "homepage": "https://brotfabrik-berlin.de",
+      "name": "beispiel-ical",
+      "label": "Beispiel-Bühne",
+      "homepage": "https://buehne.example",
       "lastSuccess": "2026-11-23T20:37:32Z"
     }
   ]

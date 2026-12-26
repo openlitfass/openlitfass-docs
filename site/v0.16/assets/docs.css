@@ -126,7 +126,7 @@ header li a[aria-current="page"] {
 	box-shadow: inset 3px 0 0 var(--accent);
 }
 
-/* version menu and note on older versions */
+/* version menu and note on versions other than the latest */
 
 .versions { margin-bottom: .75rem; font-size: .88rem; }
 .versions summary { cursor: pointer; color: var(--muted); padding: .2rem 0; }

@@ -9,31 +9,36 @@ texts are currently German, so German labels are quoted here as they appear.
 ## Toolbar and periods
 
 Below the header, the toolbar summarises what is shown:
-`[‹] [today] [date] [›] … [active filters] [Filter]`.
+`[‹] [today] [from – until] [›] … [Filter] [Day | Weekend | Period]`. On small
+screens the dates have a row of their own.
 
+- **Period:** a day, the weekend, or a period. The box between the arrows
+  holds its dates: one for a day, two for a weekend or a period. A new date of
+  a weekend jumps to that weekend. The first time *Period* covers today and
+  the six days after it; it has at most 60 days. An end date before the start
+  date is corrected, and a start date after the end date moves the period
+  along.
+- The period is part of the URL (`#tag/2026-11-22`, `#wochenende/…`,
+  `#woche/…` for seven days, `#zeitraum/<first day>/<number of days>`), so a
+  view can be shared. If the period is empty, "Nächster Termin" (next event)
+  jumps to the next day with matching events.
 - The calendar button jumps back to today.
-- The arrows step through the selected period; the date opens the native
-  date picker.
+- The arrows move by the length of the selected period. The dates are native
+  date fields with the date picker of the browser.
 - Swiping the list does the same: swipe left for the next day, weekend or
-  seven days, swipe right for the previous one. On a keyboard, the left and
+  period, swipe right for the previous one. On a keyboard, the left and
   right arrow keys work too. While a search is active, the list covers all
   dates, so swiping and the arrows do nothing. See
   [Swiping](?page=usage#swiping).
 - The calendar starts on today and never shows earlier days.
-- The date label always shows weekday and date (for example "Sa, 21.11." or
-  "21.–27.11."), so its width stays the same while paging.
 - Active filters appear as small icons. Tapping one removes that filter.
   The *Filter* button shows how many filters are active and opens the filter
   panel. If space runs out, the icons are hidden first.
 
 ## Filters
 
-The filter panel has four groups:
+The filter panel has three groups:
 
-- **Period:** a day, the weekend, or seven days from the selected date. The
-  period is part of the URL (`#tag/2026-11-22`, `#wochenende/…`, `#woche/…`),
-  so a view can be shared. If the period is empty, "Nächster Termin" (next
-  event) jumps to the next day with matching events.
 - **Nearby** ("In der Nähe"): events within 1, 3 or 10 km of the visitor,
   and "Nach Entfernung" to sort each day by distance. See
   [Nearby](?page=usage#nearby).
@@ -117,8 +122,8 @@ the selected period, and ignores accents (ß matches ss).
 
 From two characters on, it suggests:
 
-- **Ort:** venues and their individual words (for example "Brotfabrik" and
-  "Kino" from "KINO Brotfabrik");
+- **Ort:** venues and their individual words (for example "Kulturzentrum" and
+  "Kino" from "KINO im Kulturzentrum");
 - **Typ:** categories; choosing one sets the category filter;
 - **Termin:** event titles,
 

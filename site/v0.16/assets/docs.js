@@ -46,20 +46,21 @@
 		return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 	}
 
-	/* versions: every folder has its own versions.json (scripts/assemble.sh).
-	   The newest docs are at the root, each older version in v<X.Y>/. */
+	/* versions: every version lives in its own folder v<X.Y>/ with its own
+	   versions.json, written by scripts/assemble.sh */
 
 	var versions = fetch('versions.json')
 		.then(function (r) { return r.ok ? r.json() : null; })
 		.catch(function () { return null; });
 
-	function isOlder(list) {
-		return list.current !== list.latest;
+	function mark(list, version) {
+		if (version === list.preparation) return ' (in preparation)';
+		return version === list.latest ? ' (latest)' : '';
 	}
 
 	// the same page in another version, or its start page when it is not there
-	function versionLink(list, version, text) {
-		var folder = (isOlder(list) ? '../' : './') + (version === list.latest ? '' : 'v' + version + '/');
+	function versionLink(version, text) {
+		var folder = '../v' + version + '/';
 		var link = document.createElement('a');
 		link.textContent = text;
 		link.href = folder + window.location.search;
@@ -77,18 +78,19 @@
 		menu.setAttribute('aria-label', 'Version');
 		header.insertBefore(menu, before);
 		versions.then(function (list) {
-			if (!list || !list.older.length) {
+			if (!list || list.versions.length < 2) {
 				menu.remove();
 				return;
 			}
 			var details = document.createElement('details');
 			var summary = document.createElement('summary');
-			summary.textContent = 'Version ' + list.current;
+			summary.textContent = 'Version ' + list.current +
+				(list.current === list.preparation ? mark(list, list.current) : '');
 			details.appendChild(summary);
 			var ul = document.createElement('ul');
-			[list.latest].concat(list.older).forEach(function (version) {
+			list.versions.forEach(function (version) {
 				var li = document.createElement('li');
-				var link = versionLink(list, version, version + (version === list.latest ? ' (latest)' : ''));
+				var link = versionLink(version, version + mark(list, version));
 				if (version === list.current) link.setAttribute('aria-current', 'true');
 				li.appendChild(link);
 				ul.appendChild(li);
@@ -98,15 +100,20 @@
 		});
 	}
 
-	// note on older versions, and "Edit this page" pointing into their folder
-	function markOlderVersion(main, edit) {
+	// note on every version but the latest, and "Edit this page" into its folder
+	function markVersion(main, edit) {
 		versions.then(function (list) {
-			if (!list || !isOlder(list)) return;
+			if (!list) return;
 			if (edit) edit.href = REPO + '/edit/main/site/v' + list.current + '/' + sourceFile(currentPage);
+			if (list.current === list.latest) return;
+			var preparation = list.current === list.preparation;
 			var note = document.createElement('p');
 			note.className = 'version-note';
-			note.appendChild(document.createTextNode('You are reading the documentation for version ' + list.current + '. '));
-			note.appendChild(versionLink(list, list.latest, 'See the latest version (' + list.latest + ')'));
+			note.appendChild(document.createTextNode(preparation
+				? 'Version ' + list.current + ' is in preparation: this applies to its release candidates and details may still change. '
+				: 'You are reading the documentation for version ' + list.current + '. '));
+			note.appendChild(versionLink(list.latest,
+				'See the latest ' + (preparation ? 'released ' : '') + 'version (' + list.latest + ')'));
 			note.appendChild(document.createTextNode('.'));
 			main.insertBefore(note, main.firstChild);
 		});
@@ -345,12 +352,12 @@
 			var meta = document.createElement('p');
 			meta.className = 'page-meta';
 			edit = document.createElement('a');
-			edit.href = REPO + '/edit/main/site/' + sourceFile(currentPage);
+			edit.href = REPO + '/tree/main/site';
 			edit.textContent = 'Edit this page on GitHub';
 			meta.appendChild(edit);
 			main.appendChild(meta);
 		}
-		markOlderVersion(main, edit);
+		markVersion(main, edit);
 
 		if (window.location.hash) {
 			var target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
