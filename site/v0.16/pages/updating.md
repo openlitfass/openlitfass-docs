@@ -231,7 +231,9 @@ level=WARN msg="newer openLitfass release available" latest=0.11.0 running=0.10.
 - Development builds (version `dev`, images built from `main` such as
   `:edge`, `:main` and `:sha-<commit>`) do not check.
 - `OL_UPDATE_CHECK=false` switches the check off, for example for an
-  instance without internet access besides its sources.
+  instance without internet access besides its sources. The template
+  workflow `update-events.yml` sets it: Dependabot proposes new images
+  there, and on shared runners the GitHub rate limit is often used up.
 
 ## Version in the footer
 

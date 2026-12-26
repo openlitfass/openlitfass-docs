@@ -133,6 +133,7 @@ scripts/check.sh smoke        # build-site against example-instance/
 scripts/check.sh vuln         # govulncheck
 
 scripts/check.sh workflows    # actionlint and zizmor on all workflows
+scripts/check.sh containerfiles  # hadolint and the Docker build checks
 scripts/check.sh image        # build the image, Trivy scan of it and of the Containerfile
 scripts/check.sh pushed       # Trivy scan of a pushed image, amd64 and arm64 (CHECK_IMAGE)
 scripts/check.sh fuzz         # every fuzz target for 30 seconds, see Fuzzing
