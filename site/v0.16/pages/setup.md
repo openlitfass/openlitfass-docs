@@ -264,7 +264,7 @@ see the note in [Connection limit](#connection-limit), and for HTTPS see
 ### Run under a path of a domain
 
 The site can live below a path of a domain that serves other things, such as
-`https://example.org/calendar/`. Set `baseUrl` in `instance.json` to that
+`https://musterstadt.example/calendar/`. Set `baseUrl` in `instance.json` to that
 address; there is no further setting. The pages link each other relatively, and
 `baseUrl` gives the error page, canonical addresses, the sitemap and the
 calendar feeds their absolute ones. Without `baseUrl` the error page finds
@@ -287,7 +287,7 @@ With `proxy_pass http://127.0.0.1:8080/;` (with the slash) nginx strips it.
   `places`, `orte`, `data`, `en`, …) needs a proxy that keeps the path, or
   `serve` takes it off twice. `build-site` warns about such a path.
 - **`robots.txt`** is only read at the root of a host. Name the sitemap in the
-  host's own file: `Sitemap: https://example.org/calendar/sitemap.xml`.
+  host's own file: `Sitemap: https://musterstadt.example/calendar/sitemap.xml`.
 - **Several instances on one domain** keep their offline copies, saved events
   and calendar feeds apart. They share the visitor's settings, such as the
   colour scheme and the language, and "delete all data" clears all of them.
