@@ -65,8 +65,10 @@ languages of the site, the default one included:
 Everything else appears as written on every language version, and so does a text
 without a translation: names of places and organisers, categories, `about`, own
 pages in `site/` such as the legal notice. The search finds an event by its
-original title too. [Calendar feeds](?page=calendar-feeds) exist once, in the
-original language of each event. Content in another language than the page
+original title too. [Calendar feeds](?page=calendar-feeds) are in the
+original language of each event; a further language has
+[feeds of its own](?page=calendar-feeds#feeds-per-language) when events have
+texts in it. Content in another language than the page
 carries a `lang` attribute, so that screen readers pronounce it correctly.
 
 ## Addresses

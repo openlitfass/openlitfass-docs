@@ -119,8 +119,8 @@ path, not only the part after `#`. `/` only leads on to `/events/` and does not
 load `custom-script.js`, so link to `/events/` where you want to know the
 website a visitor came from ([Custom script](?page=theming#custom-script)).
 
-Installed apps now start at `/events/`. With `baseUrl` set, the manifest names
-their former identity (`id`), so the browser treats them as the same app.
+Installed apps keep their identity, with or without `baseUrl`: they still start
+at `/`, which leads on to `/events/`. There is nothing to do.
 
 ## 6. Update the image
 
