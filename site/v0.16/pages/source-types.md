@@ -579,8 +579,8 @@ is an `include` rule that matches only the end of it:
 "include": [{ "field": "location", "regex": "(?i),\\s*Musterstadt\\s*$" }]
 ```
 
-Long-running exhibitions appear once per opening day; see
-[issue #207](https://github.com/schreibtischhelden/openlitfass/issues/207).
+The widget lists a long-running exhibition once per opening day, with that
+day's hours.
 
 ## Time zones
 
