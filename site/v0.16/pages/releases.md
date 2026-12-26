@@ -86,7 +86,8 @@ images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
 - Maps show at once when the tiles are the site's own.
 - A red line marks the edge of the map area.
 - Installed apps keep their identity also without `baseUrl`.
-- A further language with translated events has calendar feeds of its own.
+- Every further language has calendar feeds of its own, with the translated
+  texts where events have them.
 - `title` and `description` of an instance can be given per language.
 
 ### rc.5

@@ -24,15 +24,12 @@ disappears with it.
 
 ### Feeds per language
 
-A further [language](?page=languages) has the same files below its directory
-(`en/feeds/all.ics`) when events have
-[translated texts](?page=sources#events-in-further-languages) in it. Its feeds
-carry the translations, the original text where an event has none, and its app,
-static and embed pages link them. Without translated events its pages link the
-feeds above; translations of places alone do not count.
-
-The feeds of a language disappear when no event has a translation any more, and
-subscriptions to them fail until one has.
+Every further [language](?page=languages) has the same files below its
+directory (`en/feeds/all.ics`), and its app, static and embed pages link them.
+An entry has the
+[translated text](?page=sources#events-in-further-languages) where the event has
+one and the original text otherwise. The files are there also when nothing is
+translated, so a subscription keeps working.
 
 `data/site.json` lists the feeds of the default language for the app under `feeds`
 ([Data formats](?page=data-formats#sitejson)), and `index.html` links
