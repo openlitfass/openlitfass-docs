@@ -47,6 +47,9 @@ jobs:
           path: .renderer
           persist-credentials: false
 
+      - name: Check the version folders
+        run: scripts/check-versions.sh
+
       - name: Assemble site
         run: scripts/assemble.sh .renderer "$RUNNER_TEMP/site"
 
