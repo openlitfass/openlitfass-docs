@@ -20,8 +20,8 @@ Paste this into the other website, with the instance's address and the
 filters you need:
 
 ```html
-<iframe src="https://weissens.ee/embed.html?category=Kultur&days=14"
-        title="Veranstaltungen in Weißensee"
+<iframe src="https://termine.musterstadt.example/embed.html?category=Kultur&days=14"
+        title="Veranstaltungen in Musterstadt"
         style="width:100%;height:600px;border:0" loading="lazy"></iframe>
 ```
 
@@ -32,8 +32,8 @@ address:
 ```html
 <script>
 addEventListener("message", function (e) {
-  if (e.origin !== "https://weissens.ee" || !e.data || e.data.type !== "openlitfass:height") return;
-  document.querySelector('iframe[src^="https://weissens.ee/embed.html"]').style.height = e.data.height + "px";
+  if (e.origin !== "https://termine.musterstadt.example" || !e.data || e.data.type !== "openlitfass:height") return;
+  document.querySelector('iframe[src^="https://termine.musterstadt.example/embed.html"]').style.height = e.data.height + "px";
 });
 </script>
 ```
@@ -45,7 +45,7 @@ The message carries only the page height in pixels, nothing else.
 | Parameter | Example | Effect |
 |---|---|---|
 | `category` | `category=Musik` | only events of this main category; may be repeated (`category=Musik&category=Kino`); a [category group](?page=categories) includes its members. Not case-sensitive |
-| `place` | `place=brotfabrik` | only events at this [place](?page=places) (its `id`), or whose venue name contains the text |
+| `place` | `place=beispiel-buehne` | only events at this [place](?page=places) (its `id`), or whose venue name contains the text |
 | `start` | `start=2027-06-11` | first day; default today |
 | `days` | `days=14` | only the next n days, counted from `start` |
 | `limit` | `limit=10` | at most n events |

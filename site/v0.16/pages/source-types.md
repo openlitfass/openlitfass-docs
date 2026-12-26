@@ -33,10 +33,10 @@ WordPress event plugins (Events Manager `/events.ics`, The Events Calendar
 ```json
 {
   "type": "ical",
-  "url": "https://example.org/events.ics",
+  "url": "https://buehne.example/events.ics",
   "daysAhead": 120,
   "organizer": "Beispiel-Bühne",
-  "locationDefault": "Beispiel-Bühne, Musterstraße 5, 12345 Berlin",
+  "locationDefault": "Beispiel-Bühne, Musterstraße 5, 99999 Musterstadt",
   "categoryMap": { "Konzert": "Kultur" },
   "familyFriendly": false
 }
@@ -117,7 +117,7 @@ the index: `enclosure@url.0`.
 ```json
 {
   "type": "rss",
-  "url": "https://example.org/events/feed",
+  "url": "https://kulturzentrum.example/events/feed",
   "mapping": {
     "sourceId": { "path": "guid" },
     "title": { "path": "title" },
@@ -145,7 +145,7 @@ array. `path` in the mapping is a dot path into one item.
 ```json
 {
   "type": "json",
-  "url": "https://example.org/api/events",
+  "url": "https://api.musterstadt.example/events",
   "itemsPath": "data.items",
   "mapping": {
     "sourceId": { "path": "id" },
@@ -185,7 +185,7 @@ CSS selectors in three steps:
 ```json
 {
   "type": "html",
-  "url": "https://example.org/veranstaltungen.html",
+  "url": "https://stadtteilzentrum.example/veranstaltungen.html",
   "itemSelector": "#events .event",
   "extract": {
     "day": ".date .day", "month": ".date .month", "year": ".date .year",
@@ -260,10 +260,10 @@ reads that endpoint directly.
 ```json
 {
   "type": "wcs",
-  "url": "https://www.familienzentrum-weissensee.de",
+  "url": "https://familienzentrum.example",
   "daysAhead": 30,
-  "organizer": "Familienzentrum Weißensee",
-  "locationDefault": "Familienzentrum Weißensee, Mahlerstraße 4, 13088 Berlin",
+  "organizer": "Beispiel-Familienzentrum",
+  "locationDefault": "Beispiel-Familienzentrum, Musterstraße 1, 99999 Musterstadt",
   "wcsTypeIds": [27, 28, 29, 30],
   "familyFriendly": true,
   "categoryMap": {
@@ -311,12 +311,12 @@ of its places, `data/places.json`. No mapping is needed.
 
 ```json
 {
-  "label": "Kalender Nachbarkiez",
+  "label": "Kalender Nachbarstadt",
   "type": "openlitfass",
-  "url": "https://nachbarkiez.example.org",
+  "url": "https://nachbarstadt.example",
   "priority": -1,
   "daysAhead": 60,
-  "area": { "lat": 52.553, "lng": 13.462, "radiusKm": 2 }
+  "area": { "lat": 51.16, "lng": 10.45, "radiusKm": 2 }
 }
 ```
 
@@ -383,13 +383,13 @@ Steps work with every type that fetches a `url` (`html`, `json`, `rss`,
   "daysAhead": 14,
   "steps": [
     {
-      "url": "https://example.org/widget/?dateFrom={today}&dateTo={until}",
+      "url": "https://stadtteilzentrum.example/widget/?dateFrom={today}&dateTo={until}",
       "collect": {
         "ids": { "selector": "[data-idents]", "attr": "data-idents", "split": "," }
       }
     }
   ],
-  "url": "https://example.org/widget/items?layout=list",
+  "url": "https://stadtteilzentrum.example/widget/items?layout=list",
   "forEach": { "var": "ids", "param": "object[]", "batch": 100 },
   "itemSelector": "article[data-ident]",
   "extract": { "title": "h2" },
@@ -460,7 +460,7 @@ makes one request per month, no steps needed:
 ```json
 {
   "type": "ical",
-  "url": "https://example.org/feed/my-calendar-ics/?yr={year}&month={month}",
+  "url": "https://kulturzentrum.example/feed/my-calendar-ics/?yr={year}&month={month}",
   "daysAhead": 90,
   "forEach": { "var": "months" }
 }
@@ -523,12 +523,12 @@ fills its parameters:
 
 ```json
 {
-  "label": "Veranstaltungen Stralsund",
+  "label": "Veranstaltungen Musterstadt",
   "preset": "infomax",
   "params": {
     "host": "tmvwhl.infomaxnet.de",
-    "permalink": "stadt-stralsund-de",
-    "widgetToken": "4YRcdHbzey0."
+    "permalink": "stadt-musterstadt-de",
+    "widgetToken": "ABCdef123gh."
   },
   "daysAhead": 30
 }
@@ -552,8 +552,8 @@ of Mecklenburg-Western Pomerania. The parameters are in the widget URL
 | Parameter | Required | Example |
 |---|---|---|
 | `host` | yes | `tmvwhl.infomaxnet.de` |
-| `permalink` | yes | `stadt-stralsund-de` |
-| `widgetToken` | yes | `4YRcdHbzey0.` |
+| `permalink` | yes | `stadt-musterstadt-de` |
+| `widgetToken` | yes | `ABCdef123gh.` |
 | `language` | no, default `de` | `de` |
 
 The preset reads the event IDs from the widget page for `daysAhead` (default
@@ -576,7 +576,7 @@ line ends in "Venue, Town", which becomes the location name, so a town filter
 is an `include` rule that matches only the end of it:
 
 ```json
-"include": [{ "field": "location", "regex": "(?i),\\s*Stralsund\\s*$" }]
+"include": [{ "field": "location", "regex": "(?i),\\s*Musterstadt\\s*$" }]
 ```
 
 Long-running exhibitions appear once per opening day; see

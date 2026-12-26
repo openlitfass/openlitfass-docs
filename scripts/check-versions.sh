@@ -1,5 +1,6 @@
 #!/bin/sh
-# Checks that site/ and every version folder site/v<X.Y>/ are complete.
+# Checks site/versions.json and that every version folder site/v<X.Y>/ is
+# complete.
 set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -9,11 +10,14 @@ fail() {
   echo "::error::$1" >&2
   failed=1
 }
+newer() {
+  [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -n 1)" = "$1" ]
+}
 
 check() {
   dir=$1
   name=${dir#"$root"/}
-  for file in VERSION index.html README.md header.md footer.md 404.md \
+  for file in index.html README.md header.md footer.md 404.md \
     assets/setup.js assets/docs.js assets/docs.css; do
     [ -f "$dir/$file" ] || fail "$name/$file is missing"
   done
@@ -23,22 +27,21 @@ check() {
   done
 }
 
-latest=$(cat "$site/VERSION")
-echo "$latest" | grep -qE '^[0-9]+\.[0-9]+$' || fail "site/VERSION is not a minor version: $latest"
-check "$site"
-if grep -q 'name="robots"' "$site/index.html"; then
-  fail "site/index.html keeps the newest version out of search engines"
+latest=$("$root/scripts/version.sh" latest)
+preparation=$("$root/scripts/version.sh" preparation)
+[ -n "$latest" ] || fail "site/versions.json names no latest version"
+[ -d "$site/v$latest" ] || fail "the folder of the latest version, site/v$latest, is missing"
+if [ -n "$preparation" ]; then
+  [ -d "$site/v$preparation" ] || fail "the folder of the version in preparation, site/v$preparation, is missing"
+  newer "$preparation" "$latest" || fail "the version in preparation, $preparation, is not newer than $latest"
 fi
 
 for dir in "$site"/v[0-9]*; do
   [ -d "$dir" ] || continue
   check "$dir"
   version=${dir##*/v}
-  [ "$(cat "$dir/VERSION" 2>/dev/null)" = "$version" ] || fail "site/v$version/VERSION does not say $version"
-  if [ "$version" = "$latest" ] || [ "$(printf '%s\n%s\n' "$version" "$latest" | sort -V | tail -n 1)" != "$latest" ]; then
-    fail "site/v$version is not older than $latest"
+  if newer "$version" "$latest" && [ "$version" != "$preparation" ]; then
+    fail "site/v$version is newer than the latest version but not in preparation"
   fi
-  grep -q '<meta name="robots" content="noindex">' "$dir/index.html" 2>/dev/null ||
-    fail "site/v$version/index.html has no noindex"
 done
 exit $failed

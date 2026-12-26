@@ -55,12 +55,15 @@ jobs:
 
       # Every local file that index.html loads must be in the assembled site,
       # e.g. the libraries from the renderer's assets/vendor/.
-      - name: Check the files index.html loads
+      - name: Check the files every index.html loads
         working-directory: ${{ runner.temp }}/site
         run: |
           missing=0
-          for file in $(grep -oE '(src|href)="[^"#?]+"' index.html | sed -E 's/^[a-z]+="(.*)"$/\1/' | grep -vE '^([a-z]+:|/)'); do
-            if [ ! -e "$file" ]; then echo "::error::index.html loads $file, which is missing"; missing=1; fi
+          for index in index.html v*/index.html; do
+            dir=$(dirname "$index")
+            for file in $(grep -oE '(src|href)="[^"#?]+"' "$index" | sed -E 's/^[a-z]+="(.*)"$/\1/' | grep -vE '^([a-z]+:|/)'); do
+              if [ ! -e "$dir/$file" ]; then echo "::error::$index loads $file, which is missing"; missing=1; fi
+            done
           done
           exit $missing
 
