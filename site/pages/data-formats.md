@@ -151,10 +151,10 @@ feeds](?page=calendar-feeds), with paths relative to the site root:
 
 ```json
 "feeds": {
-  "all": "kalender/alle.ics",
-  "categories": { "Natur & Umwelt": "kalender/kategorie/natur-umwelt.ics" },
-  "places": "kalender/ort/",
-  "events": "kalender/termin/"
+  "all": "feeds/all.ics",
+  "categories": { "Natur & Umwelt": "feeds/category/natur-umwelt.ics" },
+  "places": "feeds/place/",
+  "events": "feeds/event/"
 }
 ```
 

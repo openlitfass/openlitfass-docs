@@ -34,7 +34,7 @@ When an event is saved, the app asks the browser not to evict what the site
 stores; some browsers ask the visitor. A second list that earlier versions
 could keep under `<path>index.html` is merged into the first one.
 
-The settings section of the About page (`/#einstellungen`) lists every `openlitfass:*` entry with
+The settings section of the About page (`/settings/`) lists every `openlitfass:*` entry with
 its size and deletes single entries or everything, including the offline
 copy.
 

@@ -208,6 +208,6 @@ and give a future import a stable key against duplicates.
 ## Static place pages
 
 With [static pages](?page=seo) enabled, `build-site` also writes
-`orte/index.html` and `orte/<id>.html` (with a schema.org `Place` and the next
+the list of places into `places/index.html` and a page `places/<id>.html` (with a schema.org `Place` and the next
 30 upcoming events) and adds them to the sitemap. Hours with only weekdays and
 times also become the place's schema.org `openingHours`.

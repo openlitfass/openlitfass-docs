@@ -38,8 +38,8 @@ button and the choice of the period.
   begun keeps its end.
 
 The period is part of the address, so a view can be shared:
-`#tag/2026-11-22`, `#wochenende/…`, `#woche/<start>` for seven days and
-`#zeitraum/<start>/<days>` otherwise.
+`/events/#2026-11-22`, `/weekend/#…`, `/period/#<start>` for seven days and
+`/period/#<start>/<days>` otherwise ([Addresses](?page=languages#addresses)).
 
 ## Filters
 
@@ -261,7 +261,6 @@ available offline. Installable icons need `site/icon-192.png` and
 
 ## Without JavaScript
 
-With [static pages](?page=seo) enabled, the start page already contains today's
-events, and `termine/` (`events/`) lists the next seven days with links to
-month pages and a page per event. Visitors without JavaScript and search
+With [static pages](?page=seo) enabled, `/events/` already contains today's
+events, with links to the month pages and a page per event. Visitors without JavaScript and search
 engines see those.

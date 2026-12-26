@@ -52,7 +52,7 @@ and keeps its language; if both have one, the second is the translation.
 ## What is translated
 
 The interface is translated: labels, buttons, messages, dates, numbers and
-prices, the frame of the static pages and the words in the addresses.
+prices, and the frame of the static pages. The [addresses](#addresses) are not.
 
 The content is shown in its own language. Two parts can have texts in the other
 languages of the site, the default one included:
@@ -71,27 +71,36 @@ carries a `lang` attribute, so that screen readers pronounce it correctly.
 
 ## Addresses
 
-The default language has no prefix. Every further language lives in a
-directory named after it, and the words in the path follow the language:
+Every view of the app has a page of its own. The path words are English in
+every language. The default language has no prefix; every further one lives in
+a directory named after it, so that adding a language changes no existing
+address:
 
-| Page | `language: de` | further language `en` | `language: en` or unset | further language `de` |
-|---|---|---|---|---|
-| calendar | `/` | `/en/` | `/` | `/de/` |
-| events | `/termine/` | `/en/events/` | `/events/` | `/de/termine/` |
-| places | `/orte/` | `/en/places/` | `/places/` | `/de/orte/` |
-| embed | `/embed.html` | `/en/embed.html` | `/embed.html` | `/de/embed.html` |
+| View | Default language | Further language, such as `de` | After `#` |
+|---|---|---|---|
+| events, one day | `/events/` | `/de/events/` | the day: `#2026-12-26`, default today |
+| one event | `/events/` | `/de/events/` | its id: `#lesung-3f9a1b2c` |
+| weekend | `/weekend/` | `/de/weekend/` | its Saturday |
+| period | `/period/` | `/de/period/` | the first day, and the number of days unless it is 7: `#2026-12-26/3` |
+| places | `/places/` | `/de/places/` | the id of a place |
+| saved events | `/saved/` | `/de/saved/` | |
+| about | `/about/` | `/de/about/` | |
+| settings | `/settings/` | `/de/settings/` | |
+| embed | `/embed.html` | `/de/embed.html` | |
 
-A language without interface texts gets the English words. The hash addresses
-of the app (`#orte`, `#tag/2026-11-22`, `#<event-id>`) are not translated.
+`/` and `/de/` lead on to the events. With [static pages](?page=seo),
+`events/` and `places/` also hold a page per event, month and place.
 
 These addresses redirect:
 
-- the prefixed form of the default language (`/de/termine/…` on a German site)
-  to the address without prefix;
-- `termine/` and `orte/` on a site whose language uses other words, so that
-  links from before still work.
+- the default language with its code (`/de/events/…` on a German site) to the
+  address without it, on a site with several languages;
+- `termine/` and `orte/`, in every language, to `events/` and `places/`;
+- the addresses of the app of before 0.16.0 (`/#orte`, `/#tag/2026-11-22`,
+  `/#<event-id>`) to their view.
 
-`serve` answers with `301`. On static hosting such as GitHub Pages,
+`serve` answers with `301`, except for what follows the `#`, which only the
+browser knows. On static hosting such as GitHub Pages,
 `build-site` writes a small page for each old address that leads on and keeps
 the query and the hash. If a reverse proxy or CDN has rules for `termine/` or
 `embed.html`, adjust them to the new paths.

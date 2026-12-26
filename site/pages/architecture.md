@@ -22,10 +22,11 @@ Three Go programs work on an instance directory:
   merges the events, and writes the JSON files in `data/`.
 - **`build-site`** assembles the static site from the core front end
   (`web/`), the instance's `site/` and `data/`. It renders `index.html` with
-  the values from `instance.json`, inlines the logo, derives the favicon,
+  the values from `instance.json`, writes a page per view of the app
+  and language ([Addresses](?page=languages#addresses)), inlines the logo, derives the favicon,
   writes `data/site.json` and `manifest.webmanifest`, stamps the service
   worker with an ID over the app files, resolves places, writes the [calendar
-  feeds](?page=calendar-feeds) (`kalender/`), and optionally writes static
+  feeds](?page=calendar-feeds) (`feeds/`), and optionally writes static
   pages, the sitemap and [`embed.html`](?page=embed).
 - **`serve`** runs both on an interval and serves the result.
 

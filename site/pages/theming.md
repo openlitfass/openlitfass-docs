@@ -179,9 +179,13 @@ document.head.appendChild(s);
 
 Keep in mind:
 
-- The app switches views with the URL hash (`#orte`, `#<event-id>`). A
+- The app switches views without loading a page: it changes the path
+  (`/places/`) and the part after `#` (`#<event-id>`) with the History API. A
   statistics script counts the first page view; whether it also counts
-  these switches depends on the provider and its hash mode.
+  these switches depends on the provider and its mode for such apps.
+- `/` leads on to `/events/`. The script does not run on `/`, and the page
+  visitors come from there is the site itself, so link to `/events/` where you
+  want to know the website that sent them.
 - The service worker keeps neither `custom-script.js` nor scripts from
   other origins in its offline cache; offline, they are simply not loaded.
 - The site's Content Security Policy

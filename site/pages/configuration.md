@@ -83,7 +83,7 @@ extra keys do not belong in these files: keep notes in a separate file.
 | `privacyUrl` | – | privacy policy; absolute URL or a page in `site/` |
 | `submitUrl` | – | where people report a missing event (*Report event*): a form or a `mailto:` link |
 | `issuesUrl` | – | the instance's own issue tracker for wrong events, missing sources or places |
-| `staticPages` | `false` | static event and place pages, pre-rendered start page ([SEO](?page=seo)); `OL_STATIC_PAGES` overrides it |
+| `staticPages` | `false` | pages per event, month and place, pre-rendered lists ([SEO](?page=seo)); `OL_STATIC_PAGES` overrides it |
 | `sitemap` | `false` | `sitemap.xml` and `robots.txt`; needs `baseUrl` ([SEO](?page=seo)); `OL_SITEMAP_GENERATOR` overrides it |
 | `embed` | `false` | `embed.html`, an event list for iframes on other websites ([Embedding](?page=embed)); `OL_EMBED` overrides it |
 | `fetchIntervalMinutes` | `360` | `serve`: minutes between fetch runs; `0` = only serve; `OL_FETCH_INTERVAL` overrides it |
@@ -181,7 +181,7 @@ variables have a matching command-line flag.
 | `OL_LANGUAGES` | `-languages` | `instance.json` `languages` (none) | further interface languages, comma-separated |
 | `OL_CONTENT_LANGUAGE` | `-content-language` | `instance.json` `contentLanguage` (`language`) | [language of the content](?page=languages#language-of-the-content) whose source names none |
 | `OL_PUBLIC_DIR` | `-public` | `<instance>/.openlitfass-serve` | `serve`: build directory |
-| `OL_STATIC_PAGES` | `-static-pages` | `instance.json` `staticPages` (`false`) | static event and place pages, pre-rendered start page ([SEO](?page=seo)) |
+| `OL_STATIC_PAGES` | `-static-pages` | `instance.json` `staticPages` (`false`) | pages per event, month and place, pre-rendered lists ([SEO](?page=seo)) |
 | `OL_SITEMAP_GENERATOR` | `-sitemap` | `instance.json` `sitemap` (`false`) | `sitemap.xml` and `robots.txt`; needs `baseUrl` ([SEO](?page=seo)) |
 | `OL_EMBED` | `-embed` | `instance.json` `embed` (`false`) | `embed.html`, an event list for iframes on other websites ([Embedding](?page=embed)) |
 | `OL_HTTP_CACHE` | – | `instance.json` `httpCache` (`true`) | `fetch`, `serve`: HTTP cache on or off ([HTTP cache](?page=sources#http-cache)) |
