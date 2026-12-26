@@ -25,6 +25,7 @@
 - [Configuration reference](?page=configuration)
 - [Config UI](?page=config-ui)
 - [Config UI ↗](https://config.openlitfass.org)
+- [Languages](?page=languages)
 - [Theming](?page=theming)
 - [Static pages and SEO](?page=seo)
 - [Embedding the calendar](?page=embed)
@@ -34,6 +35,7 @@
 - [Publishing on GitHub Pages](?page=github-pages)
 - [Monitoring](?page=monitoring)
 - [Updating](?page=updating)
+- [Upgrading to 0.16.0](?page=upgrading-0-16)
 - [Troubleshooting](?page=troubleshooting)
 - [FAQ](?page=faq)
 

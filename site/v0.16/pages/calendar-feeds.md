@@ -13,7 +13,7 @@ has events (`data/events.json`).
 | `kalender/alle.ics` | all upcoming events |
 | `kalender/kategorie/<slug>.ics` | the events of one category from [`categories.json`](?page=categories); a group includes its members, as in the category filter |
 | `kalender/ort/<place-id>.ics` | the events at one place from [`places.json`](?page=places) |
-| `kalender/termin/<event-id>.ics` | a single event, behind the "In Kalender" button |
+| `kalender/termin/<event-id>.ics` | a single event, behind the *Add to calendar* button |
 
 The slug of a category is its name in lower case, with umlauts written out
 and every other character between words replaced by `-`: "Natur & Umwelt"
@@ -31,14 +31,14 @@ request. openLitfass sites are static, so there are only these fixed files.
 
 ## Subscribing
 
-- **Filter panel:** "Kalender → Termine abonnieren" offers "Alle Termine",
-  and the chosen category first if exactly one category is selected.
-- **Place page:** "Abonnieren" offers the place's feed.
+- **About page:** *Subscribe to events* offers all events, and the chosen
+  category first if exactly one category is selected.
+- **Place page:** *Subscribe* offers the place's feed.
 - **[Embedded calendar](?page=embed):** the footer links to the feed that
   matches the embed's filter, as a `webcal://` link.
 
-Each feed has two buttons. "In Kalender-App öffnen" opens a `webcal://` link,
-which the system hands to the default calendar app. "Link kopieren" copies
+Each feed has two buttons. *Open in calendar app* opens a `webcal://` link,
+which the system hands to the default calendar app. *Copy link* copies
 the `https://` address; Google Calendar needs it under "Other calendars → From
 URL".
 
@@ -47,6 +47,9 @@ Feeds ask calendar apps to reload every six hours
 interval instead.
 
 ## What is in a feed
+
+Feeds exist once, with their texts in the [language](?page=languages) of the
+instance.
 
 - **Range:** the events in `data/events.json` from today on, up to the
   sources' `daysAhead`. Past events are not in the data, so they also
@@ -59,11 +62,11 @@ interval instead.
   smallest of its id and its aliases, so it stays the same when another
   source wins the merge.
 - **Cancelled events** stay in the feed with `STATUS:CANCELLED` and
-  "Abgesagt: " in front of the title, so subscribers see the cancellation.
-  A [postponed event](?page=sources#postponed-events) gets "Verschoben: "
-  instead.
+  "Cancelled: " (German: "Abgesagt: ") in front of the title, so subscribers
+  see the cancellation. A [postponed event](?page=sources#postponed-events)
+  gets "Postponed: " ("Verschoben: ") instead.
 - **Sold-out events** have no iCalendar status; their description starts
-  with "Ausverkauft." ([Sold-out events](?page=sources#sold-out-events)).
+  with "Sold out." ("Ausverkauft.", [Sold-out events](?page=sources#sold-out-events)).
 - **Time zone:** times use the instance's `timezone` (`TZID`). The feed
   contains a matching `VTIMEZONE`, built from the actual changes between
   standard and summer time. All-day events are dates without a time; a timed

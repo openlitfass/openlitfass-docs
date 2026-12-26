@@ -55,8 +55,9 @@ or stored.
 
 ## Can the interface be in another language?
 
-Not yet. The interface texts are German. `language` in `instance.json` only
-sets the `lang` attribute of the page.
+British English and German ship with the core. `language` in `instance.json`
+sets the language of the content and the default interface, and `languages`
+offers further ones ([Languages](?page=languages)).
 
 ## Can I use openLitfass for something other than a neighbourhood?
 

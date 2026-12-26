@@ -4,6 +4,16 @@ Start with three places: the **log** of the run (`docker logs`, or the
 *Actions* tab), the **`status`** in the affected source file, and the
 generated **`data/events.json`**.
 
+## `schemaVersion` in the log
+
+- **An error `instance in an outdated format, migrated in memory`:** the
+  instance is older than the core. It still runs, migrated in memory on every
+  run; [migrate its files](?page=upgrading-0-16#2-migrate-the-instance) to end
+  the error.
+- **Exit code 2 and a message that names `schemaVersion`:** the instance was
+  migrated for a newer release than the image (update the image), or the value
+  is not a version such as `0.16.0`.
+
 ## A source delivers no events
 
 Look at its `status`:
@@ -94,7 +104,8 @@ owner of the directory ([File permissions](?page=setup#file-permissions)).
 
 ## /healthz returns 503
 
-The first build is not online yet, or `serve` is shutting down. Right after start, `serve` builds from
+The first build is not online yet, or `serve` is shutting down. The ports are
+open from the start (`/livez` answers `200`); `serve` then builds from
 the existing data, usually within seconds; on slow storage (for example a
 bind-mounted Windows folder) this first build can take several minutes. If it
 stays at 503, the log shows why the build fails (for example an invalid

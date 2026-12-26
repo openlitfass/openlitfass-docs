@@ -77,7 +77,7 @@ A complete iCalendar source needs only a few lines:
 | `preset`, `params` | – | take the configuration from a shipped [preset](?page=source-types#presets) |
 | `timeoutSeconds` | `20` | time limit of the source, at most 180 |
 | `name` | file name | stable identifier of the source |
-| `label` | `name` | display name, shown as "Quelle: …" and on the About page |
+| `label` | `name` | display name, shown as "Source: …" and on the About page |
 | `homepage` | – | the organiser's website, linked in the list of sources |
 | `priority` | `0` | which version wins when sources overlap ([Merging](#the-same-event-from-several-sources)) |
 | `disabled` | `false` | `true` skips the source without deleting the file |
@@ -99,6 +99,7 @@ A complete iCalendar source needs only a few lines:
 | `ignoreRobots` | `false` | skip the robots.txt check, only with the publisher's permission ([User-Agent and robots.txt](#user-agent-and-robotstxt)) |
 | `ignoreTdm` | `false` | skip the TDM reservation check, only with the publisher's permission ([Other opt-out signals](#other-opt-out-signals)) |
 | `ignoreNoindex` | `false` | skip the noindex/noarchive check, only with the publisher's permission ([Other opt-out signals](#other-opt-out-signals)) |
+| `hours` | – | opening hours of the source's venue for [events over several days](#events-over-several-days) (`ical`, `rss`, `json`, `html`), OpenStreetMap syntax |
 | `permission` | – | free-text note on why the source may be used (licence, or who allowed what and when); not read by openLitfass ([Recording permission](#recording-permission)) |
 | `authEnv` | – | name of the environment variable (`OL_AUTH_…`) with the credentials the publisher granted, https URLs only; never the credentials themselves ([Sources with credentials](#sources-with-credentials)) |
 | `status` | written by the pipeline | [Health status](#health-status); do not edit |
@@ -208,7 +209,7 @@ openLitfass merges them into **one** event.
   the fallback, place reference. An attribute (ticket, registration,
   family-friendly, cancelled, postponed, sold out) applies if any source
   reports it.
-- The details show all contributing sources ("Quellen: A, B").
+- The details show all contributing sources ("Sources: A, B").
 - Events of one and the same source are never merged with each other.
 
 By default, matching is exact: rephrased titles ("Kiezchor: Weihnachtskonzert"
@@ -253,6 +254,37 @@ event's page. If the winning source later stops listing the event while
 another source still does, the event takes the remaining event's id, and the
 former id stays as an alias. No id published for an upcoming event stops
 working. Aliases go when their event is past.
+
+## Events over several days
+
+An exhibition or a festival is one event per day in openLitfass, not one event
+with an end date. That applies to iCalendar events that span days, and to
+`rss`, `json` and `html` sources whose mapping gives a
+[date range](?page=field-mapping#date-ranges).
+
+- **Window:** from today to `daysAhead`, without it 180 days from the first
+  day shown; at most 500 days per range. Every day counts against the
+  [event limit](#limits-per-source) of the source.
+- **Stable ID:** `<id>|YYYY-MM-DD`. A source without `sourceId` gets the ID
+  from the first day, title and venue, so changed opening hours keep it.
+- **Opening days:** only days on which the venue is open, with that day's first
+  opening and last closing as start and end time. The hours come from the first
+  of: the event's own (`mapping.hours`), the [place](?page=places#opening-hours)
+  it belongs to, the source's `hours`. Closed days get no event.
+- **Without hours** every day is an all-day event; the first day keeps a start
+  time the source gave.
+- A range on which the hours have no opening day at all (a weekend show at a
+  venue listed as Monday to Friday) ignores the hours, so that nothing
+  disappears silently.
+
+`hours` uses the same [syntax](?page=places#opening-hours) as places. An
+invalid value fails the source, and so does `PH` without `publicHolidays` in
+`places.json`; the source keeps its previous events. Invalid hours of a single
+event are passed over in favour of the place's or the source's.
+
+```json
+"hours": "Tu-Su 11:00-18:00"
+```
 
 ## Cancelled events
 

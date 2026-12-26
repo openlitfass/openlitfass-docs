@@ -65,11 +65,11 @@ left empty. Unknown zone names, such as Windows names, fall back to the
 instance's time zone.
 
 **Events over several days** (an exhibition from 2 October to 31 December, a
-weekend festival) appear once per day while they run, within the fetch
-window. The first day keeps the start time, the following days are
-all-day. Each day gets its own ID (`UID` plus the date). Timed events
-shorter than 24 hours, such as a party from 22:00 to 03:00, stay one event
-on their start day.
+weekend festival) appear once per day while they run, on the opening days of
+the venue if its hours are known, else all-day after the first day
+([Events over several days](?page=sources#events-over-several-days)). Timed
+events shorter than 24 hours, such as a party from 22:00 to 03:00, stay one
+event on their start day.
 
 **Times marked as UTC by mistake:** some exporters write local times with a
 `Z` after subtracting a fixed offset, regardless of daylight saving time

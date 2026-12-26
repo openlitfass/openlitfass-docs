@@ -46,7 +46,8 @@ openlitfass/
     js/lib/               logic without DOM access, unit tested
     js/ui/                controls
     js/views/             the views
-    js/strings.de.js      the texts, read through t() from js/i18n.js
+    js/i18n.js            t(): the texts of the page language
+    locales/              one catalogue of texts per language (en.json, de.json)
   e2e/                    browser tests (Playwright) and type check, the only place with npm
   types/                  shapes of the data the front end reads, for the type check
   example-instance/       template instance, also used by the CI smoke test
@@ -223,12 +224,17 @@ against the dev server.
 
 ```sh
 scripts/check.sh e2e
+E2E_LANGUAGES=en scripts/check.sh e2e
 E2E_ARGS="--project=firefox list.spec.js" scripts/check.sh e2e
 ```
 
 After a failure, `e2e/test-results/` holds the context of each failed test.
 The workflow `e2e.yml` also keeps an HTML report and the traces of retried
 tests.
+
+The suite runs once per interface language (`E2E_LANGUAGES`, default `de en`),
+with the other language below its prefix. Specs take texts from the catalogue
+(`t()` in `e2e/fixtures.js`) and never hard-code them.
 
 The specs locate elements by role, accessible name and visible text, and
 never depend on internals of the scripts. A known bug is marked with
@@ -427,8 +433,9 @@ digest for both platforms. How to check an image:
    `enhancement`, `documentation`, `breaking`); the label decides the section
    in the release notes.
 
-Documentation, comments, commits and issues are written in British English;
-the interface texts stay German.
+Documentation, comments, commits and issues are written in British English. So
+are the interface texts of the base language (`en`), translated into German; a
+new text needs both catalogues, and tests fail on missing or unused keys.
 
 ## The project website
 

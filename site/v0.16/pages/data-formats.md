@@ -105,7 +105,7 @@ two never diverge.
 ```
 
 The public part of the source files (disabled sources left out) plus an entry
-`inbox` for hand-entered events, for the "Quelle: …" line and the list of
+`inbox` for hand-entered events, for the source line of an event and the list of
 sources on the About page. `label` defaults to `name`; `homepage` and
 `lastSuccess` may be missing. Feed URLs and errors are not included.
 
@@ -114,13 +114,13 @@ sources on the About page. `label` defaults to `name`; `homepage` and
 The checked content of the instance's `places.json`, with `types` and
 `places` as described in [Places](?page=places#placesjson). Written by
 `build-site`, only if the instance has places. It adds `hoursRules` (the parsed
-`hours`) and `hoursView` (the weekly table) to each place, and `holidayDates`
+`hours`) and `hoursView` (the weekly table) to each place, plus `hoursViews` for every further [language](?page=languages), and `holidayDates`
 (public holidays of this and next year) next to `publicHolidays`.
 
 ## site.json
 
 The content of `instance.json`, with the defaults for `title`, `language` and
-`shortName` filled in and `version` added if `showVersion` is on. Written by
+`shortName` filled in (`language` and `languages` as resolved from the settings) and `version` added if `showVersion` is on. Written by
 `build-site`, for the front end.
 If the instance has events, `feeds` lists the [calendar
 feeds](?page=calendar-feeds), with paths relative to the site root:

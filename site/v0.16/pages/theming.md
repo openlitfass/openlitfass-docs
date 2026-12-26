@@ -13,15 +13,16 @@ site/
   icon-512.png         optional: PWA icon
   impressum.html       legal notice (if imprintUrl points here)
   datenschutz.html     privacy policy (if privacyUrl points here)
+  404.html             optional: your own page for unknown addresses
   custom-script.js     optional: your own script on every page
   …                    any other files: fonts, images, robots.txt
 ```
 
 ## Colours
 
-`web/css/tokens.css` in the core defines the colours as CSS custom
-properties ("tokens"). The other style sheets use only these names, so
-an instance changes its colours by overriding them in `site/css/theme.css`:
+`web/css/tokens.css` in the core defines all colours, sizes and layers as CSS
+custom properties ("tokens"). The other style sheets use only these names, so
+an instance changes its look by overriding them in `site/css/theme.css`:
 
 ```css
 :root {
@@ -35,19 +36,73 @@ an instance changes its colours by overriding them in `site/css/theme.css`:
 }
 ```
 
+The config UI's [theme page](https://config.openlitfass.org/?page=theme)
+writes this file with a preview for light and dark mode and a contrast check.
+It writes its colours into a marked block at the end and keeps the rest.
+
 | Token | Used for |
 |---|---|
 | `--color-primary-50` … `-900` | header, buttons, active elements; the dark mode is built from the dark shades |
 | `--color-neutral-0` … `-900` | page and card backgrounds, text |
-| `--color-accent-500` | price, active filters, highlights, the logo accent |
-| `--color-erfolg-*`, `--color-warnung-*`, `--color-fehler-*`, `--color-info-*` | success ("Läuft"), warning, error ("Abgesagt"), information; each with `-100`, `-500` and `-text-on-500` |
+| `--color-accent-500` | fills, such as chosen filters and the logo accent |
+| `--color-success-*`, `--color-warning-*`, `--color-danger-*`, `--color-info-*` | running events (success), cancelled and sold out (danger), warning, information; each with `-100`, `-500` and `-text-on-500` |
 | `--bg-page`, `--bg-surface`, `--text-primary`, `--text-secondary`, `--border-color`, `--accent-primary`, `--accent-primary-text`, `--focus-ring`, `--focus-ring-text` | the light and dark theme, derived from the scales above |
 
 Overriding the scales is usually enough; most theme tokens follow, a few are
-fixed values in `tokens.css`. Check the
-contrast of text colours against their backgrounds (WCAG AA: 4.5:1). The
-theme of [weissens.ee](https://github.com/weissensee/weissens.ee/blob/main/site/css/theme.css)
-is a complete example.
+fixed values in `tokens.css`. Up to 0.15 the state tokens were called
+`erfolg`, `warnung` and `fehler`; the old names no longer work
+([Upgrading to 0.16.0](?page=upgrading-0-16#3-own-pages-and-theme)).
+
+### Colour roles
+
+The style sheets use these roles, which by default follow the tokens above. A
+theme can override them, too:
+
+| Token | Used for |
+|---|---|
+| `--color-bg`, `--color-surface`, `--color-border` | page, cards, lines |
+| `--color-text`, `--color-text-muted` | text |
+| `--color-primary`, `--color-primary-mid`, `--color-primary-light`, `--color-primary-text` | header and brand; `-primary-text` is the brand colour on a surface |
+| `--color-on-primary`, `--color-on-accent` | text on the header and on accent fills |
+| `--color-accent`, `--color-accent-text` | accent fills; accent as text and icons (mixed from the accent, darker in light and lighter in dark mode) |
+| `--color-surface-ended`, `--color-text-ended`, `--color-disabled` | ended events and disabled controls, in solid colours rather than opacity |
+| `--color-danger-surface`, `--color-on-danger-surface` | cancellation notice |
+| `--color-hover`, `--color-backdrop`, `--color-shadow`, `--color-shadow-strong` | hover, backdrop of sheets and dialogs, shadows |
+| `--color-search-bg`, `--color-search-text`, `--color-search-hover` | search field and its suggestions |
+| `--color-map-pin-outline` | outline of the map pin |
+
+Choose an accent that differs clearly from the state colours, above all from
+danger: a label in the accent must not read as "cancelled".
+
+### Sizes and layers
+
+| Tokens | Meaning |
+|---|---|
+| `--text-xs`, `-sm`, `-base`, `-lg`, `-xl`, `--leading-tight`, `-normal` | type sizes and line heights |
+| `--space-1` … `--space-7` | spacing: 4, 8, 12, 16, 24, 32, 48 px |
+| `--radius-s`, `-m`, `-pill` | corners |
+| `--container`, `--container-narrow`, `--sidebar` | widths of the page, of text pages and of the filter sidebar |
+| `--z-sticky`, `-header`, `-sheet`, `-dialog`, `-toast`, `-skip-link` | layer order |
+| `--control-min` | minimum size of controls (44 px, 36 px with a mouse) |
+
+### Contrast and forced colours
+
+The default theme meets WCAG 2.2 AA (4.5:1 for text, 3:1 for components) in
+both modes. Check your own colours with the theme page or a contrast checker.
+In the forced colour modes of the operating system (for example Windows
+contrast themes), focus, the active navigation item, chosen chips, suggestions
+and the saved star use the system's selection colour, so they stay visible.
+
+### Hand-written pages
+
+A page of your own that should look like the calendar links the core's style
+sheets in this order, the theme between them:
+
+```html
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+```
 
 ### Dark mode
 
@@ -157,11 +212,11 @@ The privacy policy should mention:
 
 - the host of the site and its server logs;
 - the map tiles from `tile.openstreetmap.org`, which are loaded after a click
-  on "Karte anzeigen", or at once if the visitor has chosen so in the
+  on *Show map*, or at once if the visitor has chosen so in the
   settings, and receive the visitor's IP address;
 - event images, if a source has them enabled, loaded from the organiser's
   server, which receives the visitor's IP address;
-- that saved events and the light/dark choice are stored only in the
+- that saved events, the light/dark choice and a chosen language are stored only in the
   browser;
 - whatever `site/custom-script.js` loads, if you use it.
 
@@ -169,9 +224,11 @@ openLitfass itself sets no cookies and uses no tracking.
 
 ## Texts
 
-The interface texts (filter labels, buttons, empty states) are German and
-come from the core (`web/js/strings.de.js`, `web/index.html` and
-`web/templates/`). Instances cannot
-change them yet; translations and instance-specific texts are not supported.
-The instance controls `name`, `title`, `description` and `about` in
+The interface texts come from the core's catalogues, `web/locales/en.json` and
+`web/locales/de.json`, in the [languages](?page=languages) of the site.
+Instances cannot change single texts yet. The instance controls `name`,
+`title`, `description` and `about` in
 [instance.json](?page=configuration#instancejson).
+
+A copy of the whole `web/` directory has to follow the core: it needs both
+catalogues and the current templates.

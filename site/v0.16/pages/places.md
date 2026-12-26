@@ -1,9 +1,9 @@
 # Places
 
-An optional `places.json` in the instance adds a tab **"Orte"** (places) next
-to "Termine" (events): sights, parks, venues, meeting points, markets, the
+An optional `places.json` in the instance adds **Places** (German: *Orte*) to
+the navigation: sights, parks, venues, meeting points, markets, the
 things in a neighbourhood that have no date. Each place lists the upcoming
-events held there. Without `places.json`, the tab is hidden. The
+events held there. Without `places.json`, the entry is hidden. The
 [config UI](https://config.openlitfass.org/?page=places) edits `places.json`
 with a form.
 
@@ -59,10 +59,10 @@ with a form.
 
 ## The place page
 
-The *Orte* view lists the places by type, with type chips as a filter. Each
-place page shows the description, the address with a map link
+The places page lists the places by type, with search, type chips and an
+overview map ([Places](?page=usage#places)). Each place page shows the description, the address with a map link
 (OpenStreetMap, at `lat`/`lon` if given), the map snippet, opening hours,
-season, website, a share button, "Abonnieren" for the place's
+season, website, a share button, *Subscribe* for the place's
 [calendar feed](?page=calendar-feeds) and the **upcoming events held there**.
 
 ## Opening hours
@@ -109,11 +109,15 @@ an error.
 
 **Display:** the place page shows the hours as a week per season, with the
 current season marked, and lines for exceptions such as `Dec 24-26 off`. The
-app also shows whether the place is open now ("Jetzt geöffnet · bis 18:00
-Uhr", "Geschlossen · öffnet morgen um 10:00 Uhr"), computed in the browser
-in the instance's `timezone`. The static place page shows the week without
+app also shows whether the place is open now ("Open now · until 18:00",
+"Closed · opens tomorrow at 10:00"), computed in the browser in the
+instance's `timezone`; the cards of the places page show the hours of today. The static place page shows the week without
 the live status. `openingHours` and `season` are still shown as before, for
 example for notes such as "Kasse eine Stunde vor Vorstellungsbeginn".
+
+The hours also decide on which days, and at which times, an [event over
+several days](?page=sources#events-over-several-days) at this place takes
+place.
 
 ## Sources of place details
 
@@ -149,10 +153,10 @@ not lie in the future; one day of tolerance (in the instance's `timezone`)
 allows builds just after midnight or on runners in another time zone.
 
 **Display:** the place page in the app and the static place page show a small
-line under the detail, for example "Quelle: OpenStreetMap, geprüft am
-22.11.2026", with the name linked to `url`. An `unconfirmed` detail is marked
-"Unbestätigt" in front of it. Sources for the description and the website are
-shown below the buttons ("Website – Quelle: …"). Prefer `unconfirmed` over
+line under the detail, for example "Source: OpenStreetMap, checked on" and
+the date, with the name linked to `url`. An `unconfirmed` detail is marked
+"Unconfirmed" in front of it. Sources for the description and the website are
+shown below the buttons ("Website – Source: …"). Prefer `unconfirmed` over
 writing "not confirmed" into the text itself.
 
 ## Which place an event belongs to

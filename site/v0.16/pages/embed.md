@@ -46,21 +46,27 @@ The message carries only the page height in pixels, nothing else.
 |---|---|---|
 | `kategorie` | `kategorie=Musik` | only events of this main category; may be repeated (`kategorie=Musik&kategorie=Kino`); a [category group](?page=categories) includes its members. Not case-sensitive |
 | `ort` | `ort=beispiel-buehne` | only events at this [place](?page=places) (its `id`), or whose venue name contains the text |
-| `tage` | `tage=14` | only the next n days (at most the 60 days the page contains) |
+| `beginn` | `beginn=2027-06-11` | first day; default today |
+| `tage` | `tage=14` | only the next n days, counted from `beginn` |
 | `anzahl` | `anzahl=10` | at most n events |
 | `design` | `design=dunkel` | `hell`, `dunkel` or `auto` (default: the visitor's system setting) |
 | `akzent` | `akzent=%23B4532A` | accent colour of the category labels, `#rgb` or `#rrggbb`; write `#` as `%23`, or leave it out |
 
-The parameter names are German, like the rest of the calendar's addresses
-(`#orte`, `#tag/…`). Unknown parameters and invalid values are ignored.
-Without JavaScript the list shows all events of the page, unfiltered.
+The parameter names are German and are not translated. Unknown parameters and
+invalid values are ignored. A span that has begun keeps its end, and days that
+are over are not shown, so `beginn=2027-06-11&tage=3` embeds a festival
+weekend. Without JavaScript the list shows all events of the page, unfiltered.
 
 ## What the page contains
 
-- The events of the next **60 days** (at most 500), grouped by day, with
-  the same cards as the calendar. Days that have passed since the last
-  build are hidden. "Today", also for `tage`, is the date in the instance's
+- The events of the next **60 days** (at most 500, ending with a whole day),
+  grouped by day, with the same cards as the calendar. Days that have passed
+  since the last build are hidden. "Today" is the date in the instance's
   [time zone](?page=configuration), not on the visitor's device.
+- Later days are in `embed-later.html`, which is loaded only when a span
+  reaches beyond the page.
+- On a site with [several languages](?page=languages), every version has its
+  own `embed.html`, for example `/en/embed.html`.
 - The instance's own colours: `embed.html` loads `css/theme.css` like the
   calendar ([Theming](?page=theming)).
 - Links open the event in the full calendar in a new tab; a footer links

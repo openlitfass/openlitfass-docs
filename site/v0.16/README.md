@@ -7,7 +7,7 @@ feeds, calendars and websites you choose, adds events entered by hand, and
 publishes everything as a **static website**: no database, no API server and
 no tracking.
 
-![The weissens.ee instance of openLitfass showing a weekend in Berlin-Weißensee](assets/img/weissensee-weekend.png)
+![The example instance of openLitfass showing a weekend](assets/img/example-weekend.png)
 
 ## Features
 
@@ -21,11 +21,12 @@ no tracking.
   source.
 - **Fault tolerance:** a broken source never breaks the whole run. Its error
   and the time of its last success are written back to its own file.
-- **Front end** without a framework: day, weekend and week views, filters by
-  category and attribute, full-text search, saved events, `.ics` download,
+- **Front end** without a framework: day, weekend and free periods, filters by
+  category and attribute, full-text search with commands, saved events, `.ics` download,
   subscribable calendar feeds (`webcal://`) for all events, each category and
   each place, sharing, maps from OpenStreetMap on demand, light and dark mode, and an
-  installable PWA that works offline.
+  installable PWA that works offline, in British English and German
+  ([Languages](?page=languages)).
 - **Places:** an optional directory of venues, parks and sights, linked to
   their upcoming events.
 - **Static pages and sitemap** for search engines and link previews
@@ -35,8 +36,8 @@ no tracking.
   Prometheus metrics.
 - **Config UI** at [config.openlitfass.org](https://config.openlitfass.org):
   forms that build `instance.json`, `categories.json`, `places.json`, inbox
-  events and source files in the browser, so you do not have to write the
-  JSON by hand.
+  events, source files, theme colours and Compose files in the browser, so you
+  do not have to write them by hand.
 
 ## How it fits together
 

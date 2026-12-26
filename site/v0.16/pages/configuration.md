@@ -6,7 +6,10 @@ container, by environment variables. This page lists every setting.
 The [config UI](https://config.openlitfass.org) builds the JSON files with
 forms in the browser and can import an existing file to change it. It can
 also load a whole instance, from its folder, a ZIP or a public git repository
-(GitHub, Codeberg, GitLab, Forgejo or Gitea), and give it back as a ZIP.
+(GitHub, Codeberg, GitLab, Forgejo or Gitea), and give it back as a ZIP, with
+the [migrations](?page=upgrading-0-16#2-migrate-the-instance) a new release
+needs. It also writes [theme](?page=theming) colours and
+[Compose files](?page=setup#docker-compose).
 
 | File | Purpose | Page |
 |---|---|---|
@@ -44,12 +47,14 @@ extra keys do not belong in these files: keep notes in a separate file.
 
 ```json
 {
+  "schemaVersion": "0.16.0",
   "name": "Musterstadt-Termine",
   "title": "Musterstadt-Termine – Veranstaltungen in Musterstadt",
   "description": "Der Event-Kalender für Musterstadt.",
   "baseUrl": "https://termine.musterstadt.example",
   "timezone": "Europe/Berlin",
   "language": "de",
+  "languages": ["en"],
   "themeColor": "#17383D",
   "shortName": "Termine",
   "about": "Paragraph 1 …\n\nParagraph 2 …",
@@ -62,18 +67,20 @@ extra keys do not belong in these files: keep notes in a separate file.
 
 | Field | Default | Meaning |
 |---|---|---|
+| `schemaVersion` | counts as `0.15.0` | version of openLitfass whose format the whole instance follows, theme included; an older one is migrated in memory and logged as an error on every run, a newer one than the core understands or an invalid one is refused (exit code 2, [Upgrading](?page=upgrading-0-16#2-migrate-the-instance)) |
 | `name` | required | short name; the wordmark in the header |
 | `title` | `name` | the page `<title>` |
 | `description` | – | `<meta name="description">` and link previews |
 | `baseUrl` | – | public address of the site; needed for the sitemap and canonical URLs, and the fallback link (`baseUrl/#<id>`) for events without their own URL |
 | `timezone` | `Europe/Berlin` | IANA time zone of all event times and of "today"; an unknown zone stops `fetch`, `build-site` and `serve` at start |
-| `language` | `de` | `<html lang>` |
+| `language` | `en` | language of the content and default interface language, a tag such as `de` or `de-AT` ([Languages](?page=languages)); `OL_LANGUAGE` overrides it |
+| `languages` | `[]` | further interface languages, `en` or `de`; `OL_LANGUAGES` overrides it |
 | `themeColor` | – | browser theme colour and PWA colours; also the background of the generated favicon |
 | `shortName` | `name` | name below the app icon when installed (about 12 characters) |
 | `about` | – | text of the About page; plain text, blank lines separate paragraphs |
 | `imprintUrl` | – | legal notice (*Impressum*); absolute URL or a page in `site/` |
 | `privacyUrl` | – | privacy policy; absolute URL or a page in `site/` |
-| `submitUrl` | – | where people report a missing event ("Termin melden"): a form or a `mailto:` link |
+| `submitUrl` | – | where people report a missing event (*Report event*): a form or a `mailto:` link |
 | `issuesUrl` | – | the instance's own issue tracker for wrong events, missing sources or places |
 | `staticPages` | `false` | static event and place pages, pre-rendered start page ([SEO](?page=seo)); `OL_STATIC_PAGES` overrides it |
 | `sitemap` | `false` | `sitemap.xml` and `robots.txt`; needs `baseUrl` ([SEO](?page=seo)); `OL_SITEMAP_GENERATOR` overrides it |
@@ -97,10 +104,9 @@ extra keys do not belong in these files: keep notes in a separate file.
 | `showVersion` | `false` | show the running openLitfass version in the footer ([Version in the footer](?page=updating#version-in-the-footer)) |
 | `fuzzyMerge` | `false` | also merge events from different sources whose titles are worded differently ([Differently worded titles](?page=sources#differently-worded-titles)) |
 
-The About page always links the openLitfass issue tracker for problems with
-the software. `issuesUrl` adds the instance's tracker for problems with its
-content. If it is a GitHub URL ending in `/issues`, the page links straight to
-the issue forms `bug.yml` and `feature.yml`, so add them to the instance's
+`issuesUrl` adds links to the instance's tracker to the About page, for
+mistakes and ideas about its content. If it is a GitHub URL ending in `/issues`, they lead straight to the issue
+forms `bug.yml` and `feature.yml`, so add them to the instance's
 `.github/ISSUE_TEMPLATE/` (copy them from the core and adapt the wording).
 
 ## Source files
@@ -143,6 +149,7 @@ type-specific ones in [Source types](?page=source-types).
 | `ignoreRobots` | all | skip the [robots.txt check](?page=sources#user-agent-and-robotstxt); only with the publisher's permission |
 | `ignoreTdm` | all | skip the [TDM reservation check](?page=sources#other-opt-out-signals); only with the publisher's permission |
 | `ignoreNoindex` | all | skip the [noindex/noarchive check](?page=sources#other-opt-out-signals); only with the publisher's permission |
+| `hours` | `ical`, `rss`, `json`, `html` | opening hours of the source's venue for [events over several days](?page=sources#events-over-several-days), OpenStreetMap syntax |
 | `permission` | all | note on why the source may be used; [not read by openLitfass](?page=sources#recording-permission) |
 | `authEnv` | all | name of the environment variable (`OL_AUTH_…`) holding the credentials the publisher granted, `https` URLs only; never the credentials themselves ([details](?page=sources#sources-with-credentials)) |
 | `itemSelector` | `html` | CSS selector of one event |
@@ -167,6 +174,8 @@ variables have a matching command-line flag.
 | `OL_LISTEN_ADDR` | `-addr` | `:8080` | `serve`: listen address |
 | `OL_METRICS_ADDR` | `-metrics-addr` | empty | `serve`: address for `/metrics` and the detailed `/healthz`, for example `:9090`; do not make it public. Empty: neither is served ([Monitoring](?page=monitoring)) |
 | `OL_HEALTH_ADDR` | `-health-addr` | `127.0.0.1:8081` if the variable is not set at all | `serve`: address (`host:port`) for a second `/healthz` that is not part of the [connection limit](?page=setup#connection-limit); the image's `HEALTHCHECK` uses it. Set to an empty value, the listener is off: only the site's own `/healthz` ([Health endpoint](?page=monitoring#health-endpoint)) |
+| `OL_LANGUAGE` | `-language` | `instance.json` `language` (`en`) | language of the content and default interface language ([Languages](?page=languages)) |
+| `OL_LANGUAGES` | `-languages` | `instance.json` `languages` (none) | further interface languages, comma-separated |
 | `OL_PUBLIC_DIR` | `-public` | `<instance>/.openlitfass-serve` | `serve`: build directory |
 | `OL_STATIC_PAGES` | `-static-pages` | `instance.json` `staticPages` (`false`) | static event and place pages, pre-rendered start page ([SEO](?page=seo)) |
 | `OL_SITEMAP_GENERATOR` | `-sitemap` | `instance.json` `sitemap` (`false`) | `sitemap.xml` and `robots.txt`; needs `baseUrl` ([SEO](?page=seo)) |
@@ -247,7 +256,8 @@ table above follows the same order. Each command takes the first of these that
 is set:
 
 1. the command-line flag (`-static-pages`, `-sitemap`, `-embed`, `-bundle`, `-interval`,
-   `-log-client-ip`, `-shutdown-delay`, `-log-format`, `-log-level`);
+   `-log-client-ip`, `-shutdown-delay`, `-log-format`, `-log-level`,
+   `-language`, `-languages`);
 2. the `OL_` variable (set means not empty);
 3. the field in `instance.json`;
 4. the default.
@@ -306,7 +316,7 @@ cancelled it.
 ### build-site
 
 ```sh
-build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-log-format text|json] [-log-level level] [instance-dir]
+build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-language tag] [-languages list] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Builds the static site into `-out` (default `<instance>/public`) from the
@@ -317,7 +327,7 @@ directory first, but only if it created it itself (marker file
 ### serve
 
 ```sh
-serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-log-client-ip full|truncated|off] [-shutdown-delay duration] [-log-format text|json] [-log-level level] [instance-dir]
+serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-language tag] [-languages list] [-log-client-ip full|truncated|off] [-shutdown-delay duration] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Fetches and builds in a loop and serves the site and a minimal `/healthz`;
@@ -329,6 +339,6 @@ See [Setup](?page=setup#run-as-a-container) and [Monitoring](?page=monitoring).
 ### Running the commands in the image
 
 ```sh
-docker run --rm -v "$PWD:/instance" -w /instance ghcr.io/schreibtischhelden/openlitfass:0.15 fetch .
-docker run --rm -v "$PWD:/instance" -w /instance ghcr.io/schreibtischhelden/openlitfass:0.15 build-site -out public .
+docker run --rm -v "$PWD:/instance" -w /instance ghcr.io/schreibtischhelden/openlitfass:0.16 fetch .
+docker run --rm -v "$PWD:/instance" -w /instance ghcr.io/schreibtischhelden/openlitfass:0.16 build-site -out public .
 ```

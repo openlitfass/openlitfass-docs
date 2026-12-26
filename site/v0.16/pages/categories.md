@@ -187,7 +187,7 @@ category.
 A category can name another category as its `group`, one level deep: for
 example cinema, theatre, music and art in the group *Kultur*.
 
-- In the filter panel, the members appear framed behind their group.
+- In the filter panel, the members unfold below their group.
 - Selecting the group selects all its members; selecting a member while the
   group is active narrows the selection to that member.
 - The filter panel uses the event's main category.

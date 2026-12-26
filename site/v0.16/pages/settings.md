@@ -1,6 +1,7 @@
 # Settings on the device
 
-Visitors can choose a few things for themselves: the colour scheme, and
+Visitors can choose a few things for themselves: the colour scheme, the
+interface language on a site with several, and
 whether content from other servers loads. These choices stay in their
 browser. This page describes what is stored, how the stored format is
 versioned, and how to change it without breaking older entries. It is also
@@ -25,7 +26,7 @@ the decision record for this design.
 | Key | Content | Written when |
 |---|---|---|
 | `openlitfass:settings` | the settings below | a setting is changed, or an old entry is moved |
-| `openlitfass:saved:<path>` | IDs of saved events ("Gemerkt") | an event is saved |
+| `openlitfass:saved:<path>` | IDs of saved events | an event is saved |
 | Cache Storage `openlitfass-<id>` | offline copy of the app (service worker) | the app is loaded over HTTPS or from `localhost` |
 | Cache Storage `openlitfass-data` | offline copy of the most recently loaded data (service worker) | the app is loaded over HTTPS or from `localhost` |
 
@@ -33,14 +34,14 @@ When an event is saved, the app asks the browser not to evict what the site
 stores; some browsers ask the visitor. A second list that earlier versions
 could keep under `<path>index.html` is merged into the first one.
 
-The settings page (`/#einstellungen`) lists every `openlitfass:*` entry with
+The settings section of the About page (`/#einstellungen`) lists every `openlitfass:*` entry with
 its size and deletes single entries or everything, including the offline
 copy.
 
 ## The settings object
 
 ```json
-{ "v": "0.6.0", "rev": 0, "theme": "system", "maps": "click", "images": "click" }
+{ "v": "0.6.0", "rev": 0, "theme": "system", "maps": "click", "images": "click", "language": "" }
 ```
 
 | Field | Values | Default | Meaning |
@@ -49,6 +50,7 @@ copy.
 | `rev` | integer | `0` | change within that version (see below) |
 | `theme` | `system`, `light`, `dark` | `system` | colour scheme; `system` follows `prefers-color-scheme` |
 | `maps` | `click`, `auto`, `off` | `click` | map tiles from openstreetmap.org: after a click, always, never |
+| `language` | `""`, `de`, `en` | `""` | interface [language](?page=languages) the visitor chose; `""` follows the browser |
 | `images` | `click`, `auto`, `off` | `click` | [event images](?page=sources#event-images) from the source: after a click, always, never |
 
 An unknown or invalid value reads as the default; the stored value is left
