@@ -31,6 +31,7 @@ In `instance.json`:
 | `mapArea` | – | the area of the map in degrees; the map ends at its sides |
 | `mapMinZoom` | `12` with `mapTiles`, else `0` | lowest zoom level, 0 to 20 |
 | `mapMaxZoom` | `17` | highest zoom level, 0 to 20 |
+| `mapBorder` | – | number of an OpenStreetMap relation whose [border](#border-of-a-place) the maps show |
 
 `OL_MAP_TILES` and `-map-tiles` override `mapTiles`.
 
@@ -49,6 +50,34 @@ come from, unless all of them are outside.
 
 > **Note:** the tiles have to come from OpenStreetMap data: the map credits
 > OpenStreetMap. A server that asks for another credit does not fit.
+
+## Border of a place
+
+With tiles of your own the maps can show the border of a place, such as the
+district the site is about, as a dashed line.
+
+1. Find the place on [openstreetmap.org](https://www.openstreetmap.org/) and
+   take the number of its relation from the address of its page
+   (`/relation/408308`).
+2. Set `mapBorder` in `instance.json` to that number and push it.
+3. Start *Actions → Render map → Run workflow*.
+
+The workflow asks
+[Nominatim](https://nominatim.org/) of OpenStreetMap once per run for the
+outline, simplified to about 10 m, and stores it as `tiles/border.json` next to
+the tiles. Visitors get it from the site; their browsers ask no other server.
+An instance with an older copy of `render-map.yml` needs the current one.
+
+Without the file, or with one of another relation, the maps show no border and
+`build-site` warns. Without GitHub Actions, put a file of this form into
+`site/tiles/`, with the points as longitude and latitude:
+
+```json
+{ "relation": 408308, "rings": [[[13.45, 52.55], [13.48, 52.55], [13.47, 52.57], [13.45, 52.55]]] }
+```
+
+The [theme](?page=theming) colours are `--color-map-border` and
+`--color-map-border-halo`, the light line below it.
 
 ## Tiles of your own
 

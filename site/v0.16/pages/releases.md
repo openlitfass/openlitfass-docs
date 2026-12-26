@@ -85,6 +85,8 @@ images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
 
 - Maps show at once when the tiles are the site's own.
 - A red line marks the edge of the map area.
+- With `mapBorder` the maps show the border of a place; run *Render map* with
+  the current `render-map.yml`.
 - Installed apps keep their identity also without `baseUrl`.
 - Every further language has calendar feeds of its own, with the translated
   texts where events have them.
