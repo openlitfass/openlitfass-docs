@@ -74,7 +74,7 @@ For a subdomain (`termine.musterstadt.example`), a single record is enough:
 
 | Type | Name | Value |
 |---|---|---|
-| CNAME | `calendar` | `<owner>.github.io.` |
+| CNAME | `termine` | `<owner>.github.io.` |
 
 `<owner>` is the user or organisation that owns the repository; the
 repository name does **not** belong in the record. Delete parking records of

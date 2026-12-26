@@ -24,6 +24,10 @@ openlitfass/
     internal/config/      loads <instance>/sources/*.json, writes the status back
     internal/mapping/     dot paths and the field-mapping engine
     internal/htmlsel/     small CSS selector engine for html sources
+    internal/addresses/   coordinates of a postal address from an index made of
+                          OpenStreetMap data
+    internal/i18n/        the text catalogues of web/locales/ for the Go side
+    internal/langtag/     checks and compares language tags
     internal/httpfetch/   HTTP transport of all sources: User-Agent, robots.txt and other
                           opt-outs, per-host throttle, HTTP cache, private-address guard
     internal/sources/     Source interface, RSS/JSON/iCal/HTML/wcs fetchers, inbox,
@@ -238,7 +242,10 @@ with the other one as a further language. Specs take texts from the catalogue
 
 The specs locate elements by role, accessible name and visible text, and
 never depend on internals of the scripts. A known bug is marked with
-`test.fail` and its issue. A new version of `@playwright/test` needs the
+`test.fail` and its issue. `axe.spec.js` checks the views in both colour
+schemes against the WCAG 2.0 to 2.2 rules of level A and AA with
+[axe](https://github.com/dequelabs/axe-core), in Chromium and in the German run
+only. A new version of `@playwright/test` needs the
 Playwright image of the same version in `scripts/check-tools/Dockerfile`.
 WebKit is Playwright's Linux build, not Safari.
 
@@ -289,15 +296,15 @@ that the style sheets in `web/css/` use (status as of 2026-12-23):
 Beyond the automated checks, the source types have been verified against
 real data:
 
-- `json`: Brotfabrik (WordPress "The Events Calendar", four pages, 192 events
+- `json`: a WordPress site with "The Events Calendar" (four pages, 192 events
   in 30 days), with pagination, a template address, `categoryMap` and HTML
   cleaning.
-- `ical`: an Events Manager export (Freilichtbühne Weißensee), kept as a test
-  fixture, plus tests for time zones, all-day events, `RRULE`, `EXDATE` and
-  `RECURRENCE-ID`.
-- `wcs`: Familienzentrum Weißensee, 95 events, with status field and
+- `ical`: an Events Manager export; a test fixture in this format, with
+  made-up content, plus tests for time zones, all-day events, `RRULE`, `EXDATE`
+  and `RECURRENCE-ID`.
+- `wcs`: a "Weekly Class Schedule" calendar, 95 events, with status field and
   `sources.json`; an inbox event included in the same run.
-- `rss`: KuBiZ Raoul Wallenberg in weissens.ee.
+- `rss`: a source of weissens.ee.
 - `html`: a fixture modelled on a Joomla JEvents list: selector engine,
   German month names, all-day events, cancellation markers in titles.
 - `build-site` against the example instance and weissens.ee: complete site
@@ -457,12 +464,14 @@ script and the libraries in `assets/vendor/`) with `site/` and publishes the
 result to the branch `pages`. The site loads
 nothing from other hosts.
 
-- A page is `site/pages/<name>.md`, reachable as `?page=<name>`; the
-  navigation is `site/header.md`. Links between pages use `?page=<name>#<heading-id>`.
+- Every minor version has a folder of its own
+  ([Documentation versions](?page=releases#documentation-versions)). A page is
+  `site/v<X.Y>/pages/<name>.md`, reachable as `?page=<name>`; the navigation is
+  `site/v<X.Y>/header.md`. Links between pages use `?page=<name>#<heading-id>`.
 - The rendered HTML is sanitised (DOMPurify) and the page has a Content
   Security Policy: `<script>`, `<style>`, `<iframe>` and inline event
   handlers in Markdown are removed. Behaviour belongs in
-  `site/assets/docs.js`, styles in `site/assets/docs.css`.
+  `assets/docs.js` of the version folder, styles in its `assets/docs.css`.
 - `scripts/preview.sh` builds the same site locally and serves it at
   <http://localhost:8000> (Docker).
 - Update the documentation in the same pull request cycle as the feature:

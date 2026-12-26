@@ -9,6 +9,12 @@ texts are quoted here; a German site shows the German ones
 
 ## Header and navigation
 
+The header holds the search field, the language menu (only with several
+[languages](?page=languages)), the colour scheme switch and the navigation:
+*Events*, *Places* (only with places), *Saved* and *About*. On phones the
+navigation is at the bottom of the screen, out of the way while scrolling down,
+and a button opens the search field.
+
 The date bar summarises what is shown: `[‹] [today] [from – until] [›]`, the
 filter button and the switch *Day* | *Weekend* | *Period*. On small screens the
 dates have a row of their own.
@@ -163,7 +169,7 @@ of the device never goes into the address.
 
 ## Event details
 
-Tapping an event opens its details with a shareable address (`/#<event-id>`):
+Tapping an event opens its details with a shareable address (`/events/#<event-id>`):
 
 - labelled rows: when, place (with a link to the [place page](?page=places)
   and the address), price, registration, suitable for and organiser; an unknown
@@ -234,7 +240,7 @@ site and "Run with openLitfass". All of it comes from
 instead.
 
 *Subscribe to events* and *Subscribe* on a place page offer the matching
-[calendar feeds](?page=calendar-feeds): all events, the chosen categories or
+[calendar feeds](?page=calendar-feeds): all events, the one chosen category or
 the place.
 
 The **settings** section holds the language (only with several), the colour
@@ -258,5 +264,5 @@ available offline. Installable icons need `site/icon-192.png` and
 ## Without JavaScript
 
 With [static pages](?page=seo) enabled, `/events/` already contains today's
-events, with links to the month pages and a page per event. Visitors without JavaScript and search
-engines see those.
+events, or those of the next day with events, with links to the month pages
+and a page per event. Visitors without JavaScript and search engines see those.

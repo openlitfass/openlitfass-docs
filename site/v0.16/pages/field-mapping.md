@@ -113,8 +113,8 @@ whitespace collapsed.
 "locationLng": { "path": "venue.geo.lng" }
 ```
 
-- The value may be a JSON number or text with a decimal point (`"52.553"`).
-  A decimal comma (`52,553`) is not read. `regex` picks the value out of
+- The value may be a JSON number or text with a decimal point (`"51.161"`).
+  A decimal comma (`51,161`) is not read. `regex` picks the value out of
   longer text, for example the latitude out of a map link with
   `"regex": "q=(-?[\\d.]+),"`.
 - In RSS, a tag such as `<geo:lat>` has the path `lat`. In HTML, extract
@@ -161,13 +161,15 @@ over without conversion.
 ## Date ranges
 
 `dateRange` reads "start – end" from one value and takes over the event's date
-from `start` and `date`. It understands German and ISO dates, for example:
+from `start` and `date`. It understands ISO dates, numeric dates and dates
+with German or English month names, written day first, for example:
 
 - `5. Dezember 2026 – 15. Januar 2027`
 - `05.12. – 15.01.2027`
 - `5.–8. Dezember 2026`
 - `2026-12-05/2027-01-15`
 - `vom 5. bis zum 8. Mai`
+- `12 May – 3 June 2027`
 
 A month or year missing at the start comes from the end; a range without a year
 is completed like other dates without one. A single date gives one day. In
@@ -197,8 +199,8 @@ than 24 hours stays on its first day. How the days become events:
 | `amountRegex` | extract the amount from free text at `amountPath` |
 | `freePath` | path to an explicit Boolean; takes precedence over the amounts, see below |
 | `unknownIfMissing` | `true`: a missing amount means "price unknown" instead of free |
-| `advancePath`, `advanceRegex` | advance-sale price (Vorverkauf), like `amountPath`/`amountRegex` |
-| `doorPath`, `doorRegex` | box-office price (Abendkasse), like `amountPath`/`amountRegex` |
+| `advancePath`, `advanceRegex` | advance-sale price, like `amountPath`/`amountRegex` |
+| `doorPath`, `doorRegex` | box-office price, like `amountPath`/`amountRegex` |
 
 Free text, for example "Eintritt frei" or "12,50 €":
 
@@ -223,9 +225,9 @@ events would show as free.
 
 ### Advance and door prices
 
-`amountPath` is a price without a kind; the calendar shows it as "12 €".
+`amountPath` is a price without a kind; the calendar shows it as "€12".
 When a source says which price it gives, map the advance-sale and
-box-office prices instead. The calendar then shows "VVK 11,34 € · AK 15 €",
+box-office prices instead. The calendar then shows "Advance €11.34 · Door €15",
 or only the one that is known:
 
 ```json
