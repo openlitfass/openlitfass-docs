@@ -57,7 +57,10 @@ Migrate the files with the [config UI](https://config.openlitfass.org):
 
 The default of `language` changed from `de` to `en`. The migration writes
 `"language": "de"` for an instance that sets none, which keeps a German site
-German; until then, the core uses `de` in memory. If your site is English, change it to `"en"` or remove it. A malformed
+German; until then, the core uses `de` in memory. If your site is English,
+change it to `"en"` or remove it. For an English interface by default on German
+content, set `"language": "en"` and
+[`"contentLanguage": "de"`](?page=languages#language-of-the-content). A malformed
 value such as `de_DE` now stops the commands with exit code 2.
 [Languages](?page=languages) explains further interface languages.
 
@@ -92,7 +95,7 @@ text keys and the current templates. Compare your copy with the core's
 
 Every view has a real path with an English word, in every language
 ([Addresses](?page=languages#addresses)). The former addresses lead to the new
-ones, so shared links, installed apps and embeds keep working:
+ones, so shared links and embeds keep working:
 
 | Before | Now |
 |---|---|
@@ -101,6 +104,7 @@ ones, so shared links, installed apps and embeds keep working:
 | `/#wochenende/…`, `/#woche/…`, `/#zeitraum/…` | `/weekend/#…`, `/period/#…` |
 | `/#orte`, `/#ort/<id>` | `/places/`, `/places/#<id>` |
 | `/#gemerkt`, `/#ueber`, `/#einstellungen` | `/saved/`, `/about/`, `/settings/` |
+| `/?suche=…` | `/events/?search=…` |
 | `/termine/<id>.html`, `/orte/<id>.html` | `/events/<id>.html`, `/places/<id>.html` |
 | `/kalender/alle.ics` and the other feeds | `/feeds/all.ics`; the former files are still written |
 | `embed.html?kategorie=…&tage=…` | `embed.html?category=…&days=…`; the [former names](?page=embed#url-parameters) still work |
@@ -109,6 +113,14 @@ Update reverse proxy or CDN rules that name `termine/` or `orte/`, and links
 in your own pages below `site/`. An instance with a directory `events/`,
 `weekend/`, `period/`, `places/`, `saved/`, `about/`, `settings/` or
 `feeds/` in `site/` has to rename it.
+
+Statistics by address see the new paths, and a change of the view changes the
+path, not only the part after `#`. `/` only leads on to `/events/` and does not
+load `custom-script.js`, so link to `/events/` where you want to know the
+website a visitor came from ([Custom script](?page=theming#custom-script)).
+
+Installed apps now start at `/events/`. With `baseUrl` set, the manifest names
+their former identity (`id`), so the browser treats them as the same app.
 
 ## 6. Update the image
 
@@ -132,7 +144,8 @@ site.
   `hours` they get those times and are left out on closed days.
 - An `end` on a later day in an `rss`, `json` or `html` mapping gives one
   event per day (timed events only from 24 hours on).
-- The static list of events has the events of today; all others are on
+- The static list of the next seven days is gone. `/events/` has one day
+  prerendered, today or the next one with events; all others are on
   [month pages](?page=seo#what-static-pages-contain).
 - Visitors find the period in the date bar, subscribing on the About page and
   the settings there, too ([Using the calendar](?page=usage)).

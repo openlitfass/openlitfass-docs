@@ -18,6 +18,10 @@ site/
   …                    any other files: fonts, images, robots.txt
 ```
 
+The site itself uses the directories `events/`, `weekend/`, `period/`,
+`places/`, `saved/`, `about/`, `settings/` and `feeds/`, and one per further
+[language](?page=languages), such as `de/`. Do not use these names in `site/`.
+
 ## Colours
 
 `web/css/tokens.css` in the core defines all colours, sizes and layers as CSS
@@ -159,8 +163,8 @@ visitor's IP address.
 ## Custom script
 
 If `site/custom-script.js` exists, every generated page loads it at the end
-of `<head>` with `defer`: the start page and, with static pages enabled,
-the event, list and place pages. Without the file, no script tag is added.
+of `<head>` with `defer`: the pages of the app and, with static pages enabled,
+the event, month and place pages. Without the file, no script tag is added.
 The [embeddable list](?page=embed) (`embed.html`) never loads it, because
 it runs on other websites.
 It survives core updates, so it is the place for your own additions, for
@@ -221,8 +225,8 @@ The privacy policy should mention:
   [tiles of your own](?page=maps#tiles-of-your-own);
 - event images, if a source has them enabled, loaded from the organiser's
   server, which receives the visitor's IP address;
-- that saved events, the light/dark choice and a chosen language are stored only in the
-  browser;
+- that saved events and the visitor's [settings](?page=settings), such as the
+  light/dark choice and a chosen language, are stored only in the browser;
 - whatever `site/custom-script.js` loads, if you use it.
 
 openLitfass itself sets no cookies and uses no tracking.

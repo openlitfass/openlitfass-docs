@@ -103,7 +103,7 @@ These addresses redirect:
 browser knows. On static hosting such as GitHub Pages,
 `build-site` writes a small page for each old address that leads on and keeps
 the query and the hash. If a reverse proxy or CDN has rules for `termine/` or
-`embed.html`, adjust them to the new paths.
+`orte/`, adjust them to the new paths.
 
 ## How visitors choose a language
 

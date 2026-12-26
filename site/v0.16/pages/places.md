@@ -163,8 +163,8 @@ writing "not confirmed" into the text itself.
 ## Which place an event belongs to
 
 `build-site` decides this for every event and writes the result as `placeId`
-into the built site. The event details then link to the place ("Mehr über
-diesen Ort"), and the place lists the event. In this order:
+into the built site. The name of the place in the event details then links to
+the place page, and the place lists the event. In this order:
 
 1. **Explicit reference** from the source: the event's own reference
    (mapping rule `placeRef`, or `"place"` in an inbox file), otherwise

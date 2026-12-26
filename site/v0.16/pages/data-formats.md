@@ -39,15 +39,15 @@ public files of the built site, for example `https://termine.musterstadt.example
 | Field | Meaning |
 |---|---|
 | `format` | version of this file format, currently `1`; missing in files written before v0.13.0, which are format 1 |
-| `generatedAt` | time of the run; the app shows it in the event details ("aktualisiert …") |
+| `generatedAt` | time of the run; the app shows it in the event details ("updated …") |
 | `id` | stable ID ([Event IDs](?page=architecture#event-ids)) |
 | `title`, `description` | text; the description keeps its paragraphs |
 | `category` | the main category ([Categories](?page=categories)); empty if the event has none |
 | `categories` | optional: every category of the event, translated with `categoryMap` ([several categories](?page=categories#several-categories-per-event)) |
 | `date` | `YYYY-MM-DD`, in the instance's time zone |
 | `startTime`, `endTime` | `HH:MM`, in the instance's time zone; empty start time = all-day |
-| `location` | `name`, `address`, optionally `lat` and `lng` in degrees: from the source (iCalendar `GEO`, the mapping rules `locationLat`/`locationLng` or an inbox file) or, for an event taken over from another instance, from its place there |
-| `price` | `free`, and the amounts in euros: `amount` (a price without a kind, `null` if not set), or `advance` (Vorverkauf) and `door` (Abendkasse), each left out if not set; never `amount` together with `advance`/`door`. `free: false` without any amount = unknown. Instances that [import](?page=source-types#openlitfass-instances) the file read all of them |
+| `location` | `name`, `address`, optionally `lat` and `lng` in degrees: from the source (iCalendar `GEO`, the mapping rules `locationLat`/`locationLng` or an inbox file), for an event taken over from another instance from its place there, or [looked up for the address](?page=maps#addresses-without-coordinates) |
+| `price` | `free`, and the amounts in euros: `amount` (a price without a kind, `null` if not set), or `advance` (advance sale) and `door` (box office), each left out if not set; never `amount` together with `advance`/`door`. `free: false` without any amount = unknown. Instances that [import](?page=source-types#openlitfass-instances) the file read all of them |
 | `organizer`, `url` | optional; an event without a link of its own gets `<baseUrl>/#<id>` (with `baseUrl`); `url` is `http(s)` or `mailto:` |
 | `image` | optional `https` URL of the image at the source (only for sources with `"images": true` and for inbox events) |
 | `source` | the source whose version is shown |
@@ -176,5 +176,5 @@ feeds](?page=calendar-feeds), with paths relative to the site root:
 
 ## iCalendar files
 
-The feeds and the "In Kalender" files are iCalendar (RFC 5545), written by
+The feeds and the "Add to calendar" files are iCalendar (RFC 5545), written by
 `build-site`: [Calendar feeds](?page=calendar-feeds).

@@ -11,6 +11,16 @@ beyond filling in a file; what a setting means is in the
 `serve` reads its settings from `instance.json` at start, so restart it after
 you changed the file.
 
+## Update an older instance
+
+For an instance in the format of an older openLitfass version, such as one
+without `schemaVersion` in `instance.json`, the start page offers an update.
+*Show the changes* lists them per file, *Update to …* applies them to the
+loaded files, which you then download and commit, and *Keep the format* leaves
+the instance as it is. Load `site/css/theme.css` with the instance, or its
+colours are not updated
+([Upgrading to 0.16.0](?page=upgrading-0-16#2-migrate-the-instance)).
+
 ## Test a source with a sample
 
 The [source page](https://config.openlitfass.org/?page=source) can't fetch
@@ -33,6 +43,8 @@ everything:
 - it shows only the first date of a repeating iCalendar event (`RRULE`) and
   only the first day of an HTML, JSON or RSS event over several days;
 - it neither checks nor applies opening hours;
+- it reads the source in its own language only, not its
+  [`translations`](?page=sources#events-in-further-languages);
 - it makes none of the requests of [`steps` and `forEach`](?page=source-types#steps);
 - it does not apply the [area](?page=sources#area);
 - it does not cover `wcs` and `openlitfass` sources;

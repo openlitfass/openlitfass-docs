@@ -27,8 +27,8 @@ the decision record for this design.
 |---|---|---|
 | `openlitfass:settings` | the settings below | a setting is changed, or an old entry is moved |
 | `openlitfass:saved:<path>` | IDs of saved events | an event is saved |
-| Cache Storage `openlitfass-<id>` | offline copy of the app (service worker) | the app is loaded over HTTPS or from `localhost` |
-| Cache Storage `openlitfass-data` | offline copy of the most recently loaded data (service worker) | the app is loaded over HTTPS or from `localhost` |
+| Cache Storage `openlitfass-<id>` (below a path: `openlitfass:<path>:<id>`) | offline copy of the app (service worker) | the app is loaded over HTTPS or from `localhost` |
+| Cache Storage `openlitfass-data` (below a path: `openlitfass:<path>:data`) | offline copy of the most recently loaded data (service worker) | the app is loaded over HTTPS or from `localhost` |
 
 When an event is saved, the app asks the browser not to evict what the site
 stores; some browsers ask the visitor. A second list that earlier versions
@@ -36,7 +36,9 @@ could keep under `<path>index.html` is merged into the first one.
 
 The settings section of the About page (`/settings/`) lists every `openlitfass:*` entry with
 its size and deletes single entries or everything, including the offline
-copy.
+copy. Instances [under paths of one domain](?page=setup#run-under-a-path-of-a-domain)
+share the browser's storage: they share the settings, each keeps its own saved
+events and offline copy, and the list and *delete all* cover all of them.
 
 ## The settings object
 
@@ -115,4 +117,5 @@ Rules for every step and for the loader:
 The colour scheme is also read by the small script `web/js/theme-init.js`,
 loaded in the `<head>` of `web/index.html` and `web/templates/layout.html`, so
 the page does not flash before `device-settings.js` has loaded. Keep it in
-step when `theme` changes.
+step when `theme` changes. Likewise, `web/js/start.js` and
+`web/js/language.js` read `language` themselves.

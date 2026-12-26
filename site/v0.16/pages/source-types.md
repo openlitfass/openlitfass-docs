@@ -73,8 +73,8 @@ event on their start day.
 
 **Times marked as UTC by mistake:** some exporters write local times with a
 `Z` after subtracting a fixed offset, regardless of daylight saving time
-(for example kirche-mv.de: 10:00 in October becomes `T090000Z`, so summer
-events would be shown an hour late). `"icalUTCAs": "+01:00"` reads such
+(for example, 10:00 in October becomes `T090000Z`, so summer events would be
+shown an hour late). `"icalUTCAs": "+01:00"` reads such
 times as UTC+1 wall-clock times in the calendar's time zone; `"local"` simply
 ignores the `Z`. Leave it unset for correct feeds. Check a summer and a
 winter event against the website before setting it.
@@ -340,7 +340,7 @@ of its places, `data/places.json`. No mapping is needed.
   instance; add a `categoryMap` where yours differ. To keep only events
   nearby, use [`area`](?page=sources#area), as in the example. An `include`
   rule on the postcode is the alternative without coordinates:
-  `"include": [{ "field": "location", "regex": "\\b1308[68]\\b" }]`.
+  `"include": [{ "field": "location", "regex": "\\b99999\\b" }]`.
 - **Duplicates:** an event that a source of this instance also reports is
   merged as usual
   ([Sources](?page=sources#the-same-event-from-several-sources)). Set a

@@ -71,10 +71,10 @@ extra keys do not belong in these files: keep notes in a separate file.
 | `name` | required | short name; the wordmark in the header |
 | `title` | `name` | the page `<title>` |
 | `description` | – | `<meta name="description">` and link previews |
-| `baseUrl` | – | public address of the site; needed for the sitemap and canonical URLs, and the fallback link (`baseUrl/#<id>`) for events without their own URL |
+| `baseUrl` | – | public address of the site, which may include a path ([Run under a path of a domain](?page=setup#run-under-a-path-of-a-domain)); needed for the sitemap and canonical URLs, and the fallback link (`baseUrl/#<id>`) for events without their own URL |
 | `timezone` | `Europe/Berlin` | IANA time zone of all event times and of "today"; an unknown zone stops `fetch`, `build-site` and `serve` at start |
 | `language` | `en` | default interface language, a tag such as `de` or `de-AT` ([Languages](?page=languages)); `OL_LANGUAGE` overrides it |
-| `languages` | `[]` | further interface languages, `en` or `de`; `OL_LANGUAGES` overrides it |
+| `languages` | `[]` | further interface languages, `en` or `de`, without the one of `language`; `OL_LANGUAGES` overrides it |
 | `contentLanguage` | `language` | language of the content whose source names none, a tag such as `de` ([Language of the content](?page=languages#language-of-the-content)); `OL_CONTENT_LANGUAGE` overrides it |
 | `themeColor` | – | browser theme colour and PWA colours; also the background of the generated favicon |
 | `shortName` | `name` | name below the app icon when installed (about 12 characters) |
@@ -219,6 +219,10 @@ its listen addresses (`-addr`, `-metrics-addr`, `-health-addr` and their
 variables) this way: a value that is set needs the form `host:port`, such as
 `:8080`.
 
+Problems that are found while `instance.json` is read end the commands with
+exit code 1 instead: invalid JSON, a missing `name`, an unknown `timezone`
+and an invalid `mapArea`, `mapMinZoom` or `mapMaxZoom`.
+
 Booleans accept `true`/`false` and `1`/`0`; durations need a unit and may not
 exceed one year. Whole numbers have an upper bound: `OL_HTTP_CACHE_MAX_MB` up
 to 1048576, `fetchIntervalMinutes` and `fetchTimeoutMinutes` up to 525600, `maxEventsPerSource`,
@@ -278,7 +282,7 @@ warning naming both values and the one in effect. Every command also logs
 one line with the effective values and where each comes from:
 
 ```text
-settings: static pages true (instance.json staticPages), sitemap true (OL_SITEMAP_GENERATOR), fetch interval 6h0m0s (default), fetch timeout 5m0s (default), http cache true (default), user-agent contact "https://termine.musterstadt.example" (instance.json baseUrl)
+time=2026-12-22T22:10:15.002Z level=INFO msg=settings effective="static pages true (instance.json staticPages), sitemap true (OL_SITEMAP_GENERATOR), embed false (default), bundle true (default), fetch interval 6h0m0s (default), …"
 ```
 
 The image sets none of these variables itself, so an instance that sets
@@ -289,9 +293,10 @@ such as `name` and `timezone` stay in `instance.json`.
 ## Commands
 
 The image contains three commands. Without arguments it runs
-`serve /instance`.
+`serve /instance`. A fourth, `openlitfass address-index`, is for the workflow
+that renders the map ([Making the index yourself](?page=maps#making-the-index-yourself)).
 
-All three commands accept `-version` and `-h`:
+`fetch`, `build-site` and `serve` accept `-version` and `-h`:
 
 - `-version` prints the version, commit, commit time and build time to
   standard output and exits with 0, for example
@@ -315,7 +320,9 @@ fetch [-version] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Fetches all sources and the inbox and writes `data/events.json`,
-`data/categories.json` and `data/sources.json`, and with an
+`data/categories.json` and `data/sources.json`, with
+[further languages](?page=sources#events-in-further-languages)
+`data/translations.<language>.json`, and with an
 [index of addresses](?page=maps#addresses-without-coordinates)
 `data/place-coordinates.json`. It also writes the `status` of
 each source and deletes expired inbox files. It writes nothing while there is
@@ -333,7 +340,7 @@ build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] 
 Builds the static site into `-out` (default `<instance>/public`) from the
 core front end, the instance's `site/` and `data/`. It empties the output
 directory first, but only if it created it itself (marker file
-`.openlitfass-build`).
+`.openlitfass-build`). It exits with 1 if the build fails.
 
 ### serve
 

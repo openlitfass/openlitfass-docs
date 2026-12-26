@@ -163,7 +163,7 @@ happens in one neighbourhood.
 
 ```json
 {
-  "area": { "lat": 52.553, "lng": 13.462, "radiusKm": 2 }
+  "area": { "lat": 51.16, "lng": 10.45, "radiusKm": 2 }
 }
 ```
 
@@ -352,7 +352,7 @@ removed.
 
 **Cost:** each language takes as many requests as the source itself, with its own
 `timeoutSeconds`. Only the languages the site offers are fetched
-(`languages` in `instance.json`), so an entry for another one costs nothing.
+(`language` and `languages` in `instance.json`), so an entry for another one costs nothing.
 
 Not supported for the type `openlitfass` and for inbox files.
 
@@ -382,9 +382,9 @@ A postponed event counts as cancelled on its original date: it is published
 with `"cancelled": true` and, in addition, `"postponed": true`. Everything
 that only knows "cancelled" (filters, the `STATUS:CANCELLED` of calendar
 feeds, older instances that import events) treats it as before. The app
-and the static pages say "Verschoben" (postponed) instead of "Abgesagt",
-calendar feeds put "Verschoben: " in front of the title, and the JSON-LD
-status is `EventPostponed`. The new date, if known, is usually a separate
+and the static pages say "Postponed" instead of "Cancelled", calendar feeds
+put "Postponed: " in front of the title (in the site's default language), and
+the JSON-LD status is `EventPostponed`. The new date, if known, is usually a separate
 event at the source.
 
 A postponement is detected from the mapping rule `postponed` (for example
@@ -395,12 +395,12 @@ cancelled.
 
 ## Sold-out events
 
-A sold-out event takes place and stays listed, marked "Ausverkauft". It is
+A sold-out event takes place and stays listed, marked "Sold out". It is
 detected only from the mapping rule `soldOut`, for example
 `{"path": "status", "equals": "ausverkauft"}`, or `"soldOut": true` in the
 inbox, never from the title. It is published with `"soldOut": true`; static
 pages give the JSON-LD `offers.availability` `https://schema.org/SoldOut`,
-and calendar feeds start the description with "Ausverkauft.". A cancelled
+and calendar feeds start the description with "Sold out.". A cancelled
 event is shown as cancelled, not as sold out.
 
 ## Event images

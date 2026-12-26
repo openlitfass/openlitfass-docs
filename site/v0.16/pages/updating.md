@@ -101,7 +101,8 @@ in the first log line of `serve`, which also shows the commit, commit time and b
 ### 0.16.0
 
 An instance that has not been migrated still runs, migrated in memory, but
-every run logs an error until its files are migrated. Follow
+every run logs an error until its files are migrated. The addresses of the
+views and static pages change, too. Follow
 [Upgrading to 0.16.0](?page=upgrading-0-16).
 
 ### 0.15.0
@@ -257,8 +258,10 @@ The service worker of the front end carries an ID calculated from the content
 of the app files (HTML, CSS, JavaScript, theme, logo, manifest). A build that
 changes one of them gives a new ID, and browsers pick up the new front end on
 their next visit; a build that only brings new events keeps the ID, and
-nothing is downloaded again except the start page and the data. Visitors with
-the installed app may need to close and reopen it once.
+nothing is downloaded again except the events page and the data. The bundles,
+style sheets and scripts carry a content hash in their file names, so a page
+only loads the files of its own build. Visitors with the installed app may need
+to close and reopen it once.
 
 ## Security fixes
 

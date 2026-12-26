@@ -2,7 +2,8 @@
 
 Event and place pages show a map, and the places page an overview of all
 places. Visitors move and zoom it with the mouse, two fingers, the buttons or the
-keyboard. No map library is involved.
+keyboard. One finger on a touch screen, and the mouse wheel on its own, scroll
+the page. No map library is involved.
 
 Out of the box the tiles come from the servers of OpenStreetMap, after a
 click. An instance can also serve [its own tiles](#tiles-of-your-own): the map
@@ -43,6 +44,8 @@ What a visitor has chosen in the [settings](?page=settings) wins in both cases.
 A red line marks the edge of `mapArea` when the tiles are your own. On the two
 lowest zoom levels it frames the area; closer up the map ends at it. A point
 outside `mapArea` then gets no map, only the link for the route.
+The map of all places leaves out places outside `mapArea`, whatever the tiles
+come from, unless all of them are outside.
 
 > **Note:** the tiles have to come from OpenStreetMap data: the map credits
 > OpenStreetMap. A server that asks for another credit does not fit.
