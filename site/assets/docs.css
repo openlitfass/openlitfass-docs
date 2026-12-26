@@ -126,6 +126,16 @@ header li a[aria-current="page"] {
 	box-shadow: inset 3px 0 0 var(--accent);
 }
 
+/* version menu and note on older versions */
+
+.versions { margin-bottom: .75rem; font-size: .88rem; }
+.versions summary { cursor: pointer; color: var(--muted); padding: .2rem 0; }
+header .versions a[aria-current="true"] { background: var(--surface-2); font-weight: 600; }
+.version-note {
+	margin: 0 0 1.25rem; padding: .6rem 1rem;
+	background: var(--warn-bg); border-left: 4px solid var(--warn-border); border-radius: 0 6px 6px 0;
+}
+
 /* search */
 
 .search { position: relative; }

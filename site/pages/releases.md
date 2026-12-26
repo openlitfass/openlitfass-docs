@@ -76,6 +76,30 @@ The *Release* workflow assembles the notes from four parts:
 
 A line naming the container image follows.
 
+## Documentation versions
+
+<https://docs.openlitfass.org> describes the newest version. Each older minor
+version is a full copy in a folder of its own, such as `/v0.15/`, with a note
+that links to the newest page. A copy is made once, when its version is
+replaced, and changed afterwards only where that version needs a correction.
+
+For a new minor or major version, in
+[openlitfass-docs](https://github.com/schreibtischhelden/openlitfass-docs):
+
+1. On a branch from `main`, **before** the docs of the new release are merged,
+   run
+
+   ```sh
+   scripts/new-version.sh 0.16
+   ```
+
+   with the new version. It copies `site/` to `site/v<old>/` and writes the
+   new number to `site/VERSION`.
+2. Merge that pull request, then the docs of the new release.
+
+Patch releases need no copy. The copies of the three newest older minor
+versions are kept; delete older folders in the same pull request.
+
 ## Releasing a version
 
 1. Check the milestone: closed issues belong to it; move open ones to the
