@@ -48,6 +48,7 @@ with a form.
 | `description`, `address`, `url` | shown on the place page; `url` must be a plain `http` or `https` address without user information (`user:pass@host`), otherwise the file is rejected |
 | `lat`, `lon` | coordinates for the map link, the map snippet and the [`area`](?page=sources#area) of sources |
 | `openingHours`, `season` | free text |
+| `translations` | texts in other [languages](?page=languages) than that of the content: `{ "en": { "description": …, "openingHours": …, "season": … } }`; a missing one is shown in the original language |
 | `hours` | opening hours in OpenStreetMap syntax, see [Opening hours](#opening-hours) |
 | `match` | terms that link events by their location; default: the name |
 | `refs` | further identifiers of the place, see below |
@@ -207,6 +208,6 @@ and give a future import a stable key against duplicates.
 ## Static place pages
 
 With [static pages](?page=seo) enabled, `build-site` also writes
-`orte/index.html` and `orte/<id>.html` (with a schema.org `Place` and the next
+the list of places into `places/index.html` and a page `places/<id>.html` (with a schema.org `Place` and the next
 30 upcoming events) and adds them to the sitemap. Hours with only weekdays and
 times also become the place's schema.org `openingHours`.

@@ -356,6 +356,9 @@ of its places, `data/places.json`. No mapping is needed.
   removed at its origin.
 - **Time zones:** if the other instance runs in a different time zone, the
   times are converted to this instance's.
+- **Language:** an event keeps the [language](?page=languages#language-of-the-content)
+  it has there. One that names none gets `language` of this source, else the
+  content language of the other instance. `translations` are not supported.
 - **Fairness:** the requests go through the same client as every other
   source: [`robots.txt`](?page=sources#user-agent-and-robotstxt) and the
   [other opt-outs](?page=sources#other-opt-out-signals) apply, and the

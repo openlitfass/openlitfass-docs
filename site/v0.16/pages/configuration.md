@@ -73,8 +73,9 @@ extra keys do not belong in these files: keep notes in a separate file.
 | `description` | – | `<meta name="description">` and link previews |
 | `baseUrl` | – | public address of the site; needed for the sitemap and canonical URLs, and the fallback link (`baseUrl/#<id>`) for events without their own URL |
 | `timezone` | `Europe/Berlin` | IANA time zone of all event times and of "today"; an unknown zone stops `fetch`, `build-site` and `serve` at start |
-| `language` | `en` | language of the content and default interface language, a tag such as `de` or `de-AT` ([Languages](?page=languages)); `OL_LANGUAGE` overrides it |
+| `language` | `en` | default interface language, a tag such as `de` or `de-AT` ([Languages](?page=languages)); `OL_LANGUAGE` overrides it |
 | `languages` | `[]` | further interface languages, `en` or `de`; `OL_LANGUAGES` overrides it |
+| `contentLanguage` | `language` | language of the content whose source names none, a tag such as `de` ([Language of the content](?page=languages#language-of-the-content)); `OL_CONTENT_LANGUAGE` overrides it |
 | `themeColor` | – | browser theme colour and PWA colours; also the background of the generated favicon |
 | `shortName` | `name` | name below the app icon when installed (about 12 characters) |
 | `about` | – | text of the About page; plain text, blank lines separate paragraphs |
@@ -82,7 +83,7 @@ extra keys do not belong in these files: keep notes in a separate file.
 | `privacyUrl` | – | privacy policy; absolute URL or a page in `site/` |
 | `submitUrl` | – | where people report a missing event (*Report event*): a form or a `mailto:` link |
 | `issuesUrl` | – | the instance's own issue tracker for wrong events, missing sources or places |
-| `staticPages` | `false` | static event and place pages, pre-rendered start page ([SEO](?page=seo)); `OL_STATIC_PAGES` overrides it |
+| `staticPages` | `false` | pages per event, month and place, pre-rendered lists ([SEO](?page=seo)); `OL_STATIC_PAGES` overrides it |
 | `sitemap` | `false` | `sitemap.xml` and `robots.txt`; needs `baseUrl` ([SEO](?page=seo)); `OL_SITEMAP_GENERATOR` overrides it |
 | `embed` | `false` | `embed.html`, an event list for iframes on other websites ([Embedding](?page=embed)); `OL_EMBED` overrides it |
 | `fetchIntervalMinutes` | `360` | `serve`: minutes between fetch runs; `0` = only serve; `OL_FETCH_INTERVAL` overrides it |
@@ -158,6 +159,8 @@ type-specific ones in [Source types](?page=source-types).
 | `mapping` | `rss`, `json`, `html` | [field mapping](?page=field-mapping) |
 | `wcsTypeIds` | `wcs` | plugin type IDs to request |
 | `images` | all | keep the [event images](?page=sources#event-images) the source provides, default `false` |
+| `language` | all | language of its events, a tag such as `en`; default: that of the [content of the instance](?page=languages#language-of-the-content) |
+| `translations` | all but `openlitfass` | `{ "en": { "url": … } }`, what differs in another language ([details](?page=sources#events-in-further-languages)) |
 | `status` | all | written by the pipeline; do not edit |
 
 ## Environment variables
@@ -174,10 +177,11 @@ variables have a matching command-line flag.
 | `OL_LISTEN_ADDR` | `-addr` | `:8080` | `serve`: listen address |
 | `OL_METRICS_ADDR` | `-metrics-addr` | empty | `serve`: address for `/metrics` and the detailed `/healthz`, for example `:9090`; do not make it public. Empty: neither is served ([Monitoring](?page=monitoring)) |
 | `OL_HEALTH_ADDR` | `-health-addr` | `127.0.0.1:8081` if the variable is not set at all | `serve`: address (`host:port`) for a second `/healthz` that is not part of the [connection limit](?page=setup#connection-limit); the image's `HEALTHCHECK` uses it. Set to an empty value, the listener is off: only the site's own `/healthz` ([Health endpoint](?page=monitoring#health-endpoint)) |
-| `OL_LANGUAGE` | `-language` | `instance.json` `language` (`en`) | language of the content and default interface language ([Languages](?page=languages)) |
+| `OL_LANGUAGE` | `-language` | `instance.json` `language` (`en`) | default interface language ([Languages](?page=languages)) |
 | `OL_LANGUAGES` | `-languages` | `instance.json` `languages` (none) | further interface languages, comma-separated |
+| `OL_CONTENT_LANGUAGE` | `-content-language` | `instance.json` `contentLanguage` (`language`) | [language of the content](?page=languages#language-of-the-content) whose source names none |
 | `OL_PUBLIC_DIR` | `-public` | `<instance>/.openlitfass-serve` | `serve`: build directory |
-| `OL_STATIC_PAGES` | `-static-pages` | `instance.json` `staticPages` (`false`) | static event and place pages, pre-rendered start page ([SEO](?page=seo)) |
+| `OL_STATIC_PAGES` | `-static-pages` | `instance.json` `staticPages` (`false`) | pages per event, month and place, pre-rendered lists ([SEO](?page=seo)) |
 | `OL_SITEMAP_GENERATOR` | `-sitemap` | `instance.json` `sitemap` (`false`) | `sitemap.xml` and `robots.txt`; needs `baseUrl` ([SEO](?page=seo)) |
 | `OL_EMBED` | `-embed` | `instance.json` `embed` (`false`) | `embed.html`, an event list for iframes on other websites ([Embedding](?page=embed)) |
 | `OL_BUNDLE` | `-bundle` | `true` | `build-site`, `serve`: bundled and minified scripts and style sheets; `false` for working on the front end ([The front end](?page=architecture#the-front-end)). There is no `instance.json` field |
@@ -257,7 +261,7 @@ is set:
 
 1. the command-line flag (`-static-pages`, `-sitemap`, `-embed`, `-bundle`, `-interval`,
    `-log-client-ip`, `-shutdown-delay`, `-log-format`, `-log-level`,
-   `-language`, `-languages`);
+   `-language`, `-languages`, `-content-language`);
 2. the `OL_` variable (set means not empty);
 3. the field in `instance.json`;
 4. the default.
@@ -316,7 +320,7 @@ cancelled it.
 ### build-site
 
 ```sh
-build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-language tag] [-languages list] [-log-format text|json] [-log-level level] [instance-dir]
+build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-language tag] [-languages list] [-content-language tag] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Builds the static site into `-out` (default `<instance>/public`) from the
@@ -327,7 +331,7 @@ directory first, but only if it created it itself (marker file
 ### serve
 
 ```sh
-serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-language tag] [-languages list] [-log-client-ip full|truncated|off] [-shutdown-delay duration] [-log-format text|json] [-log-level level] [instance-dir]
+serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-language tag] [-languages list] [-content-language tag] [-log-client-ip full|truncated|off] [-shutdown-delay duration] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Fetches and builds in a loop and serves the site and a minimal `/healthz`;

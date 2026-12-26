@@ -233,7 +233,7 @@ The workflow `e2e.yml` also keeps an HTML report and the traces of retried
 tests.
 
 The suite runs once per interface language (`E2E_LANGUAGES`, default `de en`),
-with the other language below its prefix. Specs take texts from the catalogue
+with the other one as a further language. Specs take texts from the catalogue
 (`t()` in `e2e/fixtures.js`) and never hard-code them.
 
 The specs locate elements by role, accessible name and visible text, and
