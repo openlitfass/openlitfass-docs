@@ -143,7 +143,8 @@ images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
 
 Each minor version has its own docs in a folder named after it, such as
 `/v0.15/`. <https://docs.openlitfass.org> leads to the newest released
-version. A version in preparation is marked as such; it describes the release
+version. The docs have versions from 0.15 on; older releases have none. A version
+in preparation is marked as such; it describes the release
 candidates, and this page lists what came with each of them.
 `site/versions.json` in
 [openlitfass-docs](https://github.com/schreibtischhelden/openlitfass-docs)
