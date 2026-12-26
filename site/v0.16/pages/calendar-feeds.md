@@ -22,9 +22,22 @@ every place gets a feed, an empty one too, so a subscription keeps working
 while nothing is on. A feed for a category or place that is removed
 disappears with it.
 
-`data/site.json` lists the feeds for the app under `feeds`
+### Feeds per language
+
+A further [language](?page=languages) has the same files below its directory
+(`en/feeds/all.ics`) when events have
+[translated texts](?page=sources#events-in-further-languages) in it. Its feeds
+carry the translations, the original text where an event has none, and its app,
+static and embed pages link them. Without translated events its pages link the
+feeds above; translations of places alone do not count.
+
+The feeds of a language disappear when no event has a translation any more, and
+subscriptions to them fail until one has.
+
+`data/site.json` lists the feeds of the default language for the app under `feeds`
 ([Data formats](?page=data-formats#sitejson)), and `index.html` links
-`feeds/all.ics` as `<link rel="alternate" type="text/calendar">`.
+the `feeds/all.ics` of its language as
+`<link rel="alternate" type="text/calendar">`.
 
 The feeds of before 0.16.0 (`kalender/alle.ics`, `kalender/kategorie/`,
 `kalender/ort/`, `kalender/termin/`) are still written with the same content,
@@ -52,8 +65,9 @@ interval instead.
 
 ## What is in a feed
 
-Feeds exist once: with the events in their original language and the few texts of
-the feed itself in the default interface [language](?page=languages).
+The feeds in `feeds/` have the events in their original language and the few
+texts of the feed itself in the default interface [language](?page=languages);
+[those of a further language](#feeds-per-language) use that language.
 
 - **Range:** the events in `data/events.json` from today on, up to the
   sources' `daysAhead`. Past events are not in the data, so they also
