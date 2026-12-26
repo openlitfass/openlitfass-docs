@@ -63,7 +63,7 @@ workflow, the status is committed together with the data, so the history of
 a source is in Git:
 
 ```sh
-git log -p -- sources/brotfabrik.json
+git log -p -- sources/buehne.json
 ```
 
 A quick overview of all sources that failed on their last attempt:
@@ -201,7 +201,7 @@ the same status codes:
 
 ```json
 {
-  "instance": "weissens.ee",
+  "instance": "Musterstadt-Termine",
   "serving": true,
   "lastFetch": "2026-11-23T20:37:46Z",
   "lastFetchOk": true,
@@ -357,8 +357,8 @@ Each line is one record: a time, a level, a fixed message and the data as
 fields. The default format is `text`:
 
 ```text
-time=2026-12-22T22:10:17.285Z level=INFO msg="source fetched" source=kino-toni events=82 cache_hits=0 duration=2.35s
-time=2026-12-22T22:10:17.290Z level=ERROR msg="source failed" source=brotfabrik duration=30s err="fetch https://example.org/feed: unexpected status 503 Service Unavailable"
+time=2026-12-22T22:10:17.285Z level=INFO msg="source fetched" source=beispiel-ical events=82 cache_hits=0 duration=2.35s
+time=2026-12-22T22:10:17.290Z level=ERROR msg="source failed" source=beispiel-rss duration=30s err="fetch https://kulturzentrum.example/events/feed: unexpected status 503 Service Unavailable"
 ```
 
 With `json` (`OL_LOG_FORMAT=json`, `instance.json` `logFormat`, flag
@@ -366,7 +366,7 @@ With `json` (`OL_LOG_FORMAT=json`, `instance.json` `logFormat`, flag
 systems such as Loki or Elasticsearch:
 
 ```json
-{"time":"2026-12-22T22:10:17.285Z","level":"INFO","msg":"source fetched","source":"kino-toni","events":82,"cache_hits":0,"duration":2350000000}
+{"time":"2026-12-22T22:10:17.285Z","level":"INFO","msg":"source fetched","source":"beispiel-ical","events":82,"cache_hits":0,"duration":2350000000}
 ```
 
 In `json`, `duration` is in nanoseconds. Text from outside, such as the
