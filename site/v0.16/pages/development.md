@@ -448,7 +448,7 @@ described in [Publishing on GitHub Pages](?page=github-pages#2-dns).
 ## This documentation
 
 The documentation lives in
-[schreibtischhelden/openlitfass-docs](https://github.com/schreibtischhelden/openlitfass-docs):
+[openlitfass/openlitfass-docs](https://github.com/openlitfass/openlitfass-docs):
 Markdown files in `site/`, rendered in the browser by
 [markdown-pages.js](https://github.com/schreibtischhelden/markdown-pages.js).
 `package.json` pins the markdown-pages.js release, which Dependabot raises. On
