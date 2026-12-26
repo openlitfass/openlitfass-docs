@@ -46,11 +46,11 @@ scraping is needed:
 |---|---|---|
 | Meetup | `https://www.meetup.com/{group}/events/ical/` | `ical` |
 | Tockify | `https://tockify.com/api/feeds/ics/{calendar}` | `ical` |
-| WordPress: The Events Calendar | `https://example.org/events/?ical=1`, or the REST API `/wp-json/tribe/events/v1/events` | `ical` or `json` |
-| WordPress: Events Manager | `https://example.org/events.ics` | `ical` |
-| WordPress: Modern Events Calendar | `https://example.org/events/?mec-ical-feed=1` | `ical` |
+| WordPress: The Events Calendar | `https://buehne.example/events/?ical=1`, or the REST API `/wp-json/tribe/events/v1/events` | `ical` or `json` |
+| WordPress: Events Manager | `https://buehne.example/events.ics` | `ical` |
+| WordPress: Modern Events Calendar | `https://buehne.example/events/?mec-ical-feed=1` | `ical` |
 | WordPress: Weekly Class Schedule | no feed; see [wcs](?page=source-types#weekly-class-schedule-wcs) | `wcs` |
-| Squarespace | `https://example.com/events?format=json` | `json` |
+| Squarespace | `https://kulturzentrum.example/events?format=json` | `json` |
 | Embedded Google Calendar | take the calendar ID from the embed code: `https://calendar.google.com/calendar/ical/{ID}/public/basic.ics` | `ical` |
 
 How to recognise WordPress: page source containing `wp-content`, or
