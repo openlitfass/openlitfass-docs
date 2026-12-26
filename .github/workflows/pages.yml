@@ -24,7 +24,7 @@ concurrency:
 
 env:
   # Custom domain for GitHub Pages (written as CNAME). Empty = served at
-  # https://schreibtischhelden.github.io/openlitfass-docs/
+  # https://openlitfass.github.io/openlitfass-docs/
   PAGES_DOMAIN: docs.openlitfass.org
 
 jobs:

@@ -147,7 +147,7 @@ version. The docs have versions from 0.15 on; older releases have none. A versio
 in preparation is marked as such; it describes the release
 candidates, and this page lists what came with each of them.
 `site/versions.json` in
-[openlitfass-docs](https://github.com/schreibtischhelden/openlitfass-docs)
+[openlitfass-docs](https://github.com/openlitfass/openlitfass-docs)
 names the released and the prepared version.
 
 - **Starting a minor or major version:** run `scripts/new-version.sh 0.17`.

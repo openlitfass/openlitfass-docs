@@ -5,7 +5,7 @@
 (function () {
 	'use strict';
 
-	var REPO = 'https://github.com/schreibtischhelden/openlitfass-docs';
+	var REPO = 'https://github.com/openlitfass/openlitfass-docs';
 	var THEME_KEY = 'ol-docs-theme';
 	var params = new URLSearchParams(window.location.search);
 	var currentPage = params.get('page') || '';

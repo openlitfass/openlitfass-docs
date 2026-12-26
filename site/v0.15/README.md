@@ -81,7 +81,7 @@ workflow that publishes to GitHub Pages.
 - Security problems: please report them privately, see the
   [security policy](https://github.com/schreibtischhelden/openlitfass/security/policy).
 - Mistakes in this documentation:
-  [openlitfass-docs](https://github.com/schreibtischhelden/openlitfass-docs),
+  [openlitfass-docs](https://github.com/openlitfass/openlitfass-docs),
   or use "Edit this page on GitHub" at the bottom of every page.
 
 openLitfass is released under the MIT Licence. The category and filter icons
