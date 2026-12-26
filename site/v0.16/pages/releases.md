@@ -87,6 +87,7 @@ images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
 - A red line marks the edge of the map area.
 - Installed apps keep their identity also without `baseUrl`.
 - A further language with translated events has calendar feeds of its own.
+- `title` and `description` of an instance can be given per language.
 
 ### rc.5
 

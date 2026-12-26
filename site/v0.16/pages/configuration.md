@@ -71,6 +71,7 @@ extra keys do not belong in these files: keep notes in a separate file.
 | `name` | required | short name; the wordmark in the header |
 | `title` | `name` | the page `<title>` |
 | `description` | – | `<meta name="description">` and link previews |
+| `translations` | – | [`title` and `description` in further languages](?page=languages#title-and-description) |
 | `baseUrl` | – | public address of the site, which may include a path ([Run under a path of a domain](?page=setup#run-under-a-path-of-a-domain)); needed for the sitemap and canonical URLs, and the fallback link (`baseUrl/#<id>`) for events without their own URL |
 | `timezone` | `Europe/Berlin` | IANA time zone of all event times and of "today"; an unknown zone stops `fetch`, `build-site` and `serve` at start |
 | `language` | `en` | default interface language, a tag such as `de` or `de-AT` ([Languages](?page=languages)); `OL_LANGUAGE` overrides it |

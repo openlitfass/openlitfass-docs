@@ -71,6 +71,34 @@ original language of each event; a further language has
 texts in it. Content in another language than the page
 carries a `lang` attribute, so that screen readers pronounce it correctly.
 
+## Title and description
+
+`title` and `description` in [`instance.json`](?page=configuration) are one
+text each. `translations` gives them per language:
+
+```json
+{
+  "language": "en",
+  "languages": ["de"],
+  "title": "Musterstadt-Termine – events in Musterstadt",
+  "description": "The event calendar for Musterstadt.",
+  "translations": {
+    "de": {
+      "title": "Musterstadt-Termine – Veranstaltungen in Musterstadt",
+      "description": "Der Veranstaltungskalender für Musterstadt."
+    }
+  }
+}
+```
+
+The page title, meta description, Open Graph tags, start page, manifest,
+calendar feed description of a language use its texts, as does the about page's
+fallback text when there is no `about`. A
+language without an entry, or an entry without a field, has the plain `title`
+and `description`, whichever language they are in. The keys are languages
+without a region, such as `de`; anything else is refused. `name`, `shortName`
+and `about` have one text for every language.
+
 ## Addresses
 
 Every view of the app has a page of its own. The path words are English in
