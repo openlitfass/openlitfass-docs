@@ -76,29 +76,90 @@ The *Release* workflow assembles the notes from four parts:
 
 A line naming the container image follows.
 
+## Release candidates of 0.16
+
+What came with which candidate; each one contains all earlier ones. Test
+images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
+
+### rc.6 (not tagged yet)
+
+- Maps show at once when the tiles are the site's own.
+- A red line marks the edge of the map area.
+
+### rc.5
+
+- Every view has its own path with an English word in every language, such as
+  `/events/` or `/de/events/`; the default language has no folder. The static
+  pages moved from `termine/` and `orte/` to `events/` and `places/`, and the
+  old addresses lead to the new ones.
+- The embed has English parameters and the calendar feeds are in `feeds/`; the
+  German parameters and the files in `kalender/` keep working.
+- The static list of the next seven days is dropped: `/events/` has the first
+  day with events prerendered.
+- The overview map fills wide screens.
+- Maps load on click by default, also with the site's own tiles.
+- On touch screens two fingers move the map and one finger scrolls the page.
+- Addresses without a postcode are looked up in the index of addresses; an
+  address with several matches gets no point.
+
+### rc.4
+
+- The dates of a period sit in one box between the arrows of the date bar.
+- The bundles, `data.js`, the style sheets and the start scripts carry a
+  content hash in their file names, so a page only loads the files of its own
+  build.
+- Content in further languages: a source names under `translations` what
+  differs per language, and `fetch` stores the translated texts in
+  `data/translations.<language>.json`.
+- The language of the content is set apart from the interface language:
+  `language` in a source, then `contentLanguage` of the instance, then
+  `language`.
+- Maps without a third party: a workflow renders the map tiles of the instance
+  area from an OpenStreetMap extract, and the maps can be moved and zoomed.
+- Addresses without coordinates are resolved from an index of streets and house
+  numbers written by the same workflow.
+- Examples, fixtures and docs use one fictional scenario.
+
+### rc.3
+
+- The date bar offers Day, Weekend and Period; a period is chosen with two date
+  fields, from and until, instead of a number of days.
+- An instance can run under a path of a domain, such as
+  `https://example.org/calendar/`: `baseUrl` with a path is enough.
+
+### rc.2
+
+- `build-site` bundles and minifies the front end with a source map; a first
+  visit loads 3 scripts instead of 57. `-bundle=false` or `OL_BUNDLE=false`
+  keeps the separate modules.
+
+### rc.1
+
+- The first candidate of 0.16.0, with everything in it that is not listed
+  above. An instance without `schemaVersion` keeps running: the core migrates
+  it in memory and logs an error until it is migrated with the config UI.
+
 ## Documentation versions
 
-<https://docs.openlitfass.org> describes the newest version. Each older minor
-version is a full copy in a folder of its own, such as `/v0.15/`, with a note
-that links to the newest page. A copy is made once, when its version is
-replaced, and changed afterwards only where that version needs a correction.
+Each minor version has its own docs in a folder named after it, such as
+`/v0.15/`. <https://docs.openlitfass.org> leads to the newest released
+version. A version in preparation is marked as such; it describes the release
+candidates, and this page lists what came with each of them.
+`site/versions.json` in
+[openlitfass-docs](https://github.com/schreibtischhelden/openlitfass-docs)
+names the released and the prepared version.
 
-For a new minor or major version, in
-[openlitfass-docs](https://github.com/schreibtischhelden/openlitfass-docs):
+- **Starting a minor or major version:** run `scripts/new-version.sh 0.17`.
+  It copies the latest docs to `site/v0.17/` and marks that version as in
+  preparation. Its docs are written there.
+- **Release candidate:** add what is new since the previous one, from the tag
+  message, to the list of release candidates in the folder of that version.
+- **Release:** in `site/versions.json`, set `latest` to the version and
+  `preparation` to `null`. Nothing is copied or renamed.
+- **Patch release:** correct the folder of its minor version where needed.
 
-1. On a branch from `main`, **before** the docs of the new release are merged,
-   run
-
-   ```sh
-   scripts/new-version.sh 0.16
-   ```
-
-   with the new version. It copies `site/` to `site/v<old>/` and writes the
-   new number to `site/VERSION`.
-2. Merge that pull request, then the docs of the new release.
-
-Patch releases need no copy. The copies of the three newest older minor
-versions are kept; delete older folders in the same pull request.
+The latest version, the one in preparation and the three newest older ones are
+kept; delete older folders when a new one is started.
 
 ## Releasing a version
 

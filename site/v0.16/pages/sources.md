@@ -60,9 +60,9 @@ A complete iCalendar source needs only a few lines:
 ```json
 {
   "type": "ical",
-  "url": "https://example.org/events.ics",
+  "url": "https://buehne.example/events.ics",
   "label": "Freilichtbühne",
-  "homepage": "https://example.org",
+  "homepage": "https://buehne.example",
   "daysAhead": 120,
   "categoryMap": { "Konzert": "Kultur" }
 }
@@ -96,6 +96,8 @@ A complete iCalendar source needs only a few lines:
 | `locationDefault` | – | venue for events without one (`wcs`, `ical`) |
 | `icalUTCAs` | – | `ical` only: read wrong UTC times as `"+01:00"` or `"local"` ([details](?page=source-types#icalendar)) |
 | `images` | `false` | keep the event images the source provides ([Event images](#event-images)) |
+| `language` | – | language of its events, a tag such as `en`, if it is not that of the [content of the instance](?page=languages#language-of-the-content) |
+| `translations` | – | where the source has its events in another language of the site ([Events in further languages](#events-in-further-languages)) |
 | `ignoreRobots` | `false` | skip the robots.txt check, only with the publisher's permission ([User-Agent and robots.txt](#user-agent-and-robotstxt)) |
 | `ignoreTdm` | `false` | skip the TDM reservation check, only with the publisher's permission ([Other opt-out signals](#other-opt-out-signals)) |
 | `ignoreNoindex` | `false` | skip the noindex/noarchive check, only with the publisher's permission ([Other opt-out signals](#other-opt-out-signals)) |
@@ -117,7 +119,7 @@ Filters apply after fetching and mapping, the same way for every source type.
   "daysAhead": 30,
   "categoryFilter": { "deny": ["Sport"] },
   "categoryMap": { "Kino": "Kultur", "Lesung": "Kultur" },
-  "include": [{ "field": "location", "regex": "(?i)weißensee|1308[68]" }],
+  "include": [{ "field": "location", "regex": "(?i)musterstadt|99999" }],
   "exclude": [{ "field": "title", "regex": "(?i)geschlossene gesellschaft" }]
 }
 ```
@@ -187,7 +189,7 @@ happens in one neighbourhood.
 
 ## Linking events to places
 
-`"place": "brotfabrik"` links every event of the source to that place in
+`"place": "beispiel-buehne"` links every event of the source to that place in
 `places.json` (by `id` or one of its `refs`). Use it for sources with a single
 venue. For sources with several venues, set the reference per event with the
 mapping rule `placeRef`. See [Places](?page=places#which-place-an-event-belongs-to).
@@ -250,7 +252,7 @@ The shown version follows `priority` as above. The id of the merged event is
 the one the winning source's event had. The ids the other events had before
 are kept as `aliases` in `data/events.json`, so links that were shared and
 events people starred keep working: the app opens the merged event for them,
-and with [static pages](?page=seo) `termine/<alias>.html` forwards to the
+and with [static pages](?page=seo) `events/<alias>.html` forwards to the
 event's page. If the winning source later stops listing the event while
 another source still does, the event takes the remaining event's id, and the
 former id stays as an alias. No id published for an upcoming event stops
@@ -286,6 +288,73 @@ event are passed over in favour of the place's or the source's.
 ```json
 "hours": "Tu-Su 11:00-18:00"
 ```
+
+## Events in further languages
+
+On a site with [several languages](?page=languages), a source can deliver its
+events in the other ones too. `translations` names, per language other than that of
+the source, what is different there; everything else stays as in the source:
+
+```json
+{
+  "type": "html",
+  "url": "https://buehne.example/programm/",
+  "itemSelector": "li.event",
+  "extract": {
+    "title": "h3",
+    "day": ".day",
+    "time": { "selector": ".time", "regex": "(\\d{1,2}:\\d{2})" }
+  },
+  "mapping": {
+    "title": { "path": "title" },
+    "start": { "template": "{day} {time}", "format": "2. Jan 2006 15:04" }
+  },
+  "translations": {
+    "en": {
+      "url": "https://buehne.example/en/programme/",
+      "extract": { "time": { "selector": ".time", "regex": "(\\d{1,2}:\\d{2} [ap]m)" } },
+      "mapping": { "start": { "format": "2. Jan 2006 3:04 pm" } }
+    }
+  }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `url` | the address in that language |
+| `params` | parameters of the [preset](?page=source-types#presets) that differ, for example its language |
+| `steps` | replaces the [steps](?page=source-types#steps) of the source |
+| `itemsPath`, `itemSelector`, `sectionSelector` | replace those of the source |
+| `extract` | replaces single values, each as a whole |
+| `mapping` | replaces single fields of a rule: above, `template` stays |
+
+Taken over are the **title, description and link** of an event. Date, place,
+price, categories and everything else come from the source itself, and so does
+the choice of events: an event that is only listed in the other language is
+not added. The names of venues and organisers and the categories stay as they
+are.
+
+**Matching:** two entries are the same event if they have the same id
+(`sourceId`, `UID`, `guid`) and date. Without a common id, they need the same
+date, start time and place, and must be the only ones there in both languages;
+among several, the same title or the same image decides. An entry that cannot
+be matched for certain stays untranslated. The dates must therefore be readable
+in both languages: check the `format` first if nothing is matched.
+
+**Without a translation**, visitors see the original text, marked with its
+language for screen readers. This applies to each text on its own.
+
+**When a language fails**, the source does not: its events are kept, the error is
+in the log and in `status.translationErrors`, and the texts of the previous run
+stay as long as the original text is the same. If the publisher
+[opts out](#other-opt-out-signals) for the pages of a language, its texts are
+removed.
+
+**Cost:** each language takes as many requests as the source itself, with its own
+`timeoutSeconds`. Only the languages the site offers are fetched
+(`languages` in `instance.json`), so an entry for another one costs nothing.
+
+Not supported for the type `openlitfass` and for inbox files.
 
 ## Cancelled events
 
@@ -351,7 +420,7 @@ source only where the source allows the use:
 ```json
 {
   "type": "ical",
-  "url": "https://example.org/events.ics",
+  "url": "https://buehne.example/events.ics",
   "images": true
 }
 ```
@@ -375,7 +444,7 @@ Every request a source makes (feeds, APIs, pages, `steps`, `forEach`,
 redirects) identifies openLitfass and the instance:
 
 ```text
-openLitfass/0.9.0 (+https://openlitfass.org; +https://weissens.ee)
+openLitfass/0.9.0 (+https://openlitfass.org; +https://termine.musterstadt.example)
 ```
 
 The second URL is `userAgentContact` from
@@ -751,7 +820,7 @@ Every fetch attempt writes a `status` block back into the source's own file:
 "status": {
   "lastAttempt": "2026-07-13T08:00:12Z",
   "lastSuccess": "2026-07-06T08:00:09Z",
-  "lastError": "fetch https://example.org/feed.xml: unexpected status 404 Not Found"
+  "lastError": "fetch https://kulturzentrum.example/feed.xml: unexpected status 404 Not Found"
 }
 ```
 
@@ -759,6 +828,8 @@ Every fetch attempt writes a `status` block back into the source's own file:
 - `lastSuccess`: the last **successful** fetch. A failure does not update it,
   so it shows how long a source has been broken.
 - `lastError`: the error of the last attempt; absent on success.
+- `translationErrors`: the errors of the [further languages](#events-in-further-languages)
+  by language; absent without any. The attempt still counts as successful.
 
 A source that broke silently (a redesign breaks the mapping, a feed moves)
 shows up in `git diff` of the source file, without searching CI logs. The

@@ -7,11 +7,11 @@ fix this. Both are **off by default**.
 
 | Variable | `instance.json` | Flag | Generates |
 |---|---|---|---|
-| `OL_STATIC_PAGES=true` | `"staticPages": true` | `-static-pages` | `termine/` and `orte/` (or `events/` and `places/`), today's events in the HTML of `/` |
+| `OL_STATIC_PAGES=true` | `"staticPages": true` | `-static-pages` | pages per event, month and place, today's events and the places in the HTML of the app |
 | `OL_SITEMAP_GENERATOR=true` | `"sitemap": true` | `-sitemap` | `sitemap.xml`, `robots.txt` (both need `baseUrl`) |
 
 Both together give full SEO support; the sitemap alone contains only the
-start page. Canonical and Open Graph tags in `index.html` are always present.
+views of the app. Canonical and Open Graph tags are always present.
 
 ## Enabling
 
@@ -47,23 +47,23 @@ addresses.
 
 ## What static pages contain
 
-The directory names below are those of a German site; a site in English or
-another language has `events/` and `places/`
-([Addresses](?page=languages#addresses)). With
-[several languages](?page=languages) the pages exist once per language.
+With [several languages](?page=languages) the pages exist once per language,
+those of a further one below its directory
+([Addresses](?page=languages#addresses)).
 
-- **`termine/index.html`:** the next seven days under day headings, then links
-  to all months.
-- **`termine/<YYYY-MM>/`:** all events of a month, with links to the previous
+- **`events/index.html`**, the start of the app: today's events, or, if there
+  are none today, those of the next day with events, then links to all months.
+  The app replaces them once it has loaded.
+- **`events/<YYYY-MM>/`:** all events of a month, with links to the previous
   and next month and to the days that have events, and a link that opens the
   same days in the app. A month without events says so and links to the next
   one that has some; empty months get a page only within twelve months from
   today.
-- **`termine/<id>.html`:** one page per event with title, description, Open
+- **`events/<id>.html`:** one page per event with title, description, Open
   Graph tags and a schema.org `Event` as JSON-LD. Its `eventStatus` is
   `EventScheduled`, `EventCancelled` or, for a
   [postponed event](?page=sources#postponed-events), `EventPostponed`;
-  `inLanguage` names the language of the content. `offers` has one `Offer` per
+  `inLanguage` names the language of its texts. `offers` has one `Offer` per
   known price: a price without a kind stays one unnamed `Offer`, advance and
   door prices become `Offer`s named "Advance sale" and "Box office", in the
   language of the page. For a
@@ -73,33 +73,30 @@ another language has `events/` and `places/`
   `og:image`, `twitter:image` (with `summary_large_image`) and the JSON-LD
   point to it at the source; the image is never copied. Its share button shares
   this address, so messengers show a preview.
-- **`orte/index.html`** and **`orte/<id>.html`:** the places, with a
+- **`places/index.html`** and **`places/<id>.html`:** the places, with a
   schema.org `Place` and their upcoming events (only with `places.json`). The
   list leaves out the opening hours of today, which would be wrong the day after
   the build.
-- **`index.html`** (`/`) already contains today's events in its HTML, or, if
-  there are none today, those of the next day with events, plus a link to
-  `termine/`. The app replaces this list once it has loaded.
 
 The static pages look like the app: the same header with navigation, language
 menu and colour scheme button, and the same event and place layout. Their
-search field opens the app with the term (`?suche=<text>`, also a
+search field opens the app with the term (`?search=<text>`, also a
 [command](?page=usage#commands)). Without JavaScript, search, the colour scheme
 button, *Saved*, *About* and *Settings* are hidden; navigation, language menu
 and all links work.
 
 Past events no longer get a page. "Today" refers to the time of the last
-build: `serve` rebuilds after every fetch, so after midnight the start page
-is updated with the next fetch.
+build: `serve` rebuilds after every fetch, so after midnight the list of
+events is updated with the next fetch.
 
 ## Sitemap and robots.txt
 
-- `sitemap.xml` lists the start page, and with static pages also `termine/`,
-  the months with events, every event page and the place pages. With several
+- `sitemap.xml` lists the events, the weekend, the places and the About page,
+  and with static pages also the months with events, every event page and the place pages. With several
   languages it lists every version with its `hreflang` alternates, `x-default`
   being the default language.
 - It is plain sitemaps.org XML without a stylesheet, so every browser shows
-  it as an XML tree. The human-readable list is `termine/`.
+  it as an XML tree. The human-readable list is `events/`.
 - `robots.txt` points to the sitemap. A custom `site/robots.txt` takes
   precedence.
 

@@ -2,7 +2,7 @@
 
 `fetch` and `build-site` write JSON files that the front end reads. They are
 also useful for anything else that wants the events of an instance: they are
-public files of the built site, for example `https://weissens.ee/data/events.json`.
+public files of the built site, for example `https://termine.musterstadt.example/data/events.json`.
 
 ## events.json
 
@@ -12,18 +12,18 @@ public files of the built site, for example `https://weissens.ee/data/events.jso
   "generatedAt": "2026-07-05T15:40:00Z",
   "events": [
     {
-      "id": "flohmarkt-am-antonplatz-3f9a1b2c",
-      "title": "Flohmarkt am Antonplatz",
+      "id": "flohmarkt-am-marktplatz-3f9a1b2c",
+      "title": "Flohmarkt am Marktplatz",
       "description": "…",
       "category": "Markt",
       "date": "2026-07-07",
       "startTime": "10:00",
       "endTime": "16:00",
-      "location": { "name": "Antonplatz", "address": "Antonplatz, 13086 Berlin" },
+      "location": { "name": "Marktplatz", "address": "Marktplatz, 99999 Musterstadt" },
       "price": { "free": true, "amount": null },
       "organizer": "Kiezinitiative",
-      "url": "https://example.org/flohmarkt",
-      "image": "https://example.org/img/flohmarkt.jpg",
+      "url": "https://api.musterstadt.example/flohmarkt",
+      "image": "https://api.musterstadt.example/img/flohmarkt.jpg",
       "source": "kiezkalender",
       "sources": ["kiezkalender"],
       "ticketRequired": false,
@@ -53,6 +53,8 @@ public files of the built site, for example `https://weissens.ee/data/events.jso
 | `source` | the source whose version is shown |
 | `sources` | all contributing sources, the shown one first |
 | `aliases` | optional: earlier ids of events that a [fuzzy merge](?page=sources#differently-worded-titles) joined with this one; links to them lead here |
+| `language` | only present if the event is in another language than the [content of the instance](?page=languages#language-of-the-content) |
+| `descriptionLanguage` | only present if the description comes from a source in another language than the rest |
 | `ticketRequired`, `registrationRequired`, `familyFriendly`, `cancelled` | always set |
 | `postponed` | only present, as `true`, when the event was moved to another date ([Postponed events](?page=sources#postponed-events)); such an event is always also `cancelled` |
 | `soldOut` | only present, as `true`, when the source reports the event as sold out ([Sold-out events](?page=sources#sold-out-events)) |
@@ -95,9 +97,9 @@ two never diverge.
   "generatedAt": "2026-11-23T20:37:46Z",
   "sources": [
     {
-      "name": "brotfabrik",
-      "label": "Brotfabrik",
-      "homepage": "https://brotfabrik-berlin.de",
+      "name": "beispiel-ical",
+      "label": "Beispiel-Bühne",
+      "homepage": "https://buehne.example",
       "lastSuccess": "2026-11-23T20:37:32Z"
     }
   ]
@@ -130,20 +132,42 @@ The checked content of the instance's `places.json`, with `types` and
 `hours`) and `hoursView` (the weekly table) to each place, plus `hoursViews` for every further [language](?page=languages), and `holidayDates`
 (public holidays of this and next year) next to `publicHolidays`.
 
+## translations.<language>.json
+
+```json
+{
+  "format": 1,
+  "language": "en",
+  "events": {
+    "lesung-3f9a1b2c": { "title": "Reading", "description": "…", "url": "https://buehne.example/en/lesung" }
+  },
+  "places": {
+    "beispiel-buehne": { "description": "…", "openingHours": "…", "season": "…" }
+  }
+}
+```
+
+The texts of events and places in a [language](?page=languages) of the site other
+than their own, by the `id` in `events.json` and `places.json`. Every text is optional: a
+missing one, or a missing event, has no translation. `fetch` writes the events
+([Events in further languages](?page=sources#events-in-further-languages));
+`build-site` adds the places. Without any text there is no file. Only pages in
+that language load it, and `events.json` stays the same.
+
 ## site.json
 
 The content of `instance.json`, with the defaults for `title`, `language` and
-`shortName` filled in (`language` and `languages` as resolved from the settings) and `version` added if `showVersion` is on. Written by
+`shortName` filled in (`language`, `languages` and `contentLanguage` as resolved from the settings) and `version` added if `showVersion` is on. Written by
 `build-site`, for the front end.
 If the instance has events, `feeds` lists the [calendar
 feeds](?page=calendar-feeds), with paths relative to the site root:
 
 ```json
 "feeds": {
-  "all": "kalender/alle.ics",
-  "categories": { "Natur & Umwelt": "kalender/kategorie/natur-umwelt.ics" },
-  "places": "kalender/ort/",
-  "events": "kalender/termin/"
+  "all": "feeds/all.ics",
+  "categories": { "Natur & Umwelt": "feeds/category/natur-umwelt.ics" },
+  "places": "feeds/place/",
+  "events": "feeds/event/"
 }
 ```
 

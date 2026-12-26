@@ -38,7 +38,7 @@ Each entry in `mapping` is a rule with these fields:
 
 `template` replaces every `{dot.path}` with its value and tidies separators
 next to empty values: if the street is missing,
-`"{street}, {zip} {city}"` gives "13086 Berlin", not ", 13086 Berlin".
+`"{street}, {zip} {city}"` gives "99999 Musterstadt", not ", 99999 Musterstadt".
 `{a|b}` takes the first non-empty value, for example `{beginn|einlass}`.
 
 ### Extracting with regex
@@ -147,8 +147,9 @@ the source uses: `02.01.2006 15:04` for "21.11.2026 20:00",
 - **Several layouts** are separated with `|` and tried in order:
   `"2 Jan 2006 15:04|2 Jan 2006"`. If only a layout without a time matches,
   the event is all-day.
-- **German month names** and abbreviations ("Nov.", "März", "Dezember") are
-  understood in layouts with month names.
+- **German and English month names** and abbreviations ("Nov.", "März",
+  "December") are understood in layouts with month names, whether the layout
+  says `Jan` or `January`.
 - **Without a year** (`"2.1. 15:04"` for "Fr | 20.11."), the nearest year is
   used: the current year, unless the date is more than a month in the past,
   then the next year.
@@ -280,7 +281,7 @@ only detected by its rule.
 1. Look at the raw data first:
 
    ```sh
-   curl -sL "https://example.org/api/events" | python3 -m json.tool | head -50
+   curl -sL "https://api.musterstadt.example/events" | python3 -m json.tool | head -50
    ```
 
 2. Run `fetch` against the instance (see

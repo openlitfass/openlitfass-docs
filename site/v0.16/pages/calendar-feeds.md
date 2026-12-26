@@ -10,10 +10,10 @@ has events (`data/events.json`).
 
 | Path | Content |
 |---|---|
-| `kalender/alle.ics` | all upcoming events |
-| `kalender/kategorie/<slug>.ics` | the events of one category from [`categories.json`](?page=categories); a group includes its members, as in the category filter |
-| `kalender/ort/<place-id>.ics` | the events at one place from [`places.json`](?page=places) |
-| `kalender/termin/<event-id>.ics` | a single event, behind the *Add to calendar* button |
+| `feeds/all.ics` | all upcoming events |
+| `feeds/category/<slug>.ics` | the events of one category from [`categories.json`](?page=categories); a group includes its members, as in the category filter |
+| `feeds/place/<place-id>.ics` | the events at one place from [`places.json`](?page=places) |
+| `feeds/event/<event-id>.ics` | a single event, behind the *Add to calendar* button |
 
 The slug of a category is its name in lower case, with umlauts written out
 and every other character between words replaced by `-`: "Natur & Umwelt"
@@ -24,7 +24,11 @@ disappears with it.
 
 `data/site.json` lists the feeds for the app under `feeds`
 ([Data formats](?page=data-formats#sitejson)), and `index.html` links
-`kalender/alle.ics` as `<link rel="alternate" type="text/calendar">`.
+`feeds/all.ics` as `<link rel="alternate" type="text/calendar">`.
+
+The feeds of before 0.16.0 (`kalender/alle.ics`, `kalender/kategorie/`,
+`kalender/ort/`, `kalender/termin/`) are still written with the same content,
+so existing subscriptions keep working.
 
 Any combination of filters would need a server that builds feeds on
 request. openLitfass sites are static, so there are only these fixed files.
@@ -48,8 +52,8 @@ interval instead.
 
 ## What is in a feed
 
-Feeds exist once, with their texts in the [language](?page=languages) of the
-instance.
+Feeds exist once: with the events in their original language and the few texts of
+the feed itself in the default interface [language](?page=languages).
 
 - **Range:** the events in `data/events.json` from today on, up to the
   sources' `daysAhead`. Past events are not in the data, so they also
@@ -95,7 +99,7 @@ the app they stay separate events; in a feed they become one entry:
   `serie-<hash>@<host>` and stays the same as days pass.
 
 Weekly repeats are not combined. The files for single events
-(`kalender/termin/`) never combine anything.
+(`feeds/event/`) never combine anything.
 
 ## Serving
 

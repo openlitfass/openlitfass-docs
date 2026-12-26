@@ -11,15 +11,15 @@ form, also for recurring events.
 
 ```json
 {
-  "title": "Flohmarkt am Antonplatz",
+  "title": "Flohmarkt am Marktplatz",
   "date": "2026-12-05",
   "startTime": "10:00",
   "endTime": "16:00",
   "category": "Markt",
   "description": "Trödel, Bücher und Kuchen.",
-  "location": { "name": "Antonplatz", "address": "Antonplatz, 13086 Berlin" },
+  "location": { "name": "Marktplatz", "address": "Marktplatz, 99999 Musterstadt" },
   "organizer": "Kiezinitiative",
-  "url": "https://example.org/flohmarkt"
+  "url": "https://api.musterstadt.example/flohmarkt"
 }
 ```
 
@@ -33,6 +33,7 @@ events and logs a warning; every run logs how many inbox events it loaded.
 | `date` | required (unless `repeat` is set), `YYYY-MM-DD` |
 | `startTime`, `endTime` | `HH:MM`; without `startTime` the event is all-day |
 | `description`, `category`, `organizer`, `url` | as for any event |
+| `language` | optional: language of the event, a tag such as `en`, if it is not that of the [content of the instance](?page=languages#language-of-the-content) |
 | `categories` | optional: several categories; the first one is the main category |
 | `image` | optional `https` URL of an image at its source; it is linked, not copied ([Event images](?page=sources#event-images)) |
 | `location` | `{ "name": …, "address": …, "lat": …, "lng": … }`; the coordinates are optional |
@@ -54,7 +55,7 @@ is ignored and logged as a warning.
 
 | File name (without `.json`) | ID |
 |---|---|
-| up to 100 lower-case ASCII letters, digits, `-` and `_`, starting with a letter or digit | the name as it is: `flohmarkt-antonplatz` |
+| up to 100 lower-case ASCII letters, digits, `-` and `_`, starting with a letter or digit | the name as it is: `flohmarkt-marktplatz` |
 | any other name, such as one with capitals, umlauts, spaces or dots | a readable form of the name plus a hash of it: `Frühlingsfest.json` becomes `fruehlingsfest-` and 8 hex digits |
 | `index`, `gemerkt`, `ueber`, `einstellungen`, `orte` and the device names of Windows (`con`, `nul`, …) | the name plus its hash |
 
@@ -74,7 +75,7 @@ For opening hours, weekly classes and similar, use `repeat` instead of
   "description": "Montag bis Freitag 9–16:30 Uhr, außer an Feiertagen.",
   "startTime": "09:00",
   "endTime": "16:30",
-  "location": { "name": "Kinderbauernhof", "address": "Musterweg 2, 12345 Berlin" },
+  "location": { "name": "Kinderbauernhof", "address": "Musterstraße 2, 99999 Musterstadt" },
   "repeat": {
     "weekdays": ["mo", "di", "mi", "do", "fr"],
     "from": "10-01",

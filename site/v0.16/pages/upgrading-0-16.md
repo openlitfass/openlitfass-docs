@@ -12,7 +12,7 @@ order.
 | is any instance | [migrate it](#2-migrate-the-instance) |
 | sets no `language` | it [was German and is now English](#language) unless the migration sets `de` |
 | has its own HTML pages or scripts in `site/` | [rename tokens and link the style sheets](#3-own-pages-and-theme) |
-| has `language` other than German | [the addresses change](#5-addresses) |
+| has proxy rules, statistics or own pages that name addresses | [the addresses change](#5-addresses) |
 | has its own `web/` directory | [update it](#4-custom-web-directory) |
 
 ## 2. Migrate the instance
@@ -90,11 +90,25 @@ text keys and the current templates. Compare your copy with the core's
 
 ## 5. Addresses
 
-Path names follow the language. A German site keeps `termine/` and `orte/`.
-A site with `language` `en` or another non-German language now has `events/`
-and `places/`; the old addresses redirect
-([Addresses](?page=languages#addresses)). Update reverse proxy or CDN rules
-that name `termine/` or `embed.html`.
+Every view has a real path with an English word, in every language
+([Addresses](?page=languages#addresses)). The former addresses lead to the new
+ones, so shared links, installed apps and embeds keep working:
+
+| Before | Now |
+|---|---|
+| `/`, `/#tag/2026-12-26` | `/events/`, `/events/#2026-12-26` |
+| `/#<event-id>` | `/events/#<event-id>` |
+| `/#wochenende/…`, `/#woche/…`, `/#zeitraum/…` | `/weekend/#…`, `/period/#…` |
+| `/#orte`, `/#ort/<id>` | `/places/`, `/places/#<id>` |
+| `/#gemerkt`, `/#ueber`, `/#einstellungen` | `/saved/`, `/about/`, `/settings/` |
+| `/termine/<id>.html`, `/orte/<id>.html` | `/events/<id>.html`, `/places/<id>.html` |
+| `/kalender/alle.ics` and the other feeds | `/feeds/all.ics`; the former files are still written |
+| `embed.html?kategorie=…&tage=…` | `embed.html?category=…&days=…`; the [former names](?page=embed#url-parameters) still work |
+
+Update reverse proxy or CDN rules that name `termine/` or `orte/`, and links
+in your own pages below `site/`. An instance with a directory `events/`,
+`weekend/`, `period/`, `places/`, `saved/`, `about/`, `settings/` or
+`feeds/` in `site/` has to rename it.
 
 ## 6. Update the image
 
@@ -118,7 +132,7 @@ site.
   `hours` they get those times and are left out on closed days.
 - An `end` on a later day in an `rss`, `json` or `html` mapping gives one
   event per day (timed events only from 24 hours on).
-- `termine/` (or `events/`) shows the next seven days; all events are on
+- The static list of events has the events of today; all others are on
   [month pages](?page=seo#what-static-pages-contain).
 - Visitors find the period in the date bar, subscribing on the About page and
   the settings there, too ([Using the calendar](?page=usage)).

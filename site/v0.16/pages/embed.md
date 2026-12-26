@@ -20,8 +20,8 @@ Paste this into the other website, with the instance's address and the
 filters you need:
 
 ```html
-<iframe src="https://weissens.ee/embed.html?kategorie=Kultur&tage=14"
-        title="Veranstaltungen in Weißensee"
+<iframe src="https://termine.musterstadt.example/embed.html?category=Kultur&days=14"
+        title="Veranstaltungen in Musterstadt"
         style="width:100%;height:600px;border:0" loading="lazy"></iframe>
 ```
 
@@ -32,8 +32,8 @@ address:
 ```html
 <script>
 addEventListener("message", function (e) {
-  if (e.origin !== "https://weissens.ee" || !e.data || e.data.type !== "openlitfass:height") return;
-  document.querySelector('iframe[src^="https://weissens.ee/embed.html"]').style.height = e.data.height + "px";
+  if (e.origin !== "https://termine.musterstadt.example" || !e.data || e.data.type !== "openlitfass:height") return;
+  document.querySelector('iframe[src^="https://termine.musterstadt.example/embed.html"]').style.height = e.data.height + "px";
 });
 </script>
 ```
@@ -44,17 +44,19 @@ The message carries only the page height in pixels, nothing else.
 
 | Parameter | Example | Effect |
 |---|---|---|
-| `kategorie` | `kategorie=Musik` | only events of this main category; may be repeated (`kategorie=Musik&kategorie=Kino`); a [category group](?page=categories) includes its members. Not case-sensitive |
-| `ort` | `ort=brotfabrik` | only events at this [place](?page=places) (its `id`), or whose venue name contains the text |
-| `beginn` | `beginn=2027-06-11` | first day; default today |
-| `tage` | `tage=14` | only the next n days, counted from `beginn` |
-| `anzahl` | `anzahl=10` | at most n events |
-| `design` | `design=dunkel` | `hell`, `dunkel` or `auto` (default: the visitor's system setting) |
-| `akzent` | `akzent=%23B4532A` | accent colour of the category labels, `#rgb` or `#rrggbb`; write `#` as `%23`, or leave it out |
+| `category` | `category=Musik` | only events of this main category; may be repeated (`category=Musik&category=Kino`); a [category group](?page=categories) includes its members. Not case-sensitive |
+| `place` | `place=beispiel-buehne` | only events at this [place](?page=places) (its `id`), or whose venue name contains the text |
+| `start` | `start=2027-06-11` | first day; default today |
+| `days` | `days=14` | only the next n days, counted from `start` |
+| `limit` | `limit=10` | at most n events |
+| `theme` | `theme=dark` | `light`, `dark` or `auto` (default: the visitor's system setting) |
+| `accent` | `accent=%23B4532A` | accent colour of the category labels, `#rgb` or `#rrggbb`; write `#` as `%23`, or leave it out |
 
-The parameter names are German and are not translated. Unknown parameters and
-invalid values are ignored. A span that has begun keeps its end, and days that
-are over are not shown, so `beginn=2027-06-11&tage=3` embeds a festival
+The names are the same in every language. The German ones of before 0.16.0
+(`kategorie`, `ort`, `beginn`, `tage`, `anzahl`, `design` with `hell` and
+`dunkel`, `akzent`) still work, so existing embeds need no change. Unknown
+parameters and invalid values are ignored. A span that has begun keeps its end, and days that
+are over are not shown, so `start=2027-06-11&days=3` embeds a festival
 weekend. Without JavaScript the list shows all events of the page, unfiltered.
 
 ## What the page contains
@@ -73,8 +75,8 @@ weekend. Without JavaScript the list shows all events of the page, unfiltered.
   to the whole calendar.
 - A subscribe link in the footer adds the events to the visitor's calendar
   app ([calendar feeds](?page=calendar-feeds)). It offers the feed of the
-  one category (`kategorie`) or place (`ort` with a place `id`) the embed
-  is filtered by, else all events; `tage` and `anzahl` don't change it.
+  one category (`category`) or place (`place` with a place `id`) the embed
+  is filtered by, else all events; `days` and `limit` don't change it.
   Without calendar feeds, for example before the first fetch, there is no
   link.
 

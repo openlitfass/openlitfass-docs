@@ -9,28 +9,18 @@ texts are quoted here; a German site shows the German ones
 
 ## Header and navigation
 
-On wider screens (from 48rem, about 768 px) the header holds the logo, the
-search field, the language menu (only on sites with several languages) and the
-light/dark switch. Below it, a row of navigation entries leads to *Events*,
-*Places* (only with [places](?page=places)), *Saved* and *About*; the header
-stays at the top.
+The date bar summarises what is shown: `[‹] [today] [from – until] [›]`, the
+filter button and the switch *Day* | *Weekend* | *Period*. On small screens the
+dates have a row of their own.
 
-On phones, the header has a lens instead of the search field and scrolls away;
-the navigation is at the bottom. It slides out while the visitor scrolls down
-and comes back when they scroll up, at the end of the page and when it has the
-keyboard focus. In a window lower than 500 px, nothing sticks.
-
-## Periods
-
-The date bar summarises what is shown: `[‹] [today] [date] [›]`, the filter
-button and the choice of the period.
-
+- **Period:** a day, the weekend, or a period. The box between the arrows holds
+  its dates: one for a day, two for a weekend or a period. A new date of a
+  weekend jumps to that weekend. The first time *Period* covers today and the
+  six days after it; it has at most 60 days. An end date before the start date
+  is corrected, and a start date after the end date moves the period along.
 - The calendar button jumps back to today.
-- The arrows step through the period; the date opens the native date picker.
-- The period is *Day*, *Weekend* or *7 days*. While *7 days* is chosen, a
-  field sets the number of days (1 to 60), and the choice shows it, for
-  example "10 days". The arrows move by that length; choosing *7 days* again
-  starts from the preset.
+- The arrows move by the length of the selected period. The dates are native
+  date fields with the date picker of the browser.
 - Swiping the list does the same as the arrows, and so do the left and right
   arrow keys ([Swiping](#swiping)). While a search covers all days, swiping,
   arrows and the period do nothing.
@@ -38,8 +28,8 @@ button and the choice of the period.
   begun keeps its end.
 
 The period is part of the address, so a view can be shared:
-`#tag/2026-11-22`, `#wochenende/…`, `#woche/<start>` for seven days and
-`#zeitraum/<start>/<days>` otherwise.
+`/events/#2026-11-22`, `/weekend/#…`, `/period/#<start>` for seven days and
+`/period/#<start>/<days>` otherwise ([Addresses](?page=languages#addresses)).
 
 ## Filters
 
@@ -267,7 +257,6 @@ available offline. Installable icons need `site/icon-192.png` and
 
 ## Without JavaScript
 
-With [static pages](?page=seo) enabled, the start page already contains today's
-events, and `termine/` (`events/`) lists the next seven days with links to
-month pages and a page per event. Visitors without JavaScript and search
+With [static pages](?page=seo) enabled, `/events/` already contains today's
+events, with links to the month pages and a page per event. Visitors without JavaScript and search
 engines see those.
