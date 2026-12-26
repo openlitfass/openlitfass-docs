@@ -21,6 +21,8 @@ site/
   404.md               shown for an unknown ?page=
   index.html           page shell with the Content Security Policy
   404.html             GitHub Pages' page for unknown paths
+  VERSION              openLitfass minor version the pages describe
+  v<X.Y>/              copy of the docs of an older version
   assets/
     setup.js           renderer options and saved theme, before rendering
     docs.js            navigation, search, contents, code highlighting, theme switch
@@ -29,6 +31,8 @@ site/
 scripts/
   assemble.sh          renderer + site/ → finished site
   preview.sh           local preview at http://localhost:8000 (Docker)
+  new-version.sh       release step: keeps the current docs as an older version
+  check-versions.sh    checks that the version folders are complete (CI)
   renderer-ref.sh      prints the markdown-pages.js release pinned in package.json
 package.json           pins the markdown-pages.js release (not an npm package)
 .github/
