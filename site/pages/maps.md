@@ -40,8 +40,9 @@ In `instance.json`:
 
 What a visitor has chosen in the [settings](?page=settings) wins in both cases.
 
-A point outside `mapArea` gets no map when the tiles are your own, only the
-link for the route.
+A red line marks the edge of `mapArea` when the tiles are your own. On the two
+lowest zoom levels it frames the area; closer up the map ends at it. A point
+outside `mapArea` then gets no map, only the link for the route.
 
 > **Note:** the tiles have to come from OpenStreetMap data: the map credits
 > OpenStreetMap. A server that asks for another credit does not fit.
