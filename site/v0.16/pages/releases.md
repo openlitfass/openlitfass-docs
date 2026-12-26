@@ -81,7 +81,13 @@ A line naming the container image follows.
 What came with which candidate; each one contains all earlier ones. Test
 images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
 
-### rc.6 (not tagged yet)
+### After rc.6 (not tagged yet)
+
+- The template workflow runs `fetch` without the update check
+  (`OL_UPDATE_CHECK=false`): Dependabot proposes new images there.
+- The Containerfile and the Dockerfiles are linted with hadolint.
+
+### rc.6
 
 - Maps show at once when the tiles are the site's own.
 - A red line marks the edge of the map area.
