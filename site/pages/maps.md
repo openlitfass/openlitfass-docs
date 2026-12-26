@@ -1,12 +1,12 @@
 # Maps
 
 Event and place pages show a map, and the places page an overview of all
-places. A map loads after a click. Visitors move and zoom it with the mouse, two
-fingers, the buttons or the keyboard. No map library is involved.
+places. Visitors move and zoom it with the mouse, two fingers, the buttons or the
+keyboard. No map library is involved.
 
-Out of the box the tiles come from the servers of OpenStreetMap. An instance can
-also serve [its own tiles](#tiles-of-your-own): visitors then contact nobody
-else.
+Out of the box the tiles come from the servers of OpenStreetMap, after a
+click. An instance can also serve [its own tiles](#tiles-of-your-own): the map
+then appears at once and visitors contact nobody else.
 
 With an [index of addresses](#addresses-without-coordinates), events and places
 appear on the map even if nobody has entered their coordinates.
@@ -33,9 +33,12 @@ In `instance.json`:
 
 `OL_MAP_TILES` and `-map-tiles` override `mapTiles`.
 
-Maps load after a click, unless a visitor has chosen otherwise in the
-[settings](?page=settings). If the tiles come from another server, a note below
-the button names it.
+| Tiles from | Shown |
+|---|---|
+| the site itself (a path) | at once |
+| another server | after a click; the note below the button names the server |
+
+What a visitor has chosen in the [settings](?page=settings) wins in both cases.
 
 A point outside `mapArea` gets no map when the tiles are your own, only the
 link for the route.

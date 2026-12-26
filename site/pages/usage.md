@@ -183,8 +183,8 @@ Tapping an event opens its details with a shareable address (`/#<event-id>`):
   ([Event images](?page=sources#event-images)): by default a button *Load image
   from …*, loaded only after a click;
 - when coordinates are known, the [map](#the-map), and *Plan route*, which opens
-  OpenStreetMap directions in a new tab. The map loads only after a click on
-  *Show map*. Maps and images can be set to load
+  OpenStreetMap directions in a new tab. If the map comes from another server,
+  it loads only after a click on *Show map*. Maps and images can be set to load
   always or never in the [settings](?page=settings);
 - *Add to calendar* downloads an `.ics` file
   ([Calendar feeds](?page=calendar-feeds));
@@ -248,7 +248,7 @@ instead.
 the place.
 
 The **settings** section holds the language (only with several), the colour
-scheme, whether maps and event images load after a click,
+scheme, whether maps and event images from other servers load after a click,
 always or never, and everything the calendar has stored in the browser, with
 buttons to delete it. Details: [Settings on the device](?page=settings).
 

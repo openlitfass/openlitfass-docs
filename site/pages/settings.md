@@ -49,7 +49,7 @@ copy.
 | `v` | SemVer | – | openLitfass version in which the format last changed |
 | `rev` | integer | `0` | change within that version (see below) |
 | `theme` | `system`, `light`, `dark` | `system` | colour scheme; `system` follows `prefers-color-scheme` |
-| `maps` | `click`, `auto`, `off` | `click` | [map](?page=maps) tiles: after a click, always, never |
+| `maps` | `click`, `auto`, `off` | `click` | [map](?page=maps) tiles: after a click, always, never; while nothing is stored, tiles from the site itself load at once |
 | `language` | `""`, `de`, `en` | `""` | interface [language](?page=languages) the visitor chose; `""` follows the browser |
 | `images` | `click`, `auto`, `off` | `click` | [event images](?page=sources#event-images) from the source: after a click, always, never |
 
