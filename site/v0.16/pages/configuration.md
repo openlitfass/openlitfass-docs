@@ -86,6 +86,10 @@ extra keys do not belong in these files: keep notes in a separate file.
 | `staticPages` | `false` | pages per event, month and place, pre-rendered lists ([SEO](?page=seo)); `OL_STATIC_PAGES` overrides it |
 | `sitemap` | `false` | `sitemap.xml` and `robots.txt`; needs `baseUrl` ([SEO](?page=seo)); `OL_SITEMAP_GENERATOR` overrides it |
 | `embed` | `false` | `embed.html`, an event list for iframes on other websites ([Embedding](?page=embed)); `OL_EMBED` overrides it |
+| `mapTiles` | the servers of OpenStreetMap | address of the map tiles with `{z}`, `{x}` and `{y}` ([Maps](?page=maps)); `OL_MAP_TILES` overrides it |
+| `mapArea` | – | `{ "south", "west", "north", "east" }` in degrees, where the maps end ([Maps](?page=maps#settings)) |
+| `mapMinZoom` | `12` with `mapTiles`, else `0` | lowest zoom level of the maps |
+| `mapMaxZoom` | `17` | highest zoom level of the maps |
 | `fetchIntervalMinutes` | `360` | `serve`: minutes between fetch runs; `0` = only serve; `OL_FETCH_INTERVAL` overrides it |
 | `fetchTimeoutMinutes` | `5` | time limit of a whole fetch run; the sources run one after another, so raise it for many or paced (`requestDelaySeconds`) sources; `OL_FETCH_TIMEOUT` overrides it |
 | `userAgentContact` | `baseUrl` | URL or `mailto:` address added to the [User-Agent](?page=sources#user-agent-and-robotstxt) of every source request, so site operators can see which instance fetches; `OL_USER_AGENT_CONTACT` overrides it |
@@ -184,6 +188,7 @@ variables have a matching command-line flag.
 | `OL_STATIC_PAGES` | `-static-pages` | `instance.json` `staticPages` (`false`) | pages per event, month and place, pre-rendered lists ([SEO](?page=seo)) |
 | `OL_SITEMAP_GENERATOR` | `-sitemap` | `instance.json` `sitemap` (`false`) | `sitemap.xml` and `robots.txt`; needs `baseUrl` ([SEO](?page=seo)) |
 | `OL_EMBED` | `-embed` | `instance.json` `embed` (`false`) | `embed.html`, an event list for iframes on other websites ([Embedding](?page=embed)) |
+| `OL_MAP_TILES` | `-map-tiles` | `instance.json` `mapTiles` (the servers of OpenStreetMap) | address of the map tiles ([Maps](?page=maps)) |
 | `OL_BUNDLE` | `-bundle` | `true` | `build-site`, `serve`: bundled and minified scripts and style sheets; `false` for working on the front end ([The front end](?page=architecture#the-front-end)). There is no `instance.json` field |
 | `OL_HTTP_CACHE` | – | `instance.json` `httpCache` (`true`) | `fetch`, `serve`: HTTP cache on or off ([HTTP cache](?page=sources#http-cache)) |
 | `OL_HTTP_CACHE_MAX_MB` | – | `instance.json` `httpCacheMaxMB` (`256`) | `fetch`, `serve`: size limit of the HTTP cache in MiB ([HTTP cache](?page=sources#http-cache)) |
@@ -261,7 +266,7 @@ is set:
 
 1. the command-line flag (`-static-pages`, `-sitemap`, `-embed`, `-bundle`, `-interval`,
    `-log-client-ip`, `-shutdown-delay`, `-log-format`, `-log-level`,
-   `-language`, `-languages`, `-content-language`);
+   `-language`, `-languages`, `-content-language`, `-map-tiles`);
 2. the `OL_` variable (set means not empty);
 3. the field in `instance.json`;
 4. the default.
@@ -310,7 +315,9 @@ fetch [-version] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Fetches all sources and the inbox and writes `data/events.json`,
-`data/categories.json` and `data/sources.json`. It also writes the `status` of
+`data/categories.json` and `data/sources.json`, and with an
+[index of addresses](?page=maps#addresses-without-coordinates)
+`data/place-coordinates.json`. It also writes the `status` of
 each source and deletes expired inbox files. It writes nothing while there is
 no active source and no inbox event, and it never replaces existing data with
 an empty list. It exits with 1 if the run fails or nothing was written because
@@ -320,7 +327,7 @@ cancelled it.
 ### build-site
 
 ```sh
-build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-language tag] [-languages list] [-content-language tag] [-log-format text|json] [-log-level level] [instance-dir]
+build-site [-version] [-web dir] [-out dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-language tag] [-languages list] [-content-language tag] [-map-tiles address] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Builds the static site into `-out` (default `<instance>/public`) from the
@@ -331,7 +338,7 @@ directory first, but only if it created it itself (marker file
 ### serve
 
 ```sh
-serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-language tag] [-languages list] [-content-language tag] [-log-client-ip full|truncated|off] [-shutdown-delay duration] [-log-format text|json] [-log-level level] [instance-dir]
+serve [-version] [-addr :8080] [-interval 6h] [-metrics-addr addr] [-health-addr addr] [-public dir] [-web dir] [-static-pages] [-sitemap] [-embed] [-bundle=false] [-language tag] [-languages list] [-content-language tag] [-map-tiles address] [-log-client-ip full|truncated|off] [-shutdown-delay duration] [-log-format text|json] [-log-level level] [instance-dir]
 ```
 
 Fetches and builds in a loop and serves the site and a minimal `/healthz`;

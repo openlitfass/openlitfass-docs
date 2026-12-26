@@ -45,7 +45,7 @@ It writes its colours into a marked block at the end and keeps the rest.
 | `--color-primary-50` … `-900` | header, buttons, active elements; the dark mode is built from the dark shades |
 | `--color-neutral-0` … `-900` | page and card backgrounds, text |
 | `--color-accent-500` | fills, such as chosen filters and the logo accent |
-| `--color-success-*`, `--color-warning-*`, `--color-danger-*`, `--color-info-*` | running events (success), cancelled and sold out (danger), warning, information; each with `-100`, `-500` and `-text-on-500` |
+| `--color-success-*`, `--color-warning-*`, `--color-danger-*`, `--color-info-*` | running events (success), cancelled, sold out and the line around the map area (danger), warning, information; each with `-100`, `-500` and `-text-on-500` |
 | `--bg-page`, `--bg-surface`, `--text-primary`, `--text-secondary`, `--border-color`, `--accent-primary`, `--accent-primary-text`, `--focus-ring`, `--focus-ring-text` | the light and dark theme, derived from the scales above |
 
 Overriding the scales is usually enough; most theme tokens follow, a few are
@@ -217,7 +217,8 @@ The privacy policy should mention:
 - the host of the site and its server logs;
 - the map tiles from `tile.openstreetmap.org`, which are loaded after a click
   on *Show map*, or at once if the visitor has chosen so in the
-  settings, and receive the visitor's IP address;
+  settings, and receive the visitor's IP address; not needed with
+  [tiles of your own](?page=maps#tiles-of-your-own);
 - event images, if a source has them enabled, loaded from the organiser's
   server, which receives the visitor's IP address;
 - that saved events, the light/dark choice and a chosen language are stored only in the

@@ -1,0 +1,172 @@
+# Maps
+
+Event and place pages show a map, and the places page an overview of all
+places. Visitors move and zoom it with the mouse, two fingers, the buttons or the
+keyboard. No map library is involved.
+
+Out of the box the tiles come from the servers of OpenStreetMap, after a
+click. An instance can also serve [its own tiles](#tiles-of-your-own): the map
+then appears at once and visitors contact nobody else.
+
+With an [index of addresses](#addresses-without-coordinates), events and places
+appear on the map even if nobody has entered their coordinates.
+
+## Settings
+
+In `instance.json`:
+
+```json
+{
+  "mapTiles": "tiles/{z}/{x}/{y}.webp",
+  "mapArea": { "south": 51.12, "west": 10.40, "north": 51.20, "east": 10.50 },
+  "mapMinZoom": 12,
+  "mapMaxZoom": 17
+}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `mapTiles` | the servers of OpenStreetMap | address of the tiles, with `{z}`, `{x}` and `{y}` once each: a path within the site without a leading slash, or an `https` address |
+| `mapArea` | – | the area of the map in degrees; the map ends at its sides |
+| `mapMinZoom` | `12` with `mapTiles`, else `0` | lowest zoom level, 0 to 20 |
+| `mapMaxZoom` | `17` | highest zoom level, 0 to 20 |
+
+`OL_MAP_TILES` and `-map-tiles` override `mapTiles`.
+
+| Tiles from | Shown |
+|---|---|
+| the site itself (a path) | at once |
+| another server | after a click; the note below the button names the server |
+
+What a visitor has chosen in the [settings](?page=settings) wins in both cases.
+
+A red line marks the edge of `mapArea` when the tiles are your own. On the two
+lowest zoom levels it frames the area; closer up the map ends at it. A point
+outside `mapArea` then gets no map, only the link for the route.
+
+> **Note:** the tiles have to come from OpenStreetMap data: the map credits
+> OpenStreetMap. A server that asks for another credit does not fit.
+
+## Tiles of your own
+
+The workflow
+[`render-map.yml`](https://github.com/schreibtischhelden/openlitfass/blob/main/example-instance/.github/workflows/render-map.yml)
+renders the tiles of `mapArea` on GitHub Actions.
+
+1. Copy `render-map.yml` from the example instance into `.github/workflows/`.
+   In an older instance, also copy the step "Get the map tiles and the index of
+   addresses" of `update-events.yml`, and add `site/tiles/` to `.gitignore`.
+2. Set `mapArea` in `instance.json` and push it to the default branch. On
+   [openstreetmap.org](https://www.openstreetmap.org/export), *Export* shows the
+   four sides of the visible section.
+3. Start *Actions → Render map → Run workflow*. It writes the tiles into the
+   branch `tiles`.
+4. Set `mapTiles` to `tiles/{z}/{x}/{y}.webp` and push. The next run of
+   `update-events.yml` puts the tiles into the site.
+
+Run the workflow again after a change of the area or the zoom levels, and now
+and then for newer map data. Each run replaces the branch, so the repository
+does not collect old tiles.
+
+### Size
+
+Each zoom level has about four times as many tiles as the one before. For a
+city district of 5 × 6 km:
+
+| Zoom levels | Tiles | Size |
+|---|---|---|
+| 12 to 16 | 370 | 7 MB |
+| 12 to 17 | 1,266 | 18 MB |
+
+The lowest levels are rendered wider than the area, so that the map of all
+places fills its frame on wide screens.
+
+House numbers are readable from level 17. The workflow stops above 20,000 tiles
+(`MAX_TILES`), because an area of that size is more likely a slip.
+
+### Without GitHub Actions
+
+`build-site` and `serve` copy everything in `site/` into the site, so
+`site/tiles/` is all they need. With the branch `tiles` in your repository:
+
+```sh
+git fetch origin tiles
+git archive FETCH_HEAD tiles | tar -x -C site
+```
+
+Tiles from any other renderer work, too, if they are 256 or 512 pixels wide and
+follow the usual `{z}/{x}/{y}` scheme.
+
+> **Important:** do not download tiles in bulk from `tile.openstreetmap.org`.
+> Its [usage policy](https://operations.osmfoundation.org/policies/tiles/)
+> forbids it.
+
+## Addresses without coordinates
+
+Many sources name an address but no coordinates. `fetch` can look them up in an
+index of the house numbers and streets in the area. It asks no geocoder, and
+the index is not part of the site.
+
+1. In `render-map.yml`, set `EXTRACT_URL` to the smallest region of
+   [Geofabrik](https://download.geofabrik.de) that contains the area, for example
+   `https://download.geofabrik.de/europe/germany/berlin-latest.osm.pbf`.
+2. Run the workflow. It adds `addresses.json` to the branch `tiles`, and
+   `update-events.yml` hands it to `fetch` as `cache/addresses.json`.
+
+`fetch` then looks up
+
+- events without coordinates that are not at a [place](?page=places) with some;
+- places without `lat` and `lon`. The result goes to
+  `data/place-coordinates.json`; `places.json` stays as it is.
+
+Coordinates from a source or from `places.json` always win.
+
+### Which addresses are found
+
+An address that does not match clearly gets no point rather than a wrong one.
+
+| Address | Found |
+|---|---|
+| `Musterstraße 4, 12345 Musterstadt` | yes |
+| `Community centre, room 2, Musterstr. 4, 12345 Musterstadt` | yes: one part has to start with the street, "Str." counts as "Straße" |
+| `Musterstraße 4 c, 12345 Musterstadt` | yes, at number 4 if the map does not know 4c |
+| `Musterstraße, 12345 Musterstadt` | the middle of the street, if it is at most 1 km long and exists once in the area |
+| `Musterstraße 4, Musterstadt` | yes, if the area has this address only once |
+| `Musterstraße 4, 54321 Anderswo` | no, if no address in the area has this postcode |
+| `Musterstraße 99, 12345 Musterstadt` | no, if the map does not know number 99 |
+
+Without a postcode, an address counts as one in the area. If it fits several
+places there, it gets no point, and the log line `addresses match several places`
+names it: add the postcode. An address in another town without a postcode can
+land on a street of the same name in the area, so sources that reach beyond it
+should name postcodes.
+
+The log line `addresses looked up` says how many events and places got
+coordinates and how many addresses of events found no match.
+
+> **Note:** the [`area`](?page=sources#area) of a source uses these coordinates
+> too. A source that dropped events for lack of coordinates can keep more of
+> them once there is an index.
+
+A missing or unreadable index never stops a run: it is logged, and the
+addresses stay without coordinates.
+
+### Making the index yourself
+
+The workflow uses [osmium](https://osmcode.org/osmium-tool/) and the command
+`address-index` of the image:
+
+```sh
+osmium extract --bbox 10.40,51.12,10.50,51.20 -o area.osm.pbf region.osm.pbf
+osmium tags-filter -o addresses.osm.pbf area.osm.pbf nwr/addr:housenumber w/highway nwr/place=square
+osmium export -f geojsonseq -x print_record_separator=false -o addresses.geojsonseq addresses.osm.pbf
+docker run --rm -i -v "$PWD/cache:/out" ghcr.io/schreibtischhelden/openlitfass \
+  openlitfass address-index -out /out/addresses.json < addresses.geojsonseq
+```
+
+## Licence
+
+Tiles and index are made from OpenStreetMap data, which is under the
+[Open Database License](https://www.openstreetmap.org/copyright). The maps show
+the credit "© OpenStreetMap contributors" themselves. The branch `tiles` carries the notice
+for anyone who copies its files.
