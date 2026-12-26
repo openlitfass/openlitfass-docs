@@ -262,6 +262,37 @@ the limit per address does not apply to; for a proxy on a public address
 see the note in [Connection limit](#connection-limit), and for HTTPS see
 [HTTPS and a custom domain](#https-and-a-custom-domain).
 
+### Run under a path of a domain
+
+The site can live below a path of a domain that serves other things, such as
+`https://musterstadt.example/calendar/`. Set `baseUrl` in `instance.json` to that
+address; there is no further setting. The pages link each other relatively, and
+`baseUrl` gives the error page, canonical addresses, the sitemap and the
+calendar feeds their absolute ones. Without `baseUrl` the error page finds
+neither its style sheets nor its links.
+
+A reverse proxy may strip the path or keep it: `serve` takes the path of
+`baseUrl` off requests that have it, and redirects `/calendar` to
+`/calendar/`. With nginx, keeping the path:
+
+```nginx
+location = /calendar { return 301 /calendar/; }
+location /calendar/ {
+    proxy_pass http://127.0.0.1:8080;
+}
+```
+
+With `proxy_pass http://127.0.0.1:8080/;` (with the slash) nginx strips it.
+
+- **A path that is also a directory of the site** (`events`, `termine`,
+  `places`, `orte`, `data`, `en`, …) needs a proxy that keeps the path, or
+  `serve` takes it off twice. `build-site` warns about such a path.
+- **`robots.txt`** is only read at the root of a host. Name the sitemap in the
+  host's own file: `Sitemap: https://musterstadt.example/calendar/sitemap.xml`.
+- **Several instances on one domain** keep their offline copies, saved events
+  and calendar feeds apart. They share the visitor's settings, such as the
+  colour scheme and the language, and "delete all data" clears all of them.
+
 ### Timeouts
 
 A connection that is slow or silent loses its place after a bounded time,
@@ -339,7 +370,7 @@ also sends [security headers](#security-headers).
 With Caddy, for example:
 
 ```
-calendar.example.org {
+termine.musterstadt.example {
 	reverse_proxy localhost:8080
 }
 ```
@@ -409,7 +440,7 @@ cannot tell whether the visitor came over HTTPS. With Caddy, HTTPS is
 automatic; HSTS takes one more line:
 
 ```
-calendar.example.org {
+termine.musterstadt.example {
 	header Strict-Transport-Security "max-age=31536000"
 	reverse_proxy localhost:8080
 }

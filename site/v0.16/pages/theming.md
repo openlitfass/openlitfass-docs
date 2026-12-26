@@ -172,8 +172,8 @@ The script can load the provider's script itself:
 ```js
 const s = document.createElement("script");
 s.defer = true;
-s.src = "https://stats.example.org/js/script.js";
-s.dataset.domain = "example.events";
+s.src = "https://stats.musterstadt.example/js/script.js";
+s.dataset.domain = "termine.musterstadt.example";
 document.head.appendChild(s);
 ```
 

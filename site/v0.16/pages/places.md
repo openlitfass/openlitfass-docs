@@ -17,18 +17,18 @@ with a form.
   ],
   "places": [
     {
-      "id": "theater-im-delphi",
-      "name": "Theater im Delphi",
+      "id": "beispiel-buehne",
+      "name": "Beispiel-Bühne",
       "type": "Kultur & Bühne",
-      "description": "Theater in einem ehemaligen Stummfilmkino.",
-      "address": "Gustav-Adolf-Straße 2, 13086 Berlin",
-      "lat": 52.5519,
-      "lon": 13.4312,
-      "url": "https://theater-im-delphi.de",
+      "description": "Theater in einem ehemaligen Kino.",
+      "address": "Musterstraße 5, 99999 Musterstadt",
+      "lat": 51.161,
+      "lon": 10.452,
+      "url": "https://buehne.example",
       "openingHours": "Kasse eine Stunde vor Vorstellungsbeginn",
       "season": "",
       "hours": "Tu-Sa 18:00-23:00; PH off",
-      "match": ["Delphi"],
+      "match": ["Bühne"],
       "refs": ["osm:way/123456"],
       "origin": {
         "hours": { "name": "OpenStreetMap", "url": "https://www.openstreetmap.org/way/123456", "checked": "2026-11-22" }
@@ -174,8 +174,8 @@ diesen Ort"), and the place lists the event. In this order:
    accents (ß = ss).
 3. Otherwise the event has no place.
 
-Choose match terms that are specific enough: `"Antonplatz"` would also catch
-every event at "Antonplatz 1". When two places share an address (a workshop
+Choose match terms that are specific enough: `"Marktplatz"` would also catch
+every event at "Marktplatz 1". When two places share an address (a workshop
 inside a community centre), use explicit references instead.
 
 A reference that no place has is logged as a warning, and the event falls
@@ -198,7 +198,7 @@ Refs let sources with many venues point to the right place:
 
 ```json
 "mapping": {
-  "placeRef": { "template": "brotfabrik:{venue.id}" }
+  "placeRef": { "template": "beispiel-buehne:{venue.id}" }
 }
 ```
 
