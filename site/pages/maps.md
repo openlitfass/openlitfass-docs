@@ -1,12 +1,12 @@
 # Maps
 
 Event and place pages show a map, and the places page an overview of all
-places. Visitors move and zoom it with the mouse, a finger, the buttons or the
-keyboard. No map library is involved.
+places. A map loads after a click. Visitors move and zoom it with the mouse, two
+fingers, the buttons or the keyboard. No map library is involved.
 
-Out of the box the tiles come from the servers of OpenStreetMap, after a
-click. An instance can also serve [its own tiles](#tiles-of-your-own): the map
-then appears at once and visitors contact nobody else.
+Out of the box the tiles come from the servers of OpenStreetMap. An instance can
+also serve [its own tiles](#tiles-of-your-own): visitors then contact nobody
+else.
 
 With an [index of addresses](#addresses-without-coordinates), events and places
 appear on the map even if nobody has entered their coordinates.
@@ -33,12 +33,9 @@ In `instance.json`:
 
 `OL_MAP_TILES` and `-map-tiles` override `mapTiles`.
 
-| Tiles from | Shown |
-|---|---|
-| the site itself (a path) | at once |
-| another server | after a click; the note next to the button names the server |
-
-What a visitor has chosen in the [settings](?page=settings) wins in both cases.
+Maps load after a click, unless a visitor has chosen otherwise in the
+[settings](?page=settings). If the tiles come from another server, a note below
+the button names it.
 
 A point outside `mapArea` gets no map when the tiles are your own, only the
 link for the route.
@@ -74,8 +71,11 @@ city district of 5 × 6 km:
 
 | Zoom levels | Tiles | Size |
 |---|---|---|
-| 12 to 16 | 350 | 7 MB |
-| 12 to 17 | 1,246 | 18 MB |
+| 12 to 16 | 370 | 7 MB |
+| 12 to 17 | 1,266 | 18 MB |
+
+The lowest levels are rendered wider than the area, so that the map of all
+places fills its frame on wide screens.
 
 House numbers are readable from level 17. The workflow stops above 20,000 tiles
 (`MAX_TILES`), because an area of that size is more likely a slip.
@@ -127,8 +127,15 @@ An address that does not match clearly gets no point rather than a wrong one.
 | `Community centre, room 2, Musterstr. 4, 12345 Musterstadt` | yes: one part has to start with the street, "Str." counts as "Straße" |
 | `Musterstraße 4 c, 12345 Musterstadt` | yes, at number 4 if the map does not know 4c |
 | `Musterstraße, 12345 Musterstadt` | the middle of the street, if it is at most 1 km long and exists once in the area |
-| `Musterstraße 4, Musterstadt` | no: without a postcode it could be a street of the same name elsewhere |
+| `Musterstraße 4, Musterstadt` | yes, if the area has this address only once |
+| `Musterstraße 4, 54321 Anderswo` | no, if no address in the area has this postcode |
 | `Musterstraße 99, 12345 Musterstadt` | no, if the map does not know number 99 |
+
+Without a postcode, an address counts as one in the area. If it fits several
+places there, it gets no point, and the log line `addresses match several places`
+names it: add the postcode. An address in another town without a postcode can
+land on a street of the same name in the area, so sources that reach beyond it
+should name postcodes.
 
 The log line `addresses looked up` says how many events and places got
 coordinates and how many addresses of events found no match.

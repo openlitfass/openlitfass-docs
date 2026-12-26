@@ -109,9 +109,10 @@ site.
   online; a stop cancels a running build
   ([Health endpoint](?page=monitoring#health-endpoint),
   [Shutdown](?page=monitoring#shutdown)).
-- Maps can be moved and zoomed. An instance can serve its own map tiles and look
-  up coordinates for addresses ([Maps](?page=maps)). Without the new settings the
-  tiles still come from OpenStreetMap after a click.
+- Maps can be moved and zoomed, on touch screens with two fingers. An instance
+  can serve its own map tiles and look up coordinates for addresses
+  ([Maps](?page=maps)). Maps still load after a click, and without the new
+  settings the tiles still come from OpenStreetMap.
 - Events over several days from iCalendar sources now follow the
   [opening hours](?page=sources#events-over-several-days): at a place with
   `hours` they get those times and are left out on closed days.

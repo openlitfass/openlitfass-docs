@@ -183,8 +183,8 @@ Tapping an event opens its details with a shareable address (`/#<event-id>`):
   ([Event images](?page=sources#event-images)): by default a button *Load image
   from …*, loaded only after a click;
 - when coordinates are known, the [map](#the-map), and *Plan route*, which opens
-  OpenStreetMap directions in a new tab. If the map comes from another server,
-  it loads only after a click on *Show map*. Maps and images can be set to load
+  OpenStreetMap directions in a new tab. The map loads only after a click on
+  *Show map*. Maps and images can be set to load
   always or never in the [settings](?page=settings);
 - *Add to calendar* downloads an `.ics` file
   ([Calendar feeds](?page=calendar-feeds));
@@ -211,7 +211,8 @@ set on the device, the content changes without sliding.
 Drag the map to move it, or use the arrow keys once it has the focus. The
 buttons +/− in its corner, the same keys and a double click zoom; the wheel zooms
 only with *Ctrl* or *Cmd*, so scrolling the page never gets stuck on the map. On
-a phone, one finger moves the map: scroll the page from beside it.
+a touch screen, two fingers move and zoom the map, and one finger scrolls the
+page.
 
 > **Note:** by default the map loads tiles from `tile.openstreetmap.org`, which
 > receives the visitor's IP address. Mention this in the instance's privacy
@@ -247,7 +248,7 @@ instead.
 the place.
 
 The **settings** section holds the language (only with several), the colour
-scheme, whether maps and event images from other servers load after a click,
+scheme, whether maps and event images load after a click,
 always or never, and everything the calendar has stored in the browser, with
 buttons to delete it. Details: [Settings on the device](?page=settings).
 
