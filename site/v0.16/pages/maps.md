@@ -96,9 +96,9 @@ renders the tiles of `mapArea` on GitHub Actions.
 4. Set `mapTiles` to `tiles/{z}/{x}/{y}.webp` and push. The next run of
    `update-events.yml` puts the tiles into the site.
 
-Run the workflow again after a change of the area or the zoom levels, and now
-and then for newer map data. Each run replaces the branch, so the repository
-does not collect old tiles.
+The workflow runs once a month for newer map data; the schedule line is yours
+to change. Run it by hand after a change of the area or the zoom levels. Each
+run replaces the branch, so the repository does not collect old tiles.
 
 ### Size
 

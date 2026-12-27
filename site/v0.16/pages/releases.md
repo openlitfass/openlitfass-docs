@@ -86,6 +86,9 @@ images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
 - The template workflow runs `fetch` without the update check
   (`OL_UPDATE_CHECK=false`): Dependabot proposes new images there.
 - The Containerfile and the Dockerfiles are linted with hadolint.
+- The map is rendered once a month.
+- The folder of the default language (`/de/` on a German site) leads to its
+  events in one hop and no longer follows the browser's language.
 
 ### rc.6
 
