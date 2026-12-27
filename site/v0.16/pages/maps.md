@@ -5,6 +5,11 @@ places. Visitors move and zoom it with the mouse, two fingers, the buttons or th
 keyboard. One finger on a touch screen, and the mouse wheel on its own, scroll
 the page. No map library is involved.
 
+A map follows two fingers and settles on the nearest zoom level, so a pinch of
+less than about 1.4 times returns to the level it started on. Steps with the
+buttons, the keys, a double-click or Ctrl and the wheel are animated briefly,
+unless the visitor's system asks for reduced motion.
+
 Out of the box the tiles come from the servers of OpenStreetMap, after a
 click. An instance can also serve [its own tiles](#tiles-of-your-own): the map
 then appears at once and visitors contact nobody else.
@@ -77,7 +82,9 @@ Without the file, or with one of another relation, the maps show no border and
 ```
 
 The [theme](?page=theming) colours are `--color-map-border` and
-`--color-map-border-halo`, the light line below it.
+`--color-map-border-halo`, the line below it, and on
+[dark tiles](#dark-map) `--color-map-border-on-dark` and
+`--color-map-border-halo-on-dark`.
 
 ## Tiles of your own
 
@@ -100,6 +107,22 @@ The workflow runs once a month for newer map data; the schedule line is yours
 to change. Run it by hand after a change of the area or the zoom levels. Each
 run replaces the branch, so the repository does not collect old tiles.
 
+### Dark map
+
+`render-map.yml` renders two sets of tiles: a light one into `tiles/` and a
+dark one into `tiles/dark/`. In dark mode the maps show the dark set and follow
+a change of the colour scheme. No setting in `instance.json` is needed:
+`build-site` uses the dark set when `tiles/dark/` is in the site. Without it,
+dark mode shows the light map, slightly dimmed.
+
+`MAP_STYLE_DARK` in the workflow chooses the style (default `colorful-dark`);
+leave it empty to render no dark set. An instance with an older copy of
+`render-map.yml` takes over the current one and runs it once.
+
+The [theme](?page=theming) colours of the marks on dark tiles are
+`--color-map-edge-on-dark`, `--color-map-border-on-dark`,
+`--color-map-border-halo-on-dark` and `--color-map-point-outline-on-dark`.
+
 ### Size
 
 Each zoom level has about four times as many tiles as the one before. For a
@@ -111,10 +134,12 @@ city district of 5 × 6 km:
 | 12 to 17 | 1,266 | 18 MB |
 
 The lowest levels are rendered wider than the area, so that the map of all
-places fills its frame on wide screens.
+places fills its frame on wide screens. The numbers are those of one set: the
+[dark set](#dark-map) has as many tiles again and almost doubles the space.
 
 House numbers are readable from level 17. The workflow stops above 20,000 tiles
-(`MAX_TILES`), because an area of that size is more likely a slip.
+(`MAX_TILES`, counted for one set), because an area of that size is more likely
+a slip.
 
 ### Without GitHub Actions
 

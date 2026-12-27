@@ -7,7 +7,7 @@ fix this. Both are **off by default**.
 
 | Variable | `instance.json` | Flag | Generates |
 |---|---|---|---|
-| `OL_STATIC_PAGES=true` | `"staticPages": true` | `-static-pages` | pages per event, month and place, today's events and the places in the HTML of the app |
+| `OL_STATIC_PAGES=true` | `"staticPages": true` | `-static-pages` | pages per event, day, week, weekend, month and place, today's events and the places in the HTML of the app |
 | `OL_SITEMAP_GENERATOR=true` | `"sitemap": true` | `-sitemap` | `sitemap.xml`, `robots.txt` (both need `baseUrl`) |
 
 Both together give full SEO support; the sitemap alone contains only the
@@ -52,11 +52,21 @@ those of a further one below its directory
 ([Addresses](?page=languages#addresses)).
 
 - **`events/index.html`**, the start of the app: today's events, or, if there
-  are none today, those of the next day with events, then links to all months.
-  The app replaces them once it has loaded.
+  are none today, those of the next day with events. Above them are links to
+  that day, weekend and week, below them links to all months. The app replaces
+  them once it has loaded.
+- **`events/<YYYY-MM-DD>/`**, **`events/<YYYY>-W<nn>/`** and
+  **`events/<YYYY>-W<nn>/weekend/`:** the events of a day, of a week (Monday to
+  Sunday) and of a weekend (Saturday and Sunday), for each of them with
+  upcoming events. Weeks are ISO weeks with the year of that week, such as
+  `events/2026-W53/`. The addresses use the English words in every language.
+  Each page links to the previous and next page of its kind that has events,
+  and to the other two kinds for its date; a week without events at the weekend
+  leads to the next weekend with some, else to the last one. The current week
+  lists the days from today on.
 - **`events/<YYYY-MM>/`:** all events of a month, with links to the previous
-  and next month and to the days that have events, and a link that opens the
-  same days in the app. A month without events says so and links to the next
+  and next month, day headings that lead to the day pages, and a link that
+  opens the same days in the app. A month without events says so and links to the next
   one that has some; empty months get a page only within twelve months from
   today.
 - **`events/<id>.html`:** one page per event with title, description, Open
@@ -85,7 +95,8 @@ search field opens the app with the term (`?search=<text>`, also a
 button, *Saved*, *About* and *Settings* are hidden; navigation, language menu
 and all links work.
 
-Past events no longer get a page. "Today" refers to the time of the last
+Past events no longer get a page, and the pages of past days, weeks and
+weekends disappear with the next build. "Today" refers to the time of the last
 build: `serve` rebuilds after every fetch, so after midnight the list of
 events is updated with the next fetch.
 
@@ -95,6 +106,9 @@ events is updated with the next fetch.
   and with static pages also the months with events, every event page and the place pages. With several
   languages it lists every version with its `hreflang` alternates, `x-default`
   being the default language.
+- The pages of days, weeks and weekends are not listed, because they repeat
+  events that the sitemap names one by one and by month. Each of them has its
+  own canonical address and `hreflang` alternates.
 - It is plain sitemaps.org XML without a stylesheet, so every browser shows
   it as an XML tree. The human-readable list is `events/`.
 - `robots.txt` points to the sitemap. A custom `site/robots.txt` takes

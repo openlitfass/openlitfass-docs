@@ -17,7 +17,10 @@ and a button opens the search field.
 
 The date bar summarises what is shown: `[‹] [today] [from – until] [›]`, the
 filter button and the switch *Day* | *Weekend* | *Period*. On small screens the
-dates have a row of their own.
+dates have a row of their own. On phones the date bar becomes one line while
+scrolling down: the arrows, the date and the filter button. It is shown in full
+again at the top of the page, after a tap on the date, or when one of its
+fields gets the keyboard focus.
 
 - **Period:** a day, the weekend, or a period. The box between the arrows holds
   its dates: one for a day, two for a weekend or a period. A new date of a
@@ -97,14 +100,19 @@ Events are listed by day; the day headings stick below the date bar.
 
 - **Columns:** from 1280 px, a period of two to seven days shows as columns,
   up to three as wide as the content and four to seven using the whole window.
-  A day without events keeps its column with "No events". In a week a column
-  shows ten events and "+ N more", a link to that day, so *Back* returns to the
-  week. Longer periods, a search and *Saved* are lists.
+  A day without events keeps its column with "No events". A period of four to
+  seven days in columns shows every event of each day and opens at the top.
+  Longer periods, a search and *Saved* are lists.
 - **Today's status:** events in progress are tinted and labelled "On now";
   finished events step back and are labelled "Ended". An event without an end
   time counts as in progress for two hours, an all-day event for the whole
-  day. The list scrolls to the first event that has not finished, and the
+  day. The list opens at the first event that starts from now on, and the
   status is refreshed every minute.
+- **Still running:** events of today that started earlier and outlast the next
+  one would be above the screen there. They stand in a short strip at that
+  point ("Still running"), which scrolls with the list. A period of four to
+  seven days in columns and a list sorted by distance open at the top and have
+  no strip.
 - **Cancelled events** stay in the list, marked "Cancelled" with a
   struck-through title, so that nobody turns up in vain
   ([Cancelled events](?page=sources#cancelled-events)). Postponed events are
@@ -264,5 +272,8 @@ available offline. Installable icons need `site/icon-192.png` and
 ## Without JavaScript
 
 With [static pages](?page=seo) enabled, `/events/` already contains today's
-events, or those of the next day with events, with links to the month pages
-and a page per event. Visitors without JavaScript and search engines see those.
+events, or those of the next day with events, with links to that day, weekend
+and week, to the month pages and to a page per event. Visitors without
+JavaScript move through the days, weeks and weekends from there
+([What static pages contain](?page=seo#what-static-pages-contain)); they and
+search engines see those pages.

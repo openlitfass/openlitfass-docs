@@ -81,7 +81,22 @@ A line naming the container image follows.
 What came with which candidate; each one contains all earlier ones. Test
 images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
 
-### After rc.6 (not tagged yet)
+### After rc.7 (not tagged yet)
+
+- Maps have a dark set of tiles for dark mode. Operators with tiles of their
+  own take over the current `render-map.yml` and run *Render map* once, which
+  fills `tiles/dark/`; the template workflows changed.
+- Maps zoom smoothly, with two fingers and in steps.
+- Events that are still running stand in a strip where the list opens. It
+  scrolls with the list and no longer sticks.
+- A week in day columns shows every event of each day.
+- On phones the date bar becomes one line while scrolling down.
+- With static pages there is a page per day, week and weekend, so that
+  visitors without JavaScript can move through the events as in the app.
+- `daysAhead` can be set for the whole instance (`instance.json`,
+  `OL_DAYS_AHEAD`, `-days-ahead`); a source may override it.
+
+### rc.7
 
 - The template workflow runs `fetch` without the update check
   (`OL_UPDATE_CHECK=false`): Dependabot proposes new images there.
