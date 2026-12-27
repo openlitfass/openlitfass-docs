@@ -81,7 +81,17 @@ A line naming the container image follows.
 What came with which candidate; each one contains all earlier ones. Test
 images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
 
-### After rc.7 (not tagged yet)
+### After rc.8 (not tagged yet)
+
+- The search commands also filter the saved events and the places. `date:`
+  replaces `period:` and knows `tomorrow`, `/events` takes `place:`, and the
+  distances are 1, 3, 5 and 10 km.
+- A place in `places.json` can have `features` (`free`, `family`, `ticket`,
+  `registration`), which its events inherit.
+- `/places date:` lists the places open then, by their opening hours, and
+  counts those without.
+
+### rc.8
 
 - Maps have a dark set of tiles for dark mode. Operators with tiles of their
   own take over the current `render-map.yml` and run *Render map* once, which
