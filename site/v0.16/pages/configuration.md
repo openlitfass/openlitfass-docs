@@ -17,7 +17,7 @@ needs. It also writes [theme](?page=theming) colours and
 | `sources/*.json` | one file per source | [Sources](?page=sources), [below](#source-files) |
 | `inbox/*.json` | single events added by hand | [Event inbox](?page=inbox) |
 | `categories.json` | categories and icons | [Categories](?page=categories) |
-| `places.json` | optional: venues, parks, sights | [Places](?page=places) |
+| `places.json` | optional: venues, parks, sights, with their [features](?page=places#features) | [Places](?page=places) |
 | `holidays.json` | optional: named day lists | [Event inbox](?page=inbox#day-lists-holidaysjson) |
 | `site/` | styling, logo, icons, legal pages | [Theming](?page=theming) |
 

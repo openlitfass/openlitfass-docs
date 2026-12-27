@@ -50,7 +50,7 @@ sidebar then folds back into the filter button.
 
 The panel has three groups:
 
-- **Nearby:** events within 1, 3 or 10 km of the visitor, and *By distance*.
+- **Nearby:** events within 1, 3, 5 or 10 km of the visitor, and *By distance*.
   See [Nearby](#nearby).
 - **Categories** from the instance's `categories.json`. A
   [group](?page=categories#category-groups) selects all its members; its
@@ -61,13 +61,14 @@ The panel has three groups:
   needed.
 
 Chosen filters appear as removable chips above the list; the filter button
-shows their number. *Saved* ignores the filters.
+shows their number. *Saved* ignores these filters; it has its own, set with a
+[command](#commands).
 
 ### Nearby
 
 - **Asking for the location:** the browser asks only when the visitor taps a
   radius or *By distance*, never when the page loads.
-- **Radius:** 1, 3 or 10 km. Tapping the active chip turns the filter off.
+- **Radius:** 1, 3, 5 or 10 km. Tapping the active chip turns the filter off.
 - **Sorting:** *By distance* sorts the events of each day, nearest first; the
   days stay in order. It works with or without a radius.
 - **Distance on cards and details:** once the location is known, cards and
@@ -150,9 +151,9 @@ instead.
 
 ### Commands
 
-A leading `/` addresses a section and, for events, sets filters. Commands work
-in the language of the instance and in English, on every language version; on a
-German site:
+A leading `/` addresses a section and, for events, saved events and places,
+sets filters. Commands work in the language of the instance and in English, on
+every language version; on a German site:
 
 | Section | English | German | Leads to |
 |---|---|---|---|
@@ -162,16 +163,18 @@ German site:
 | About | `/about` | `/über`, `/ueber` | the About page |
 | Settings | `/settings` | `/einstellungen` | the settings on the About page |
 
-| Filter of `/events` | English | German | Values |
-|---|---|---|---|
-| Distance | `location:` | `ort:` | `1km`, `3km`, `10km` (the unit may be left out) |
-| Category | `category:` | `kategorie:` | categories and groups of the instance, several allowed, such as `kinder-familie` or `"Kinder & Familie"` |
-| Feature | `feature:` | `merkmal:` | `free`, `family`, `ticket`, `registration` / `kostenlos`, `familie`, `ticket`, `anmeldung`; several allowed |
-| Period | `period:` | `zeitraum:` | `today`, `weekend`, `week` / `heute`, `wochenende`, `woche` |
+| Filter | English | German | Values | Sections |
+|---|---|---|---|---|
+| Distance | `location:` | `ort:` | `1km`, `3km`, `5km`, `10km` (the unit may be left out) | events, saved, places |
+| Category | `category:` | `kategorie:` | events and saved: categories and groups of the instance, several allowed, such as `kinder-familie` or `"Kinder & Familie"`; places: one [place type](?page=places#placesjson) | events, saved, places |
+| Feature | `feature:` | `merkmal:` | `free`, `family`, `ticket`, `registration` / `kostenlos`, `familie`, `ticket`, `anmeldung`; several allowed | events, saved, places |
+| Date | `date:` | `datum:` | `today`, `tomorrow`, `weekend`, `week` / `heute`, `morgen`, `wochenende`, `woche` | events, saved, places |
+| Place | `place:` | `veranstaltungsort:` | the events of one place, named by its name (any word of it may be typed first) or its `id`, such as `place:knirpsenfarm` | events |
 
-Example: `/events location:3km category:sport`. Case, accents, spaces around
-`:` and mixing the two languages do not matter. A command replaces all
-filters; the period stays unless the command names one. A pair that does not
+Examples: `/events location:3km category:sport`, `/saved date:weekend`,
+`/places date:tomorrow`. Case, accents, spaces around `:` and mixing the two
+languages do not matter. A command replaces all filters of its section; for
+events, the period stays unless the command names a date. A pair that does not
 fit is named in the suggestions, and Enter then changes nothing. The position
 of the device never goes into the address.
 
@@ -228,6 +231,11 @@ Every card has a star. A filled star means the event is saved. Saved events
 are stored only in the visitor's browser; no account is needed and nothing is
 sent anywhere.
 
+The [command](#commands) `/saved` with `location:`, `category:`, `feature:` or
+`date:` narrows the saved events. These filters are separate from those of the
+event list; they show as removable chips, and the page says how many of the
+saved events are listed.
+
 ## Places
 
 With a `places.json`, the navigation has *Places*. Chips filter by type,
@@ -237,6 +245,17 @@ events come first; *By distance* sorts by the position of the device, asked for
 only on that tap. A [map](#the-map) shows all places as points; the points follow the chips and the search. Each place has a
 page with details, map, opening hours and its upcoming events
 ([Places](?page=places)).
+
+The [command](#commands) `/places` narrows the list by `location:`,
+`category:`, `feature:` and `date:`; each choice shows as a removable chip.
+
+- `location:` leaves out places without coordinates and says so.
+- `feature:` lists the places with these [features](?page=places#features).
+- `date:` lists the places that are open on at least one of the days, by their
+  [opening hours](?page=places#opening-hours); seasons and public holidays
+  count. Places without `hours` cannot be judged: they are left out, and a line
+  below the list says how many, with a button that shows them. The status line
+  on a card still refers to the present.
 
 ## About page, subscribing and settings
 

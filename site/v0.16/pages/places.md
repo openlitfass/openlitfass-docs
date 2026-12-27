@@ -50,6 +50,7 @@ with a form.
 | `openingHours`, `season` | free text |
 | `translations` | texts in other [languages](?page=languages) than that of the content: `{ "en": { "description": …, "openingHours": …, "season": … } }`; a missing one is shown in the original language |
 | `hours` | opening hours in OpenStreetMap syntax, see [Opening hours](#opening-hours) |
+| `features` | what holds for the place as such: `free`, `family`, `ticket`, `registration`, see [Features](#features) |
 | `match` | terms that link events by their location; default: the name |
 | `refs` | further identifiers of the place, see below |
 | `origin` | where single details come from, see [Sources of place details](#sources-of-place-details) |
@@ -65,6 +66,28 @@ overview map ([Places](?page=usage#places)). Each place page shows the descripti
 (OpenStreetMap, at `lat`/`lon` if given), the map, opening hours,
 season, website, a share button, *Subscribe* for the place's
 [calendar feed](?page=calendar-feeds) and the **upcoming events held there**.
+
+## Features
+
+`features` lists what holds for a place as such: `free`, `family`, `ticket` and
+`registration`, in English in every language. Any other word makes the file
+invalid.
+
+```json
+{ "id": "musterfarm", "name": "Musterfarm", "type": "Tiere", "features": ["free", "family"] }
+```
+
+The features show on the place page, `/places feature:…` finds the place by
+them ([Commands](?page=usage#commands)), and its events inherit them. The order
+of precedence is:
+
+1. what the event itself states;
+2. what the rules of its [source](?page=sources) and
+   [categories](?page=categories#attributes-from-categories) add;
+3. the features of its place.
+
+A place only adds what is still missing and never takes anything away. A known
+price wins over `free`: an event with a price stays paid.
 
 ## Opening hours
 
