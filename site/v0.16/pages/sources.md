@@ -81,7 +81,7 @@ A complete iCalendar source needs only a few lines:
 | `homepage` | – | the organiser's website, linked in the list of sources |
 | `priority` | `0` | which version wins when sources overlap ([Merging](#the-same-event-from-several-sources)) |
 | `disabled` | `false` | `true` skips the source without deleting the file |
-| `daysAhead` | – | keep only events up to N days ahead |
+| `daysAhead` | that of the instance | keep only events up to N days ahead |
 | `categorySeparator` | – | split the source's category value into several categories ([Categories](?page=categories#several-categories-per-event)) |
 | `categoryFilter` | – | drop events or categories by the source's category names ([Categories](?page=categories#filtering-by-category)) |
 | `categoryAttributes` | – | set attributes such as `familyFriendly` by source category |
@@ -125,8 +125,15 @@ Filters apply after fetching and mapping, the same way for every source type.
 ```
 
 - **`daysAhead`** drops events more than N days in the future (in the
-  instance's time zone). Without it, everything the source delivers is kept, except that `ical` sources
-  end 180 days ahead and `wcs` sources 30 days ahead.
+  instance's time zone). A source without one takes the
+  [`daysAhead` of the instance](?page=configuration#instancejson)
+  (`instance.json`, `OL_DAYS_AHEAD` or `-days-ahead`), so a source only needs
+  its own where it differs, larger or smaller. It cannot lift a limit of the
+  instance, and the value of a [preset](?page=source-types#presets), such as
+  the 14 days of `infomax`, counts as the source's own. Without any, everything
+  the source delivers is kept, except that `ical` sources end 180 days ahead
+  and `wcs` sources 30 days ahead. The inbox is not affected. A change shows
+  after the next fetch.
   For `wcs` sources it also sets the window of the request, for paginated
   `json` sources the end of pagination, and for `ical` sources the window in
   which recurrences are expanded.

@@ -74,6 +74,8 @@ theme can override them, too:
 | `--color-hover`, `--color-backdrop`, `--color-shadow`, `--color-shadow-strong` | hover, backdrop of sheets and dialogs, shadows |
 | `--color-search-bg`, `--color-search-text`, `--color-search-hover` | search field and its suggestions |
 | `--color-map-pin-outline` | outline of the map pin |
+| `--color-map-edge`, `--color-map-border`, `--color-map-border-halo` | edge of the area of your own map tiles; border of a place and the line below it |
+| `--color-map-edge-on-dark`, `--color-map-border-on-dark`, `--color-map-border-halo-on-dark`, `--color-map-point-outline-on-dark` | the same marks on [dark map tiles](?page=maps#dark-map), and the outline of the points of the overview map |
 
 Choose an accent that differs clearly from the state colours, above all from
 danger: a label in the accent must not read as "cancelled".
