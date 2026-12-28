@@ -99,6 +99,12 @@ images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
   ([#521](https://github.com/schreibtischhelden/openlitfass/issues/521)).
 - The strip of running events stays under the date bar while today is shown
   ([#522](https://github.com/schreibtischhelden/openlitfass/issues/522)).
+- Events without an end time can have a duration: `defaultDuration` for the
+  instance and per source, and the mapping field `duration`
+  ([#532](https://github.com/schreibtischhelden/openlitfass/issues/532)).
+- A running event stands in the strip only while its card is off screen; the
+  strip lies over the list
+  ([#530](https://github.com/schreibtischhelden/openlitfass/issues/530)).
 
 ### rc.8
 
