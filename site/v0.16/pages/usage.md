@@ -119,7 +119,8 @@ of one day has no day heading: the date bar names the day.
   the week in columns or when sorting by distance. In windows lower than 500 px
   nothing stays at the top.
   A running event stands in a strip under the date bar while its card in the
-  list is off screen; the strip lies over the list, which does not move.
+  list is off screen. The strip is as wide as the cards and lies over the list,
+  which does not move when it grows or shrinks.
 - **Cancelled events** stay in the list, marked "Cancelled" with a
   struck-through title, so that nobody turns up in vain
   ([Cancelled events](?page=sources#cancelled-events)). Postponed events are
