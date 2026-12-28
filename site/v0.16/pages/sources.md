@@ -82,6 +82,8 @@ A complete iCalendar source needs only a few lines:
 | `priority` | `0` | which version wins when sources overlap ([Merging](#the-same-event-from-several-sources)) |
 | `disabled` | `false` | `true` skips the source without deleting the file |
 | `daysAhead` | that of the instance | keep only events up to N days ahead |
+| `defaultDuration` | that of the instance | minutes an event without an end time is taken to last ([Events without an end time](#events-without-an-end-time)) |
+| `showEstimatedEnd` | that of the instance | `true` or `false`: show the estimated end as the end time |
 | `categorySeparator` | – | split the source's category value into several categories ([Categories](?page=categories#several-categories-per-event)) |
 | `categoryFilter` | – | drop events or categories by the source's category names ([Categories](?page=categories#filtering-by-category)) |
 | `categoryAttributes` | – | set attributes such as `familyFriendly` by source category |
@@ -109,6 +111,26 @@ A complete iCalendar source needs only a few lines:
 Type-specific fields (`itemsPath`, `nextPath`, `itemSelector`, `extract`,
 `mapping`, `wcsTypeIds`, …) are described in [Source types](?page=source-types).
 The full list: [Source files](?page=configuration#source-files).
+
+## Events without an end time
+
+Some sources give only a start, for example for cinema screenings. A duration
+tells whether such an event is running or over:
+
+1. the event's own end time wins;
+2. else the duration the source names, read by the mapping field
+   [`duration`](?page=field-mapping);
+3. else the `defaultDuration` of the source;
+4. else the `defaultDuration` of the instance
+   ([instance.json](?page=configuration#instancejson)).
+
+The duration is rounded up to full 15 minutes, so 108 minutes count as 120, and
+is at most a day. It is used for "On now", "Ended" and the strip of running
+events. By default no end time is shown that the source did not give. With
+`showEstimatedEnd` (per source or for the instance), cards, event pages, the
+strip and the static pages show the start plus the duration like an end time.
+Structured data and calendar files never carry it. Without any of these, an event counts as running
+for two hours.
 
 ## Filters
 

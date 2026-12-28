@@ -93,6 +93,7 @@ date.
 | `placeRef` | place reference for sources with several venues ([Places](?page=places)) |
 | `start`, `end` | timestamps with `format` (recommended) |
 | `date`, `startTime`, `endTime` | alternatively the parts, already as `YYYY-MM-DD` and `HH:MM` |
+| `duration` | how long the event lasts: `108`, `108 min`, `1:48` or `PT1H48M`; used only without an end time ([Events without an end time](?page=sources#events-without-an-end-time)). A value that cannot be read is ignored, with a warning |
 | `dateRange` | "start – end" or a single date in one field; sets the date ([Date ranges](#date-ranges)) |
 | `endDate` | last day of an event that starts on `date` or `start` |
 | `hours` | the event's own opening hours, OpenStreetMap syntax ([Events over several days](?page=sources#events-over-several-days)) |

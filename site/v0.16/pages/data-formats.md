@@ -46,6 +46,8 @@ public files of the built site, for example `https://termine.musterstadt.example
 | `categories` | optional: every category of the event, translated with `categoryMap` ([several categories](?page=categories#several-categories-per-event)) |
 | `date` | `YYYY-MM-DD`, in the instance's time zone |
 | `startTime`, `endTime` | `HH:MM`, in the instance's time zone; empty start time = all-day |
+| `assumedDuration` | only present for an event without an end time that has a [duration](?page=sources#events-without-an-end-time): minutes, rounded up to 15; not an end time |
+| `showEstimatedEnd` | only present, as `true`, when the site shows the start plus `assumedDuration` as the end |
 | `location` | `name`, `address`, optionally `lat` and `lng` in degrees: from the source (iCalendar `GEO`, the mapping rules `locationLat`/`locationLng` or an inbox file), for an event taken over from another instance from its place there, or [looked up for the address](?page=maps#addresses-without-coordinates) |
 | `price` | `free`, and the amounts in euros: `amount` (a price without a kind, `null` if not set), or `advance` (advance sale) and `door` (box office), each left out if not set; never `amount` together with `advance`/`door`. `free: false` without any amount = unknown. Instances that [import](?page=source-types#openlitfass-instances) the file read all of them |
 | `organizer`, `url` | optional; an event without a link of its own gets `<baseUrl>/#<id>` (with `baseUrl`); `url` is `http(s)` or `mailto:` |

@@ -32,6 +32,8 @@ events and logs a warning; every run logs how many inbox events it loaded.
 | `title` | required |
 | `date` | required (unless `repeat` is set), `YYYY-MM-DD` |
 | `startTime`, `endTime` | `HH:MM`; without `startTime` the event is all-day |
+| `assumedDuration` | optional: minutes an event without `endTime` is taken to last ([Events without an end time](?page=sources#events-without-an-end-time)); the default duration of the instance applies without it |
+| `showEstimatedEnd` | set by `fetch` from the instance; a value in the file has no effect |
 | `description`, `category`, `organizer`, `url` | as for any event |
 | `language` | optional: language of the event, a tag such as `en`, if it is not that of the [content of the instance](?page=languages#language-of-the-content) |
 | `categories` | optional: several categories; the first one is the main category |

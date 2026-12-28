@@ -109,7 +109,8 @@ of one day has no day heading: the date bar names the day.
   Longer periods, a search and *Saved* are lists.
 - **Today's status:** events in progress are tinted and labelled "On now";
   finished events step back and are labelled "Ended". An event without an end
-  time counts as in progress for two hours, an all-day event for the whole
+  time counts as in progress for its
+  [duration](?page=sources#events-without-an-end-time), else for two hours, an all-day event for the whole
   day. The list opens at the first event that starts from now on, and the
   status is refreshed every minute.
 - **Still running:** while today is shown, a strip under the date bar lists the
@@ -117,6 +118,9 @@ of one day has no day heading: the date bar names the day.
   there while scrolling; a tall strip scrolls within itself. It is not shown in
   the week in columns or when sorting by distance. In windows lower than 500 px
   nothing stays at the top.
+  A running event stands in a strip under the date bar while its card in the
+  list is off screen. The strip is as wide as the cards and lies over the list,
+  which does not move when it grows or shrinks.
 - **Cancelled events** stay in the list, marked "Cancelled" with a
   struck-through title, so that nobody turns up in vain
   ([Cancelled events](?page=sources#cancelled-events)). Postponed events are
