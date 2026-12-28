@@ -101,6 +101,8 @@ extra keys do not belong in these files: keep notes in a separate file.
 | `maxEventsPerSource` | `5000` | most events one source may contribute to a fetch run; a source with more keeps the ones with the earliest dates ([Limits per source](?page=sources#limits-per-source)); `OL_MAX_EVENTS_PER_SOURCE` overrides it |
 | `daysAhead` | no limit | how many days ahead of today events are kept, 1 to 3653, in every source without a [`daysAhead`](?page=sources#filters) of its own; `OL_DAYS_AHEAD` and `-days-ahead` override it |
 | `defaultDuration` | none | how long, in minutes (1 to 1440), an event without an end time is taken to last, in every source without a `defaultDuration` of its own, see [Events without an end time](?page=sources#events-without-an-end-time); `OL_DEFAULT_DURATION` and `-default-duration` override it |
+| `durationStep` | `15` | the duration of events without an end time is rounded up to full steps of this many minutes (0 to 240, `0` = not rounded), in every source that says nothing itself; `OL_DURATION_STEP` and `-duration-step` override it |
+| `durationExtra` | `0` | minutes (0 to 240) added before rounding to durations read from a source, not to a `defaultDuration`; `OL_DURATION_EXTRA` and `-duration-extra` override it |
 | `showEstimatedEnd` | `false` | show the start plus the duration as the end time of events without one, in every source that says nothing itself; `OL_SHOW_ESTIMATED_END` and `-show-estimated-end` override it |
 | `maxConnections` | `256` | `serve`: most connections held open on the site's port at a time ([Connection limit](?page=setup#connection-limit)); `OL_MAX_CONNECTIONS` overrides it |
 | `maxConnectionsPerClient` | `16` | `serve`: most connections one public client address may hold on the site's port while it is crowded; further ones get a `503` at once ([Connection limit](?page=setup#connection-limit)). `0` switches the limit off: set it behind Cloudflare, another CDN or a proxy on another host; `OL_MAX_CONNECTIONS_PER_CLIENT` overrides it |
@@ -136,6 +138,8 @@ type-specific ones in [Source types](?page=source-types).
 | `disabled` | all | skip the source |
 | `daysAhead` | all | time window in days; overrides the `daysAhead` of the instance |
 | `defaultDuration` | all | minutes an event without an end time is taken to last; overrides the `defaultDuration` of the instance |
+| `durationStep` | all | round this source's durations up to full steps of this many minutes (`0` = not rounded); overrides the instance |
+| `durationExtra` | all | minutes added to the durations read from this source; overrides the instance |
 | `showEstimatedEnd` | all | `true` or `false`: show the estimated end of events without one; overrides the instance |
 | `categorySeparator` | all | split the source's category value into [several categories](?page=categories#several-categories-per-event) |
 | `categoryFilter` | all | `{ "deny", "allow", "include", "exclude" }`, by the source's category names ([details](?page=categories#filtering-by-category)) |
@@ -204,6 +208,8 @@ variables have a matching command-line flag.
 | `OL_MAX_EVENTS_PER_SOURCE` | – | `instance.json` `maxEventsPerSource` (`5000`) | `fetch`, `serve`: most events one source may contribute to a run ([Limits per source](?page=sources#limits-per-source)) |
 | `OL_DAYS_AHEAD` | `-days-ahead` | `instance.json` `daysAhead` (no limit) | `fetch`, `serve`: days ahead to keep events of sources without a `daysAhead` of their own ([Filters](?page=sources#filters)) |
 | `OL_DEFAULT_DURATION` | `-default-duration` | `instance.json` `defaultDuration` (none) | `fetch`, `serve`: minutes an event without an end time is taken to last, for sources without a `defaultDuration` of their own |
+| `OL_DURATION_STEP` | `-duration-step` | `instance.json` `durationStep` (`15`) | `fetch`, `serve`: minutes durations are rounded up to, for sources that say nothing themselves |
+| `OL_DURATION_EXTRA` | `-duration-extra` | `instance.json` `durationExtra` (`0`) | `fetch`, `serve`: minutes added to durations read from a source |
 | `OL_SHOW_ESTIMATED_END` | `-show-estimated-end` | `instance.json` `showEstimatedEnd` (`false`) | `fetch`, `serve`: show the estimated end of events without one, for sources that say nothing themselves |
 | `OL_MAX_CONNECTIONS` | – | `instance.json` `maxConnections` (`256`) | `serve`: most connections held open on the site's port at a time ([Connection limit](?page=setup#connection-limit)) |
 | `OL_MAX_CONNECTIONS_PER_CLIENT` | – | `instance.json` `maxConnectionsPerClient` (`16`) | `serve`: most connections one public client address may hold on the site's port while it is crowded; `0` switches the limit off, needed behind Cloudflare, another CDN or a proxy on another host ([Connection limit](?page=setup#connection-limit)) |
