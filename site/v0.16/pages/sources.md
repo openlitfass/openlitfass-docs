@@ -83,6 +83,8 @@ A complete iCalendar source needs only a few lines:
 | `disabled` | `false` | `true` skips the source without deleting the file |
 | `daysAhead` | that of the instance | keep only events up to N days ahead |
 | `defaultDuration` | that of the instance | minutes an event without an end time is taken to last ([Events without an end time](#events-without-an-end-time)) |
+| `durationStep` | that of the instance | minutes the duration is rounded up to, `0` = not rounded |
+| `durationExtra` | that of the instance | minutes added to durations read from this source |
 | `showEstimatedEnd` | that of the instance | `true` or `false`: show the estimated end as the end time |
 | `categorySeparator` | – | split the source's category value into several categories ([Categories](?page=categories#several-categories-per-event)) |
 | `categoryFilter` | – | drop events or categories by the source's category names ([Categories](?page=categories#filtering-by-category)) |
@@ -124,8 +126,14 @@ tells whether such an event is running or over:
 4. else the `defaultDuration` of the instance
    ([instance.json](?page=configuration#instancejson)).
 
-The duration is rounded up to full 15 minutes, so 108 minutes count as 120, and
-is at most a day. It is used for "On now", "Ended" and the strip of running
+The duration is rounded up to full steps of `durationStep` minutes (15 by
+default, so 108 minutes count as 120; 0 does not round) and is at most a day.
+`durationExtra` adds minutes before rounding, for example for advertising
+before a film, only to a duration read from the source: with 10 extra, 105
+minutes count as 120 and 120 as 135. Both can be set for the instance and per
+source; the source's value wins.
+
+It is used for "On now", "Ended" and the strip of running
 events. By default no end time is shown that the source did not give. With
 `showEstimatedEnd` (per source or for the instance), cards, event pages, the
 strip and the static pages show the start plus the duration like an end time.

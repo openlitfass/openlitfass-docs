@@ -81,7 +81,18 @@ A line naming the container image follows.
 What came with which candidate; each one contains all earlier ones. Test
 images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
 
-### After rc.8 (not tagged yet)
+### After rc.9 (not tagged yet)
+
+- `durationStep` and `durationExtra` set how the duration of events without an
+  end time is rounded and lengthened
+  ([#535](https://github.com/schreibtischhelden/openlitfass/issues/535)).
+- The app shows no line with the number of events above the list any more; with
+  a filter or a search the sidebar names the number of matches. Static pages
+  keep the line
+  ([#534](https://github.com/schreibtischhelden/openlitfass/issues/534)).
+- The gap below the strip of running events equals the gap between its entries.
+
+### rc.9
 
 - The search commands also filter the saved events and the places. `date:`
   replaces `period:` and knows `tomorrow`, `/events` takes `place:`, and the
