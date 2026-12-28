@@ -13,7 +13,8 @@ The header holds the search field, the language menu (only with several
 [languages](?page=languages)), the colour scheme switch and the navigation:
 *Events*, *Places* (only with places), *Saved* and *About*. On phones the
 navigation is at the bottom of the screen, out of the way while scrolling down,
-and a button opens the search field.
+and a button opens the search field. The *About* and *Settings* links below the
+list appear only where there is no bottom navigation.
 
 The date bar summarises what is shown: `[‹] [today] [from – until] [›]`, the
 filter button and the switch *Day* | *Weekend* | *Period*. On small screens the
@@ -28,8 +29,9 @@ fields gets the keyboard focus.
   six days after it; it has at most 60 days. An end date before the start date
   is corrected, and a start date after the end date moves the period along.
 - The calendar button jumps back to today.
-- The arrows move by the length of the selected period. The dates are native
-  date fields with the date picker of the browser.
+- The arrows move by the length of the selected period. Stepping to another day
+  keeps the date bar as it is, in full or as one line. The dates are native date
+  fields with the date picker of the browser.
 - Swiping the list does the same as the arrows, and so do the left and right
   arrow keys ([Swiping](#swiping)). While a search covers all days, swiping,
   arrows and the period do nothing.
@@ -97,7 +99,8 @@ The group is missing when the site's
 
 ## The event list
 
-Events are listed by day; the day headings stick below the date bar.
+Events are listed by day; the day headings stick below the date bar. The view
+of one day has no day heading: the date bar names the day.
 
 - **Columns:** from 1280 px, a period of two to seven days shows as columns,
   up to three as wide as the content and four to seven using the whole window.
@@ -109,11 +112,11 @@ Events are listed by day; the day headings stick below the date bar.
   time counts as in progress for two hours, an all-day event for the whole
   day. The list opens at the first event that starts from now on, and the
   status is refreshed every minute.
-- **Still running:** events of today that started earlier and outlast the next
-  one would be above the screen there. They stand in a short strip at that
-  point ("Still running"), which scrolls with the list. A period of four to
-  seven days in columns and a list sorted by distance open at the top and have
-  no strip.
+- **Still running:** while today is shown, a strip under the date bar lists the
+  events that are running and end later than the next one starting. It stays
+  there while scrolling; a tall strip scrolls within itself. It is not shown in
+  the week in columns or when sorting by distance. In windows lower than 500 px
+  nothing stays at the top.
 - **Cancelled events** stay in the list, marked "Cancelled" with a
   struck-through title, so that nobody turns up in vain
   ([Cancelled events](?page=sources#cancelled-events)). Postponed events are
