@@ -90,6 +90,15 @@ images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
   `registration`), which its events inherit.
 - `/places date:` lists the places open then, by their opening hours, and
   counts those without.
+- The *About* and *Settings* links below the list appear only where there is no
+  bottom navigation
+  ([#519](https://github.com/schreibtischhelden/openlitfass/issues/519)).
+- The view of one day has no day heading: the date bar names the day
+  ([#520](https://github.com/schreibtischhelden/openlitfass/issues/520)).
+- Stepping to another day keeps the date bar as it is
+  ([#521](https://github.com/schreibtischhelden/openlitfass/issues/521)).
+- The strip of running events stays under the date bar while today is shown
+  ([#522](https://github.com/schreibtischhelden/openlitfass/issues/522)).
 
 ### rc.8
 
