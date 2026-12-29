@@ -285,7 +285,10 @@ reads that endpoint directly.
   the whole string the address; the room from the plugin is inserted after
   the venue.
 - **`categoryMap`** keys can be the plugin's type slugs.
-- **`daysAhead`** sets the request window (default 30 days).
+- **`daysAhead`** sets how far ahead events are read (default 30 days, at most
+  3653). The plugin answers at most 31 days per request, so a longer range is
+  requested in several parts. A range without any event counts as a failure of
+  the source.
 - `familyFriendly` applies to every event. The plugin has no ticket or
   registration information, so those attributes are always `false`.
 - The plugin has no price either, so the price of every event is unknown: no
