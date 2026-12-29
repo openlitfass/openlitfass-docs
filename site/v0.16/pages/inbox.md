@@ -39,7 +39,7 @@ events and logs a warning; every run logs how many inbox events it loaded.
 | `categories` | optional: several categories; the first one is the main category |
 | `image` | optional `https` URL of an image at its source; it is linked, not copied ([Event images](?page=sources#event-images)) |
 | `location` | `{ "name": …, "address": …, "lat": …, "lng": … }`; the coordinates are optional |
-| `price` | `{ "free": true }`, `{ "free": false, "amount": 8 }`, or with advance and door prices `{ "free": false, "advance": 8, "door": 10 }` (either one alone works too; `amount` is then ignored); **if omitted, the event is free**; `{ "free": false }` alone means unknown |
+| `price` | `{ "free": true }`, `{ "free": false, "amount": 8 }`, or with advance and door prices `{ "free": false, "advance": 8, "door": 10 }` (either one alone works too; `amount` is then ignored); **if omitted, the price is unknown** and none is shown; `{ "free": false }` alone means unknown |
 | `ticketRequired`, `registrationRequired`, `familyFriendly`, `cancelled`, `postponed`, `soldOut` | optional, default `false`; `postponed` also marks the event as cancelled |
 | `place` | `id` or ref of a place in `places.json` ([Places](?page=places)) |
 | `repeat` | for recurring events, see below |
@@ -47,8 +47,8 @@ events and logs a warning; every run logs how many inbox events it loaded.
 Dates and times are wall-clock time in the instance's time zone; nothing is
 converted.
 
-> **Note:** `"price": null` means the price is unknown, not that the event is
-> free; leave `price` out for a free event.
+> **Note:** an event is free only with `"price": { "free": true }`; without
+> `price`, or with `"price": null`, the price is unknown.
 
 The event's ID comes from the **file name**, not from its content: title, date
 and time can be edited, and shared links, saved events and calendar entries
