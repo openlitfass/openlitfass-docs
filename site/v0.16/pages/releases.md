@@ -91,8 +91,22 @@ images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
   keep the line
   ([#534](https://github.com/schreibtischhelden/openlitfass/issues/534)).
 - The gap below the strip of running events equals the gap between its entries.
-- A source without a price mapping no longer turns a merged event free
-  ([#540](https://github.com/schreibtischhelden/openlitfass/issues/540)).
+- **Breaking change:** no price information means "price unknown", not free
+  ([#540](https://github.com/schreibtischhelden/openlitfass/issues/540));
+  see [Migration](#price-default-in-016).
+
+#### Price default in 0.16
+
+Up to 0.15, and in the candidates up to rc.9, an event without a price was
+shown as free. Now it shows no price and the filter for free entry leaves it
+out. Where the events really are free, say so:
+
+| Where | Before | Add |
+|---|---|---|
+| source without a `price` mapping, `infomax` preset | all events free | `"price": { "unknownIfMissing": false }` in `mapping` |
+| source with `amountPath`, `advancePath` or `doorPath` | a missing value, or a text that is not a number, was free | `"unknownIfMissing": false` in `price` |
+| inbox file without `price` | free | `"price": { "free": true }` |
+
 
 ### rc.9
 

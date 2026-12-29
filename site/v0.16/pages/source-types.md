@@ -545,6 +545,9 @@ doesn't have makes the pipeline skip the file with a log line.
 
 ### infomax
 
+The preset maps no price, so the price is unknown. If all events of a widget are
+free, add `"mapping": { "price": { "unknownIfMissing": false } }`.
+
 Event widget by infomax websolutions, used for example by the tourism board
 of Mecklenburg-Western Pomerania. The parameters are in the widget URL
 `https://<host>/<permalink>/?widgetToken=<widgetToken>`:

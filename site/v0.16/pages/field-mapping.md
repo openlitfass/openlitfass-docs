@@ -8,7 +8,7 @@ of the source becomes an event. `ical` and `wcs` sources need no mapping.
   "title": { "path": "name" },
   "start": { "path": "startDateTime", "format": "RFC3339" },
   "locationAddress": { "template": "{venue.address}, {venue.zip} {venue.city}" },
-  "price": { "amountPath": "cost", "unknownIfMissing": true }
+  "price": { "amountPath": "cost" }
 }
 ```
 
@@ -196,10 +196,10 @@ than 24 hours stays on its first day. How the days become events:
 
 | Field | Meaning |
 |---|---|
-| `amountPath` | path to the amount in euros, also as text; `0`, missing or (without `amountRegex`) not a number = free; a non-finite number (`NaN`, `Inf`, `1e999`), also as advance or door price, is no amount: without another price it is unknown |
+| `amountPath` | path to the amount in euros, also as text; `0` = free; missing or (without `amountRegex`) not a number: see `unknownIfMissing`; a non-finite number (`NaN`, `Inf`, `1e999`), also as advance or door price, is no amount: without another price it is unknown |
 | `amountRegex` | extract the amount from free text at `amountPath` |
 | `freePath` | path to an explicit Boolean; takes precedence over the amounts, see below |
-| `unknownIfMissing` | `true`: a missing amount means "price unknown" instead of free |
+| `unknownIfMissing` | default `true`: a missing amount means "price unknown", and no price is shown; `false`: it means free |
 | `advancePath`, `advanceRegex` | advance-sale price, like `amountPath`/`amountRegex` |
 | `doorPath`, `doorRegex` | box-office price, like `amountPath`/`amountRegex` |
 
@@ -208,14 +208,20 @@ Free text, for example "Eintritt frei" or "12,50 €":
 ```json
 "price": {
   "amountPath": "costs",
-  "amountRegex": "(?i)eintritt\\W{0,3}(frei)|(\\d+(?:,\\d+)?)\\s*€",
-  "unknownIfMissing": true
+  "amountRegex": "(?i)eintritt\\W{0,3}(frei)|(\\d+(?:,\\d+)?)\\s*€"
 }
 ```
 
-"frei" counts as free; no match counts as missing. Use `unknownIfMissing` for
-sources that leave the price out when they do not know it; otherwise those
-events would show as free.
+"frei" counts as free; no match counts as missing.
+
+An event is free only when the source says so: an amount of `0`, `freePath`, or
+a regex match such as "frei". For a source that leaves the price out exactly
+when an event is free, set `"unknownIfMissing": false`. Alone, without any
+path, it declares all events of the source free:
+
+```json
+"price": { "unknownIfMissing": false }
+```
 
 `freePath` applies to every kind of price:
 
@@ -236,8 +242,7 @@ or only the one that is known:
   "advancePath": "vvk",
   "advanceRegex": "(\\d+(?:[.,]\\d+)?)",
   "doorPath": "ak",
-  "doorRegex": "(\\d+(?:[.,]\\d+)?)",
-  "unknownIfMissing": true
+  "doorRegex": "(\\d+(?:[.,]\\d+)?)"
 }
 ```
 
