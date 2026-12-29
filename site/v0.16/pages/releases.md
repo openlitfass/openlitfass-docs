@@ -78,10 +78,11 @@ A line naming the container image follows.
 
 ## Release candidates of 0.16
 
-What came with which candidate; each one contains all earlier ones. Test
+What came with which candidate; each one contains all earlier ones, and
+v0.16.0 is the same code as rc.10. Test
 images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
 
-### After rc.9 (not tagged yet)
+### rc.10
 
 - `durationStep` and `durationExtra` set how the duration of events without an
   end time is rounded and lengthened
