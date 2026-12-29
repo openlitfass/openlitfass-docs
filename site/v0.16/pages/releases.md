@@ -91,6 +91,8 @@ images are `ghcr.io/schreibtischhelden/openlitfass:0.16.0-rc.<n>`.
   keep the line
   ([#534](https://github.com/schreibtischhelden/openlitfass/issues/534)).
 - The gap below the strip of running events equals the gap between its entries.
+- A source without a price mapping no longer turns a merged event free
+  ([#540](https://github.com/schreibtischhelden/openlitfass/issues/540)).
 
 ### rc.9
 

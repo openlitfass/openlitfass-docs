@@ -249,6 +249,9 @@ openLitfass merges them into **one** event.
   the fallback, place reference. An attribute (ticket, registration,
   family-friendly, cancelled, postponed, sold out) applies if any source
   reports it.
+- **A source without a `price` mapping** shows its events as free, but that
+  default does not count here: the price of any other source wins, "unknown"
+  included.
 - The details show all contributing sources ("Sources: A, B").
 - Events of one and the same source are never merged with each other.
 
